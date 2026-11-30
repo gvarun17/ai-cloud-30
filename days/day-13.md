@@ -44,6 +44,28 @@
 
 Good answer: "Start managed to prove value. Build your own parts only where you need control or lower cost at scale."
 
+<!-- deep:interview:start -->
+### Deep dive: designing a GenAI feature on AWS — managed first, custom where it pays
+
+Interviewers often ask: "Design a document Q&A feature on AWS." A strong answer starts managed and explains where you would go custom.
+
+**Version 1 (days, not weeks):** documents in **S3** → **Bedrock Knowledge Bases** (chunking + embeddings + OpenSearch Serverless) → an API (API Gateway + Lambda) that calls `RetrieveAndGenerate` with a **Guardrail** attached → returns the answer with citations. Auth with Cognito; per-user document access through metadata filters on the retrieval call. Observability with CloudWatch metrics and model invocation logging.
+
+**What you get for free:** sync jobs, chunking options, citations, managed vector store, guardrails, no servers.
+
+**Where custom pays off later:**
+- **Retrieval quality:** you need hybrid search tuned for error codes, a specific reranker, or custom chunking (or use Knowledge Bases' custom chunking Lambda and reranking options first).
+- **Cost at scale:** a large always-on vector store or many queries may be cheaper with pgvector on an existing Aurora cluster.
+- **Control and debugging:** full visibility into every step, custom evals in CI.
+- **Agentic flows:** multi-step tasks → **Bedrock Agents** or **AgentCore** with your own framework (LangGraph, Strands).
+
+**Security checklist to mention:** IAM least privilege for `bedrock:InvokeModel` on specific model ARNs; VPC endpoints for Bedrock; KMS keys for the Knowledge Base and logs; Guardrails for PII and prompt attacks; document-level access control at retrieval; CloudTrail for auditing.
+
+**Cost checklist:** choose the smallest model that passes evals; limit retrieved chunks and max tokens; cache common answers; batch offline work; watch the vector store's always-on cost; tag everything for cost per feature.
+
+**Answer shape:** "I'd launch with Knowledge Bases to prove value in a week, measure quality with a golden set, then replace only the parts where we need more control or lower cost — for example retrieval with pgvector + hybrid search, which is what I built in my P1 project."
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Bedrock vs SageMaker: when do you use each?
@@ -104,6 +126,24 @@ Create a Bedrock Knowledge Base on the same S3 docs bucket (use the quick-create
 - **Pipeline job:** steps (components) connected by inputs/outputs. Steps can reuse cached results.
 - **Components:** reusable, versioned steps defined in YAML.
 - **AutoML:** automated model selection for tabular, vision and NLP tasks.
+
+<!-- deep:cert:start -->
+### Deep dive: MLflow and jobs — how training runs on Azure ML
+
+**MLflow is built in.** Every Azure ML workspace is also an **MLflow tracking server**. In a job, `import mlflow; mlflow.autolog()` records parameters, metrics, the model and artifacts automatically for common libraries (scikit-learn, XGBoost, PyTorch Lightning). You can log your own with `mlflow.log_metric("rmse", 52.3)`. Runs are grouped into **experiments** and compared in the studio. A model logged in **MLflow format** carries its own signature and dependencies, so it can be deployed to an endpoint **without writing a scoring script** (no-code deployment) — a likely exam question.
+
+**Jobs, from simple to complex.**
+- **Command job:** one script with inputs, an environment and a compute target. The YAML lists `code`, `command`, `inputs`, `environment`, `compute`. The CLI uploads the code, builds/pulls the environment image and runs it.
+- **Sweep job:** hyperparameter tuning. Search space (`choice`, `uniform`…), sampling (**grid**, **random**, **Bayesian**), a primary metric with a goal (maximize/minimize), limits (max trials, concurrency), and an **early termination policy** — **Bandit** (stop runs that are worse than the best by a slack factor), **median stopping**, **truncation selection**. Bayesian sampling does not support early termination.
+- **Pipeline job:** steps (components) connected through inputs/outputs; unchanged steps can **reuse cached outputs**; pipelines can be scheduled or triggered.
+- **AutoML:** automatic model and featurization search for tabular (classification, regression, forecasting), vision and NLP tasks.
+
+**CI/CD with GitHub Actions.** The workflow signs in with **OIDC** (`azure/login` with a federated credential — no secret), installs the `ml` CLI extension, and runs `az ml job create -f pipelines/train.yml --stream`. Promotion to production uses **GitHub environments** with required reviewers and a registry to share the approved model with the prod workspace.
+
+**Network isolation.** For production: a **managed virtual network** with "allow only approved outbound" (add outbound rules for PyPI or other sources you need), private endpoints for the workspace, and public network access disabled.
+
+**Worked example.** A data scientist wants to tune a LightGBM model cheaply: a sweep job with random sampling, 40 trials, 4 concurrent, Bandit early termination (slack 0.1, evaluation interval 1), on a CPU cluster with min nodes 0 — then register the best run's MLflow model.
+<!-- deep:cert:end -->
 
 ### Self-check
 

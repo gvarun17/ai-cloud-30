@@ -46,6 +46,24 @@
 - Filter at query time (`WHERE team = 'payments'`) for relevance **and** for access control.
 - Pre-filtering with ANN can lower recall. Test it.
 
+<!-- deep:interview:start -->
+### Deep dive: how vector search finds "similar" text, and how to tune it
+
+**Embeddings capture meaning.** An embedding model maps "How do I reset my password?" and "I forgot my login credentials" to vectors that point in similar directions, even though they share few words. Search = embed the query, find the vectors with the highest **cosine similarity** (the cosine of the angle between them; with normalized vectors, this equals the dot product).
+
+**Why exact search does not scale.** Comparing the query with 10M vectors of 1,024 dimensions = 10 billion multiplications per query. ANN indexes avoid that.
+
+**HNSW in plain words.** Picture several layers of a "small-world" graph: the top layer has few nodes with long links; lower layers are denser. Search enters at the top, greedily moves to the neighbour closest to the query, then drops a layer and repeats, until the bottom layer gives a short list of close candidates. Parameters: `m` (links per node — more links = better recall, more memory), `ef_construction` (build quality), and `ef_search` (how many candidates to explore per query — the main knob for recall vs latency at query time).
+
+**Tuning with your eval set.** Recall@10 vs exact search on 200 real queries: `ef_search = 10` → 0.86 recall, 2 ms; `ef_search = 40` → 0.96, 4 ms; `ef_search = 100` → 0.99, 8 ms. Pick the cheapest setting that meets your retrieval target.
+
+**Metadata filters.** Real RAG needs filters: tenant, team, document type, date, and **permissions**. In pgvector you can combine `WHERE tenant_id = $1` with `ORDER BY embedding <=> $2 LIMIT 10`; watch the plan — a very selective filter can make the ANN index return too few rows (increase `ef_search`, use iterative index scans, or partition by tenant).
+
+**Choosing the store.** Already on Postgres with ≤ a few million vectors and SQL filters → **pgvector**. Hybrid keyword + vector search at large scale, or Bedrock Knowledge Bases' default → **OpenSearch**. Very large, multi-tenant, or a managed vector-only service → Pinecone/Weaviate/Qdrant. Cheap storage for huge, rarely queried sets → **S3 Vectors**.
+
+**Model changes.** Vectors from two different embedding models are not comparable. Changing the model means re-embedding everything into a new index, then switching over.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. What is an embedding, and why does cosine similarity work for search?
@@ -61,6 +79,24 @@ In `psql`, run the same query with `SET hnsw.ef_search = 10;` and then `= 100;`.
 ---
 
 ## 2. Certification — AIF-C01 final review
+
+<!-- deep:cert:start -->
+### Deep dive: exam technique and your one-page summary for tomorrow
+
+**Before the exam (tonight).** Write a one-page summary from memory, then check it: the 5 domains and weights (20/24/28/14/14); the service maps (Day 9); Bedrock features (Day 8); the customization order (prompt → RAG → fine-tune → continued pre-training); training vs inference options; metrics (precision, recall, F1, accuracy trap; ROUGE/BLEU/BERTScore for text); responsible-AI tools (Clarify, A2I, Guardrails, Model Cards); governance tools (CloudTrail, Config, Audit Manager, Artifact, Macie, PrivateLink, KMS).
+
+**During the exam.**
+1. **Read the last sentence first:** what is asked — "MOST cost-effective", "LEAST operational overhead", "MOST secure"? This word picks between two plausible answers.
+2. **Underline the constraints:** "no ML expertise", "must cite sources", "real time", "data must not leave the VPC", "consistent output".
+3. **Eliminate:** usually two options are clearly wrong (wrong service category). Choose between the remaining two by the constraint word.
+4. **Prefer managed** when the question stresses effort/time; prefer **custom** only when it stresses control or a special requirement.
+5. **Flag and move on** after ~90 seconds. Return at the end. Never leave a blank — there is no penalty for guessing.
+6. "Multiple response" questions say how many to pick — check the count.
+
+**Time plan.** 65 questions in 90 minutes ≈ 80 seconds each. At 45 minutes you should be past question 32. Keep 10 minutes for flagged questions.
+
+**Online exam checklist (OnVUE).** Run the system test today; clear desk; ID ready; quiet room; no second monitor; phone away (it may be used for check-in photos only); stable network; join 30 minutes early.
+<!-- deep:cert:end -->
 
 ### Steps
 

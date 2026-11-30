@@ -44,6 +44,27 @@
 3. If yes → a generation problem (prompt, context order, model choice).
 4. Add the case to the eval set so that it never comes back.
 
+<!-- deep:interview:start -->
+### Deep dive: a systematic way to improve a RAG system
+
+When a RAG system gives poor answers, teams often change the model first. Strong engineers measure and fix the pipeline stage by stage.
+
+**1. Build the golden set.** 50–200 real questions with the expected source documents (and reference answers for some). Include easy, hard, ambiguous and **out-of-scope** questions. This set is your test suite.
+
+**2. Measure retrieval separately.** Hit rate@k and MRR. If the right chunk is not in the top 5, no prompt can fix the answer. Typical fixes, in order:
+- better **chunking** (structure-aware, keep headings);
+- **hybrid search** (BM25 + vectors with RRF) — big gains for IDs, error codes, product names;
+- a **reranker** on the top 20–50;
+- **query rewriting** for follow-up questions ("what about the second one?" → a full question);
+- **metadata filters** (product, version, date).
+
+**3. Then measure generation.** Faithfulness (claims supported by context), answer relevance, refusal correctness. Fixes: clearer instructions ("answer only from the context; cite IDs; say you don't know"), put the best chunks first, fewer but better chunks (avoid "lost in the middle"), a stronger model only if the prompt is not the issue.
+
+**4. Make it a loop.** Every user-reported bad answer becomes a new golden-set item. CI runs the evals on every change and blocks regressions.
+
+**Worked example.** Baseline: hit@5 = 0.62, faithfulness 0.81. Structure-aware chunking → hit@5 0.71. Hybrid search → 0.83 (error-code questions fixed). Reranker → 0.90. Prompt with citation rules → faithfulness 0.93. Total cost increase: a reranker call (~30 ms) per question. This kind of story — numbers per change — is exactly what interviewers want to hear about your project.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Your RAG bot gives wrong answers for error codes like `ERR-4012`. Why, and what do you change?
@@ -110,6 +131,37 @@
 - Managed identities for the workspace and compute.
 - RBAC roles: AzureML Data Scientist, AzureML Compute Operator, Contributor, Reader.
 - Network isolation: managed virtual network (allow internet outbound, or allow only approved outbound), private endpoints for the workspace.
+
+<!-- deep:cert:start -->
+### Deep dive: what Azure Machine Learning is, in AWS terms
+
+You know AWS well, so learn Azure ML by mapping it.
+
+| Azure ML | Closest AWS idea |
+| --- | --- |
+| Workspace | A SageMaker domain/project: the home for all ML assets |
+| Compute instance | A SageMaker notebook / Studio instance |
+| Compute cluster (min 0) | SageMaker training compute that scales to zero |
+| Serverless compute | SageMaker managed training without choosing a cluster |
+| Datastore | A registered link to S3 (here: Blob/ADLS) |
+| Data asset (`uri_file`, `uri_folder`, `mltable`) | A versioned dataset reference |
+| Environment | A container image + dependencies (versioned) |
+| Job (command, sweep, pipeline) | Training jobs, tuning jobs, SageMaker Pipelines |
+| Component | A reusable pipeline step |
+| Model registry | SageMaker Model Registry |
+| Managed online endpoint | SageMaker real-time endpoint |
+| Batch endpoint | Batch transform |
+| Registry (shared) | Cross-account model/artifact sharing |
+| MLflow tracking (built in) | SageMaker managed MLflow / Experiments |
+
+**What the workspace needs.** When you create a workspace, Azure creates or links a **storage account** (default datastore and artifacts), a **Key Vault** (secrets, connection keys), **Application Insights** (monitoring of endpoints) and a **Container Registry** (environment images). Exam questions often ask which of these is used for what.
+
+**Identity and access.** Azure uses **Microsoft Entra ID** identities and **Azure RBAC** role assignments (role + principal + scope). Give compute and endpoints **managed identities**, and grant them roles on storage and Key Vault — the same idea as an IAM role on an EC2 instance. Built-in roles: AzureML Data Scientist (run jobs, deploy), AzureML Compute Operator, Reader, Contributor.
+
+**Infrastructure as code.** The exam names **Bicep** (declarative, compiles to ARM) and the **Azure CLI ML extension (v2)**, where jobs, environments and endpoints are YAML files: `az ml job create -f train.yml`. This feels like Terraform + kubectl-style YAML — use that intuition.
+
+**Worked example.** A team wants training to cost nothing when idle, run on GPUs only for jobs, and keep secrets out of code: a compute cluster with min nodes 0 and a GPU SKU, environments in ACR, credentials in Key Vault accessed through the workspace's managed identity, and everything deployed from Bicep in a GitHub Actions workflow.
+<!-- deep:cert:end -->
 
 ### Self-check
 

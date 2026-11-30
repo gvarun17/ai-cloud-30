@@ -21,6 +21,23 @@
 2. Explain RAG from scratch in 5 minutes with no notes. Record it.
 3. Mock 2: answer each question in 2–3 minutes, recorded.
 
+<!-- deep:interview:start -->
+### Deep dive: how to tell your project story so that it sticks
+
+Mock 2 includes "Walk me through your P1 project". This is the question you can prepare best, and it often decides the interview.
+
+**A 3-minute structure**
+1. **Problem (20 s):** "Engineers waste time searching runbooks during incidents. I built a RAG assistant that answers with citations."
+2. **Architecture (60 s):** "Terraform for the VPC, ECS Fargate behind an ALB, Aurora/RDS Postgres with pgvector, Bedrock for embeddings and generation, an ingestion job from S3. CI/CD in GitHub Actions with OIDC, Trivy scans, and evals as a gate."
+3. **Key decisions (40 s):** "pgvector instead of OpenSearch: we already ran Postgres and needed SQL filters at a small scale; I wrote an ADR with a revisit point at 5M vectors. Hybrid search because error codes were missed by vectors alone."
+4. **Results (30 s):** "hit rate@5 went from 0.62 to 0.90; faithfulness 0.93; p95 latency 2.1 s; about $X per 1,000 questions."
+5. **What I'd do next (20 s):** "Multi-tenant access control, streaming responses, prompt caching to cut input cost."
+
+**Prepare for the follow-ups.** "What broke?" (have a real bug story: the ingestion job duplicated chunks until I made it idempotent with upserts). "How would it scale to 100×?" (vector store sizing, read replicas or OpenSearch, caching, Bedrock quotas and cross-region inference). "How do you know it is correct?" (golden set, CI gate, guardrail tests). "What does it cost?" (a real number and the biggest driver).
+
+**Delivery tips.** Lead with the outcome, use numbers, say "I" for your work, keep diagrams simple (5 boxes), and stop after 3 minutes — let the interviewer pick what to dig into.
+<!-- deep:interview:end -->
+
 ### Mock 2 (60 minutes)
 
 1. How does an LLM generate text?
@@ -87,6 +104,32 @@
 1. The official Microsoft practice assessment may not be available yet for AI-300. Use a third-party set (for example Tutorials Dojo or a Udemy practice test).
 2. Time yourself. Use Microsoft Learn for lookups only, as in the real exam.
 3. Log wrong answers by domain in `weak-answers.md`.
+
+<!-- deep:cert:start -->
+### Deep dive: deploying and monitoring models on Azure ML
+
+**Managed online endpoints (real time).** Two objects: the **endpoint** (a stable HTTPS URL and its auth — key or Entra token) and one or more **deployments** behind it (model + environment + scoring code if needed + VM size + instance count). The endpoint's **traffic** setting splits requests between deployments, for example `blue=90 green=10`.
+
+**Safe rollout, step by step.**
+1. `blue` serves 100%.
+2. Create `green` with the new model at **0% traffic**; test it directly (you can invoke a specific deployment).
+3. **Mirror** 10% of live traffic to green: green gets copies, users still get blue's answers. Compare latency and errors.
+4. Shift `blue=90 green=10`, then `50/50`, then `green=100`.
+5. Delete blue. Rollback at any step = set traffic back.
+Autoscaling uses Azure Monitor autoscale rules (CPU, requests). Kubernetes online endpoints run the same on your own AKS cluster.
+
+**Batch endpoints.** For large offline scoring (millions of rows nightly): the endpoint runs a job on a compute cluster, reads input from a datastore, writes outputs to storage. They can also run pipeline components.
+
+**Model registry and promotion.** Register models (with versions and tags) from runs or files. Use an Azure ML **registry** to share an approved model/environment from the dev workspace to the prod workspace without copying files by hand.
+
+**Monitoring in production.**
+- **Data collector:** logs the inputs and outputs of an online deployment to storage.
+- **Model monitoring:** compares production data with a **baseline** (often the training data) on a schedule. Signals: **data drift** (input distributions changed), **prediction drift** (outputs changed), **data quality** (nulls, types, ranges), **feature attribution drift**. Thresholds trigger alerts.
+- **Application Insights:** endpoint latency, errors, request counts.
+- **Retraining:** an alert → Event Grid → a pipeline job (or a GitHub Actions workflow) retrains, evaluates, registers and rolls out with the safe-rollout steps above.
+
+**Worked example.** After a marketing campaign, data drift on "age" exceeds the threshold. Monitoring raises an alert; a retraining pipeline trains on the last 90 days, the new model beats the old one on the holdout set, it is deployed as `green` with mirrored traffic, then promoted.
+<!-- deep:cert:end -->
 
 ### Self-check
 
