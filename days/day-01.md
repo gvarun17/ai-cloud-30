@@ -184,8 +184,60 @@ Code is in [`projects/p1-rag-platform-aws`](../projects/p1-rag-platform-aws).
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Vertical vs horizontal scaling
+
+- **What:** Vertical scaling makes one machine bigger (more CPU, RAM). Horizontal scaling adds more machines behind a load balancer.
+- **When / trade-off:** Vertical is simple but has a ceiling and a single point of failure. Horizontal needs stateless services and a load balancer, but it scales further and survives node loss.
+- **Say it in an interview:** "I scale the stateless tier horizontally and scale the database vertically first, then with read replicas and sharding."
+
+### 4.2 Stateless services
+
+- **What:** A stateless service keeps no user session in its own memory. Session data lives in a shared store (Redis, DynamoDB) or in a signed token.
+- **When / trade-off:** Any instance can serve any request, so auto scaling, rolling deploys and failover are easy. The cost is an extra network call to the session store.
+- **Say it in an interview:** "Keep the app tier stateless so that instances are cattle, not pets."
+
+---
+
+## 5. DSA — Big-O and arrays + hash maps
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Big-O: count how work grows with n. Hash map lookups are O(1) on average.
+- Pattern: trade memory for time — store what you have seen in a set or map.
+- Always state time and space complexity before you code.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Two Sum](https://leetcode.com/problems/two-sum/) | Easy |
+| [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | Easy |
+| [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Vertical vs horizontal scaling; Stateless services (explain each aloud in 1 minute)
+- [ ] DSA (Big-O and arrays + hash maps): Two Sum, Contains Duplicate, Valid Anagram
+<!-- extras-tasks:end -->
 - [ ] Book AIF-C01 (Thu 10 Dec), AI-300 (Thu 17 Dec), AIP-C01 (Tue 29 Dec)
 - [ ] Read the AIF-C01 exam guide and note the 5 domain weights
 - [ ] Study AI and ML basics and answer the 5 self-check questions

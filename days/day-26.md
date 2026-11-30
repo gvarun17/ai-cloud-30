@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 weak domains |
 | 09:30–12:30 | Interview prep: AI system design 2 |
 | 13:30–16:00 | Project: GitHub profile README |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -71,8 +71,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Semantic cache and prompt cache
+
+- **What:** Semantic cache: return a stored answer when a new question's embedding is very close to an old one. Prompt cache: the provider reuses the computed long prompt prefix.
+- **When / trade-off:** Big cost and latency savings. Semantic caches can return wrong answers if the threshold is loose or the data is per user.
+- **Say it in an interview:** "I cache per tenant, with a strict similarity threshold and a short TTL."
+
+### 4.2 Human-in-the-loop agents
+
+- **What:** The agent pauses before risky actions and waits for approval; state is saved (checkpointed) so that it can resume.
+- **When / trade-off:** Safety for writes and money. Adds latency and needs a review UI and timeouts.
+- **Say it in an interview:** "Read tools run freely; write tools need approval through a checkpointed interrupt."
+
+---
+
+## 5. DSA — Design-style coding: tries and caches
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- A trie stores strings by characters; prefix search is O(length).
+- LRU cache = hash map + doubly linked list (or `OrderedDict`): O(1) get and put.
+- These are common in platform interviews because they look like real systems.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Implement Trie (Prefix Tree)](https://leetcode.com/problems/implement-trie-prefix-tree/) | Medium |
+| [LRU Cache](https://leetcode.com/problems/lru-cache/) | Medium |
+| [Time Based Key-Value Store](https://leetcode.com/problems/time-based-key-value-store/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Semantic cache and prompt cache; Human-in-the-loop agents (explain each aloud in 1 minute)
+- [ ] DSA (Design-style coding: tries and caches): Implement Trie (Prefix Tree), LRU Cache, Time Based Key-Value Store
+<!-- extras-tasks:end -->
 - [ ] Design the customer-support agent, aloud and recorded
 - [ ] Answer the 4 interview questions aloud
 - [ ] AIP-C01: re-read notes for the 2 weakest domains

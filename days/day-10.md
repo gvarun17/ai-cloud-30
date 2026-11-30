@@ -112,8 +112,56 @@ In `psql`, run the same query with `SET hnsw.ef_search = 10;` and then `= 100;`.
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Database indexes: B-tree vs LSM-tree
+
+- **What:** B-tree indexes (Postgres, MySQL) are good for reads and range queries. LSM-trees (Cassandra, RocksDB, DynamoDB internals) write to memory and flush sorted files, so writes are fast.
+- **When / trade-off:** Indexes speed up reads but slow down writes and use storage. Index the columns in your WHERE and JOIN clauses, not everything.
+- **Say it in an interview:** "I add indexes from the real query patterns and check them with EXPLAIN."
+
+### 4.2 Read replicas and replication lag
+
+- **What:** Replicas copy the leader's data asynchronously and serve reads.
+- **When / trade-off:** Scales reads, but replicas can be behind. Read-your-own-writes may need the leader.
+- **Say it in an interview:** "After a user writes, I read from the leader for that user for a few seconds."
+
+---
+
+## 5. DSA — Linked lists (light day before the exam)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Two pointers with a gap of n find the n-th node from the end in one pass.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Remove Nth Node From End of List](https://leetcode.com/problems/remove-nth-node-from-end-of-list/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Database indexes: B-tree vs LSM-tree; Read replicas and replication lag (explain each aloud in 1 minute)
+- [ ] DSA (Linked lists (light day before the exam)): Remove Nth Node From End of List
+<!-- extras-tasks:end -->
 - [ ] Study embeddings, similarity measures, HNSW/IVF, vector store options, metadata filters
 - [ ] Answer the 5 interview questions aloud
 - [ ] Mini-lab: compare `ef_search` 10 vs 100

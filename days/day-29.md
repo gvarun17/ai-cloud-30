@@ -59,8 +59,49 @@ Ask a friend, use a mock-interview platform, or record yourself with a timer.
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Cost-aware architecture (unit economics)
+
+- **What:** Measure cost per unit of value: per request, per customer, per 1,000 LLM answers. Design for the unit cost target.
+- **When / trade-off:** Makes cost a design input, not a surprise. Needs tagging and good metrics.
+- **Say it in an interview:** "P1 costs about $X per 1,000 questions; the biggest part is generation tokens."
+
+### 4.2 Data lifecycle and tiering
+
+- **What:** Hot, warm and cold data on different storage (memory/SSD → standard object storage → archive). Retention and deletion rules by policy.
+- **When / trade-off:** Large savings and compliance. Retrieval from cold tiers is slow and can cost money.
+- **Say it in an interview:** "Logs: 14 days hot in CloudWatch, 1 year in S3 IA, then Glacier."
+
+---
+
+## 5. DSA — Mock coding round
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- The coding practice today is Mock A (see section 1). No extra problems.
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Cost-aware architecture (unit economics); Data lifecycle and tiering (explain each aloud in 1 minute)
+<!-- extras-tasks:end -->
 - [ ] Mock A: coding (45 minutes)
 - [ ] Mock B: system design (45 minutes)
 - [ ] Mock C: behavioral + project deep dive (30 minutes)

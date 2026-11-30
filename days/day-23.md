@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 Domain 3 (AI safety, security, governance) |
 | 09:30–12:30 | Interview prep: cloud system design (HA + DR) |
 | 13:30–16:00 | Project: P2 evals, traces and test scenarios |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -111,8 +111,60 @@ Cover: the single-region HA design; the DR choice (warm standby fits RPO 1 min /
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Multi-region active-active
+
+- **What:** Both regions serve traffic and accept writes. Data replicates both ways (DynamoDB global tables, Aurora Global Database for one writer).
+- **When / trade-off:** Near-zero RTO and lower latency for global users. Write conflicts need a rule (last writer wins, CRDTs, or single-writer per key).
+- **Say it in an interview:** "Active-active reads everywhere, but each customer's writes go to a home region."
+
+### 4.2 Leader election and consensus
+
+- **What:** Raft/Paxos let a cluster agree on one leader and one order of changes (etcd, ZooKeeper, Consul). A majority (quorum) must agree.
+- **When / trade-off:** Gives strong consistency for small, critical state. A cluster of 2N+1 nodes survives N failures.
+- **Say it in an interview:** "etcd needs a quorum, so I run 3 or 5 members across AZs."
+
+---
+
+## 5. DSA — Intervals
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Sort by start time first.
+- Merge when the next start ≤ the current end.
+- Greedy by end time to remove the fewest intervals.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Merge Intervals](https://leetcode.com/problems/merge-intervals/) | Medium |
+| [Insert Interval](https://leetcode.com/problems/insert-interval/) | Medium |
+| [Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Multi-region active-active; Leader election and consensus (explain each aloud in 1 minute)
+- [ ] DSA (Intervals): Merge Intervals, Insert Interval, Non-overlapping Intervals
+<!-- extras-tasks:end -->
 - [ ] Study single-region HA and the 4 DR strategies (RTO/RPO/cost)
 - [ ] Design the HA web app with a DR plan in 45 minutes, aloud and recorded
 - [ ] Answer the 4 interview questions aloud

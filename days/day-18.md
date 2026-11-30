@@ -65,8 +65,56 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Circuit breaker
+
+- **What:** After many failures to a dependency, stop calling it for a while (open), then test with a few calls (half-open), then resume (closed).
+- **When / trade-off:** Fails fast and gives the dependency time to recover. Needs a fallback response.
+- **Say it in an interview:** "A circuit breaker plus a cached fallback keeps the page up when recommendations are down."
+
+### 4.2 Bulkhead
+
+- **What:** Isolate resources (thread pools, connection pools, queues, cells) per dependency or tenant, so that one failure cannot use up everything.
+- **When / trade-off:** Limits the blast radius. Some capacity sits idle.
+- **Say it in an interview:** "A slow payment provider can only exhaust its own pool, not the whole service."
+
+---
+
+## 5. DSA — Exam day — one warm-up only (optional)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Keep it light today.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Circuit breaker; Bulkhead (explain each aloud in 1 minute)
+- [ ] DSA (Exam day — one warm-up only (optional)): Merge Sorted Array
+<!-- extras-tasks:end -->
 - [ ] Take the AI-300 exam
 - [ ] Note surprising exam topics in `weak-answers.md`
 - [ ] Read the safety notes (light)

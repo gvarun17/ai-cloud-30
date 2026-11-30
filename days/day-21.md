@@ -97,8 +97,58 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Multi-tenancy models
+
+- **What:** Silo (separate stack per tenant), pool (shared stack, tenant ID on every row), bridge (mix: shared app, separate databases).
+- **When / trade-off:** Silo gives isolation and per-tenant cost clarity but costs more. Pool is efficient but needs strong isolation in code and noisy-neighbor controls.
+- **Say it in an interview:** "Pool for small tenants, silo for regulated or very large tenants."
+
+### 4.2 Cell-based architecture
+
+- **What:** Split the system into independent copies (cells), each serving a slice of customers, with a thin routing layer in front.
+- **When / trade-off:** A failure or bad deploy hits only one cell. Cross-cell features and routing are harder.
+- **Say it in an interview:** "Cells cap the blast radius: one bad deploy affects 5% of customers, not 100%."
+
+---
+
+## 5. DSA — Union-Find (disjoint set)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- `find` with path compression and `union` by rank: almost O(1) per operation.
+- Use it to detect cycles and count connected components.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Redundant Connection](https://leetcode.com/problems/redundant-connection/) | Medium |
+| Redo: 1 graph problem from Days 19–20 | Review |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Multi-tenancy models; Cell-based architecture (explain each aloud in 1 minute)
+- [ ] DSA (Union-Find (disjoint set)): Redundant Connection, Redo: 1 graph problem from Days 19–20
+<!-- extras-tasks:end -->
 - [ ] Mock 3: 15 questions, recorded
 - [ ] Update the resume (headline, projects with numbers, certifications)
 - [ ] Send 10 applications and start the tracking table

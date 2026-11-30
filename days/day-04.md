@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIF-C01 Domain 3 (part 1) |
 | 09:30–12:30 | Interview prep: Terraform and Docker |
 | 13:30–16:00 | Project: P1 on ECS Fargate behind an ALB |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -140,8 +140,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Immutable infrastructure
+
+- **What:** You never patch running servers. You build a new image (AMI or container), deploy it, and remove the old one.
+- **When / trade-off:** No configuration drift, easy rollback, and the same artifact in every environment. It needs a fast build pipeline.
+- **Say it in an interview:** "A deploy is a new image, never an SSH session."
+
+### 4.2 Infrastructure as Code and GitOps
+
+- **What:** IaC describes infrastructure in versioned code (Terraform, Bicep). GitOps makes git the source of truth: an agent (Argo CD, Flux) pulls and applies the desired state.
+- **When / trade-off:** Reviewable, repeatable and auditable changes. GitOps also detects and fixes drift automatically.
+- **Say it in an interview:** "Every change to prod goes through a pull request, a plan and an approval."
+
+---
+
+## 5. DSA — Two pointers
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- On a sorted array, move the left or right pointer based on the current sum.
+- Sort first, then fix one number and use two pointers for the rest (3Sum).
+- Skip duplicates to avoid repeated answers.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) | Medium |
+| [3Sum](https://leetcode.com/problems/3sum/) | Medium |
+| [Container With Most Water](https://leetcode.com/problems/container-with-most-water/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Immutable infrastructure; Infrastructure as Code and GitOps (explain each aloud in 1 minute)
+- [ ] DSA (Two pointers): Two Sum II - Input Array Is Sorted, 3Sum, Container With Most Water
+<!-- extras-tasks:end -->
 - [ ] Study Terraform state, locking, drift, import, moved, for_each vs count
 - [ ] Study Docker layers, multi-stage builds and image hardening
 - [ ] Answer the 6 interview questions aloud

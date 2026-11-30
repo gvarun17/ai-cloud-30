@@ -9,7 +9,7 @@
 | 07:00–09:30 | Certification: AI-300 Domains 4–5 + practice test 2 |
 | 10:00–12:30 | Interview prep: LangGraph, MCP, multi-agent |
 | 13:30–16:00 | Project: P3 training pipeline with MLflow |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Study weak domains |
 
 ---
@@ -120,8 +120,58 @@ Install `langgraph`. Build a 2-node graph (`agent` → `tools` → `agent`) with
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Saga pattern
+
+- **What:** A long business transaction across services is a chain of local transactions. If one step fails, compensating actions undo the earlier steps. Choreography (events) or orchestration (Step Functions).
+- **When / trade-off:** Avoids distributed locks and two-phase commit. Compensations must be designed and tested.
+- **Say it in an interview:** "Order → payment → inventory as a saga, with refund and release as compensations."
+
+### 4.2 Transactional outbox
+
+- **What:** Write the business change and an "event to publish" row in the same DB transaction. A relay reads the outbox and publishes to the broker.
+- **When / trade-off:** Solves the dual-write problem (DB updated but event lost). Adds a relay process.
+- **Say it in an interview:** "Never write to the DB and the broker separately; use an outbox."
+
+---
+
+## 5. DSA — Heaps for scheduling and streams
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Greedy + heap: always process the most frequent or most urgent item next.
+- Two heaps (max-heap for the lower half, min-heap for the upper half) give a running median.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Task Scheduler](https://leetcode.com/problems/task-scheduler/) | Medium |
+| [Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Hard |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Saga pattern; Transactional outbox (explain each aloud in 1 minute)
+- [ ] DSA (Heaps for scheduling and streams): Task Scheduler, Find Median from Data Stream
+<!-- extras-tasks:end -->
 - [ ] Study LangGraph (state, nodes, edges, checkpointers, interrupts)
 - [ ] Study MCP (servers, clients, tools/resources/prompts, transports, security)
 - [ ] Study multi-agent patterns and their costs

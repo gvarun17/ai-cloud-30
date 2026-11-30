@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIF-C01 Domain 3 (part 2) |
 | 09:30–12:30 | Interview prep: Kubernetes |
 | 13:30–16:00 | Project: P1 GitHub Actions pipeline |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -184,8 +184,60 @@ Then add a readiness probe and a memory limit of `20Mi`. Watch for OOMKilled und
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Service discovery
+
+- **What:** Services find each other by name, not by IP. Options: DNS (Kubernetes Services, Cloud Map), a registry (Consul), or a service mesh.
+- **When / trade-off:** Needed when instances come and go. DNS-based discovery is simple but caching can send traffic to dead instances.
+- **Say it in an interview:** "In Kubernetes, the Service name is the stable address; endpoints change underneath."
+
+### 4.2 Reconciliation loops (self-healing)
+
+- **What:** A controller compares the desired state with the actual state and acts to close the gap, again and again. This is how Kubernetes, ASGs and Terraform-style tools work.
+- **When / trade-off:** Systems recover from failures without humans. Bad desired state is also enforced, so changes must be reviewed.
+- **Say it in an interview:** "I design operators and platforms as level-triggered loops, not one-time scripts."
+
+---
+
+## 5. DSA — Sliding window
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Grow the window with the right pointer; shrink it with the left pointer when a rule breaks.
+- Keep counts of what is inside the window in a map.
+- Typical complexity: O(n) time, O(k) space.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/) | Easy |
+| [Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Medium |
+| [Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Service discovery; Reconciliation loops (self-healing) (explain each aloud in 1 minute)
+- [ ] DSA (Sliding window): Best Time to Buy and Sell Stock, Longest Substring Without Repeating Characters, Longest Repeating Character Replacement
+<!-- extras-tasks:end -->
 - [ ] Study Kubernetes architecture, workloads, services, probes, requests/limits
 - [ ] Learn the troubleshooting playbook table
 - [ ] Answer the 6 interview questions aloud
@@ -195,7 +247,6 @@ Then add a readiness probe and a memory limit of `20Mi`. Watch for OOMKilled und
 - [ ] P1: GitHub OIDC provider and deploy role in Terraform
 - [ ] P1: CI workflow (tests, build, Trivy scan, push, deploy)
 - [ ] P1: a push to main deploys a new image to ECS
-- [ ] Python: 2 medium problems (two pointers, sliding window)
 
 ## Resources
 

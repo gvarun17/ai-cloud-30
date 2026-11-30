@@ -71,8 +71,56 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Sharding (partitioning)
+
+- **What:** Split data across many databases by a key: by hash (even spread) or by range (good for range queries, risk of hot spots).
+- **When / trade-off:** Scales writes and storage. Cross-shard queries and transactions become hard, and resharding is costly.
+- **Say it in an interview:** "Pick the shard key from the main access pattern, for example customer_id."
+
+### 4.2 Consistent hashing
+
+- **What:** Nodes and keys sit on a hash ring; each key goes to the next node on the ring. Adding a node moves only about 1/N of the keys. Virtual nodes even out the load.
+- **When / trade-off:** Used in caches, DynamoDB-style stores and load balancers.
+- **Say it in an interview:** "Consistent hashing keeps cache misses low when we add or remove nodes."
+
+---
+
+## 5. DSA — Exam day — one warm-up only (optional)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Keep it light today.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Middle of the Linked List](https://leetcode.com/problems/middle-of-the-linked-list/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Sharding (partitioning); Consistent hashing (explain each aloud in 1 minute)
+- [ ] DSA (Exam day — one warm-up only (optional)): Middle of the Linked List
+<!-- extras-tasks:end -->
 - [ ] Take the AIF-C01 exam
 - [ ] Note surprising exam topics in `weak-answers.md`
 - [ ] Read the RAG pipeline notes (light)

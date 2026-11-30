@@ -53,8 +53,49 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Bloom filter
+
+- **What:** A small bit array that answers "definitely not present" or "maybe present" for a set. No false negatives; some false positives.
+- **When / trade-off:** Saves expensive lookups (DB reads, cache misses). It cannot list or delete items (counting variants can delete).
+- **Say it in an interview:** "A Bloom filter in front of the DB skips lookups for keys that do not exist."
+
+### 4.2 Write-ahead log (WAL)
+
+- **What:** Before changing data, the system appends the change to a durable log. After a crash, it replays the log. Replication can also ship the log.
+- **When / trade-off:** Gives durability and is the basis of replication in Postgres, Kafka and etcd.
+- **Say it in an interview:** "Postgres replicas stream the WAL; that is why replication lag is measured in log position."
+
+---
+
+## 5. DSA — Exam day — no DSA today
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Rest your mind for the exam. Keep 2–3 problems a week after today.
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Bloom filter; Write-ahead log (WAL) (explain each aloud in 1 minute)
+<!-- extras-tasks:end -->
 - [ ] Take the AIP-C01 exam
 - [ ] If needed: read the score report and book the retake
 - [ ] Final check of resume, LinkedIn and GitHub links and numbers

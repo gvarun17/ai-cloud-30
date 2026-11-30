@@ -120,8 +120,59 @@ Write `README.md` in the P1 repo with these sections:
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Telemetry pipeline
+
+- **What:** Apps emit metrics, logs and traces (OpenTelemetry) to collectors, which filter, sample and route them to backends.
+- **When / trade-off:** A collector layer lets you change vendors and control cost (sampling, dropping debug logs).
+- **Say it in an interview:** "Collect everything at the edge, then sample and route centrally to control cost."
+
+### 4.2 Backpressure
+
+- **What:** A slow consumer signals the producer to slow down (bounded queues, 429 responses, TCP flow control) instead of being overwhelmed.
+- **When / trade-off:** Protects the system under load. Without it, queues grow without limit and latency explodes.
+- **Say it in an interview:** "Bounded queues plus 429s keep a slow dependency from taking down the caller."
+
+---
+
+## 5. DSA — Monotonic stack + weekly review
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- A monotonic stack keeps items in increasing or decreasing order; pop while the new item breaks the order.
+- It answers "next greater / next smaller element" in O(n).
+- Review: solve again 2 problems from this week that you found hard, without looking.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Daily Temperatures](https://leetcode.com/problems/daily-temperatures/) | Medium |
+| Redo: your 2 hardest problems from Days 1–6 | Review |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Telemetry pipeline; Backpressure (explain each aloud in 1 minute)
+- [ ] DSA (Monotonic stack + weekly review): Daily Temperatures, Redo: your 2 hardest problems from Days 1–6
+<!-- extras-tasks:end -->
 - [ ] Study the three signals, golden signals, SLI/SLO/error budget, burn-rate alerts
 - [ ] Study the FinOps levers table
 - [ ] Mock 1: 20 questions in 60 minutes, recorded

@@ -117,8 +117,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Event-driven architecture
+
+- **What:** Services react to events ("OrderPlaced") instead of calling each other directly.
+- **When / trade-off:** Loose coupling and easy extension. Harder to trace and debug; needs good observability and event contracts.
+- **Say it in an interview:** "I use events between bounded contexts and direct calls only where the caller needs the answer now."
+
+### 4.2 Delivery semantics
+
+- **What:** At-most-once (may lose), at-least-once (may duplicate), exactly-once (hard; usually at-least-once plus idempotent processing).
+- **When / trade-off:** Most cloud messaging is at-least-once. Design consumers to handle duplicates.
+- **Say it in an interview:** "Exactly-once in practice means at-least-once delivery with idempotent consumers."
+
+---
+
+## 5. DSA — Binary search trees
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- In-order traversal of a BST gives sorted order.
+- Validate with (low, high) bounds passed down the recursion.
+- Use the BST property to choose one side (LCA, search).
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Validate Binary Search Tree](https://leetcode.com/problems/validate-binary-search-tree/) | Medium |
+| [Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) | Medium |
+| [Lowest Common Ancestor of a Binary Search Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Event-driven architecture; Delivery semantics (explain each aloud in 1 minute)
+- [ ] DSA (Binary search trees): Validate Binary Search Tree, Kth Smallest Element in a BST, Lowest Common Ancestor of a Binary Search Tree
+<!-- extras-tasks:end -->
 - [ ] Read weak answers from Days 8–13 aloud
 - [ ] Explain RAG from scratch in 5 minutes, recorded
 - [ ] Mock 2: 20 questions in 60 minutes, recorded

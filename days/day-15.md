@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AI-300 GenAIOps infrastructure |
 | 09:30–12:30 | Interview prep: agent basics |
 | 13:30–16:00 | Project: P3 Bicep + GitHub Actions OIDC |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -124,8 +124,60 @@ Code goes in [`projects/p3-azure-mlops`](../projects/p3-azure-mlops) (copy it to
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Microservices vs modular monolith
+
+- **What:** A modular monolith is one deployable app with strict internal modules. Microservices split modules into separate deployables with their own data.
+- **When / trade-off:** Microservices help large teams deploy on their own, but add network calls, distributed data and ops cost. Start modular; split where teams or scaling need it.
+- **Say it in an interview:** "I split a service out when a team or a scaling need demands it, not by default."
+
+### 4.2 API gateway and backend-for-frontend (BFF)
+
+- **What:** A gateway is one entry point for auth, rate limits, routing and request transforms. A BFF is a thin API made for one client type (web, mobile).
+- **When / trade-off:** Central policy and simpler clients. The gateway must not become a monolith of business logic.
+- **Say it in an interview:** "Cross-cutting concerns live in the gateway; business logic stays in services."
+
+---
+
+## 5. DSA — Heaps (priority queues)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Python `heapq` is a min-heap; push negatives for a max-heap.
+- Keep a heap of size k for "k largest / k closest": O(n log k).
+- Push and pop are O(log n); peek is O(1).
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/) | Easy |
+| [Last Stone Weight](https://leetcode.com/problems/last-stone-weight/) | Easy |
+| [K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Microservices vs modular monolith; API gateway and backend-for-frontend (BFF) (explain each aloud in 1 minute)
+- [ ] DSA (Heaps (priority queues)): Kth Largest Element in a Stream, Last Stone Weight, K Closest Points to Origin
+<!-- extras-tasks:end -->
 - [ ] Study the agent loop, workflow vs agent, patterns, safety limits and memory
 - [ ] Answer the 5 interview questions aloud
 - [ ] Mini-lab: a 1-tool agent loop with max 5 steps

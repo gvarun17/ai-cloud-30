@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIF-C01 Domain 1 |
 | 09:30–12:30 | Interview prep: compute, storage, databases |
 | 13:30–16:00 | Project: P1 ECR + RDS |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -153,8 +153,60 @@ Create an SQS queue with a DLQ (maxReceiveCount = 3). Send a message, receive it
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Load balancing algorithms
+
+- **What:** Round robin (each server in turn), least connections (the server with fewest active requests), weighted (bigger servers get more), IP hash / consistent hashing (the same client goes to the same server).
+- **When / trade-off:** Least connections fits long or uneven requests. Hashing gives stickiness for caches but can make hot spots.
+- **Say it in an interview:** "For uneven request times I prefer least outstanding requests, which ALB supports."
+
+### 4.2 Caching strategies
+
+- **What:** Cache-aside: the app reads the cache, and on a miss reads the DB and fills the cache. Write-through: write the cache and the DB together. Write-back: write the cache now, the DB later.
+- **When / trade-off:** Cache-aside is the default and simple. Write-through keeps the cache fresh but slows writes. Write-back is fast but can lose data. Always plan TTLs and invalidation.
+- **Say it in an interview:** "I use cache-aside with a TTL, and delete the key on update to avoid stale reads."
+
+---
+
+## 5. DSA — Hashing patterns
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Group by a key (sorted string, character count tuple).
+- Counting with `collections.Counter`; top-k with a heap or bucket sort.
+- Prefix and suffix products avoid division.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Group Anagrams](https://leetcode.com/problems/group-anagrams/) | Medium |
+| [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | Medium |
+| [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Load balancing algorithms; Caching strategies (explain each aloud in 1 minute)
+- [ ] DSA (Hashing patterns): Group Anagrams, Top K Frequent Elements, Product of Array Except Self
+<!-- extras-tasks:end -->
 - [ ] Study EC2, ASG, ALB/NLB, S3 and the database choices
 - [ ] Answer the 6 interview questions aloud
 - [ ] Mini-lab: SQS queue with a DLQ
@@ -164,7 +216,6 @@ Create an SQS queue with a DLQ (maxReceiveCount = 3). Send a message, receive it
 - [ ] P1: ECR module with scan on push and a lifecycle policy
 - [ ] P1: RDS module (private, encrypted, password in Secrets Manager)
 - [ ] P1: enable the pgvector extension
-- [ ] Python: 2 easy problems (arrays, hash maps)
 
 ## Resources
 

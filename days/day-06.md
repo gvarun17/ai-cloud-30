@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIF-C01 Domains 4 and 5 |
 | 09:30–12:30 | Interview prep: CI/CD and cloud security |
 | 13:30–16:00 | Project: P1 CloudWatch dashboard and alarms |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -164,8 +164,60 @@ Add `gitleaks` to the P1 CI workflow as a job that runs on every pull request:
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Zero-trust networking
+
+- **What:** No request is trusted because of where it comes from. Every call is authenticated and authorized (mTLS, IAM, short-lived tokens).
+- **When / trade-off:** Limits the blast radius of a breach. It adds identity infrastructure and some latency.
+- **Say it in an interview:** "Network location is not identity; every service call carries a verifiable identity."
+
+### 4.2 Defense in depth
+
+- **What:** Several independent layers of security: edge (WAF), network (SGs, NACLs), identity (IAM), workload (pod security), data (encryption), and detection (GuardDuty).
+- **When / trade-off:** One failed control does not mean a breach. More layers mean more to operate.
+- **Say it in an interview:** "I assume each layer will fail sometime, so no single control protects the data."
+
+---
+
+## 5. DSA — Stacks
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Use a stack for matching pairs and for "most recent" items.
+- Keep extra data per stack entry (for example the current minimum).
+- Evaluate expressions by pushing operands and popping on operators.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | Easy |
+| [Min Stack](https://leetcode.com/problems/min-stack/) | Medium |
+| [Evaluate Reverse Polish Notation](https://leetcode.com/problems/evaluate-reverse-polish-notation/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Zero-trust networking; Defense in depth (explain each aloud in 1 minute)
+- [ ] DSA (Stacks): Valid Parentheses, Min Stack, Evaluate Reverse Polish Notation
+<!-- extras-tasks:end -->
 - [ ] Study the pipeline stages, deployment strategies and DB migration pattern
 - [ ] Study secrets management, OIDC and the shared responsibility model
 - [ ] Answer the 6 interview questions aloud
@@ -175,7 +227,6 @@ Add `gitleaks` to the P1 CI workflow as a job that runs on every pull request:
 - [ ] Answer the 6 self-check questions
 - [ ] P1: SNS topic, alarms and dashboard in Terraform
 - [ ] P1: fire a test alarm and receive the email
-- [ ] Python: 2 medium problems (stacks, queues)
 
 ## Resources
 

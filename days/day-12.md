@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AI-300 study guide, Azure basics, MLOps infrastructure |
 | 09:30–12:30 | Interview prep: advanced RAG and failure modes |
 | 13:30–16:00 | Project: P1 golden set + evals in CI |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -146,8 +146,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 CAP and PACELC
+
+- **What:** CAP: during a network partition, choose consistency or availability. PACELC adds: else (no partition), choose latency or consistency.
+- **When / trade-off:** Most systems pick per operation: strong consistency for money, eventual for feeds and counters.
+- **Say it in an interview:** "Payments are CP; the product catalog view can be AP with eventual consistency."
+
+### 4.2 Consistency models
+
+- **What:** Strong (every read sees the latest write), read-your-writes, monotonic reads, eventual (all replicas agree over time).
+- **When / trade-off:** Stronger models cost latency and availability. State the model you need for each data type.
+- **Say it in an interview:** "Users must see their own edits at once, but others can see them a second later."
+
+---
+
+## 5. DSA — Trees: depth-first search
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Recursion: solve for the left and right subtrees, then combine.
+- Return values up the tree (height); track a global answer (diameter).
+- Time O(n), space O(h) for the call stack.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Easy |
+| [Maximum Depth of Binary Tree](https://leetcode.com/problems/maximum-depth-of-binary-tree/) | Easy |
+| [Diameter of Binary Tree](https://leetcode.com/problems/diameter-of-binary-tree/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: CAP and PACELC; Consistency models (explain each aloud in 1 minute)
+- [ ] DSA (Trees: depth-first search): Invert Binary Tree, Maximum Depth of Binary Tree, Diameter of Binary Tree
+<!-- extras-tasks:end -->
 - [ ] Study retrieval improvements and the failure-mode table
 - [ ] Practice "how to debug a bad RAG answer"
 - [ ] Answer the 5 interview questions aloud

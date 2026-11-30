@@ -9,7 +9,7 @@
 | 07:00–09:30 | Certification: AIP-C01 practice exam 2 + review |
 | 10:00–12:30 | Interview prep: troubleshooting scenarios |
 | 13:30–16:00 | Project: resume bullets with real numbers |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Study weak domains |
 
 ---
@@ -68,8 +68,59 @@ Pick 5 scenarios at random and answer each with the fixed method, recorded.
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Distributed tracing and correlation IDs
+
+- **What:** A trace ID passes through every service call (W3C traceparent header). Logs include the trace ID so that you can join logs and traces.
+- **When / trade-off:** Finds where time and errors come from across services. Needs sampling to control cost.
+- **Say it in an interview:** "The first thing I check in an incident is one slow trace end to end."
+
+### 4.2 Chaos engineering
+
+- **What:** Inject failures on purpose (kill instances, add latency, break an AZ) in a controlled way to test resilience (AWS FIS, Chaos Mesh).
+- **When / trade-off:** Finds weak points before real incidents. Start small, in staging, with a stop condition.
+- **Say it in an interview:** "Every game day has a hypothesis, a blast-radius limit and an abort switch."
+
+---
+
+## 5. DSA — Practical coding for DevOps/platform rounds
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Interviewers for cloud roles often ask real-world tasks instead of puzzles.
+- Write clean functions, handle bad input, add a small test, and talk about edge cases.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| Parse an access log and print the top 5 status codes and top 5 slowest paths | Practical |
+| Write a token-bucket rate limiter class with `allow(key)` | Practical |
+| Write a `retry` decorator with exponential backoff, jitter and a max attempt count | Practical |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Distributed tracing and correlation IDs; Chaos engineering (explain each aloud in 1 minute)
+- [ ] DSA (Practical coding for DevOps/platform rounds): Parse an access log and print the top 5 status codes and top 5 slowest paths, Write a token-bucket rate limiter class with `allow(key)`, Write a `retry` decorator with exponential backoff, jitter and a max attempt count
+<!-- extras-tasks:end -->
 - [ ] Learn the 5-step debug method
 - [ ] Answer 10 troubleshooting scenarios, timed
 - [ ] Record 5 random scenarios with the fixed method

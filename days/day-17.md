@@ -98,8 +98,56 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 CQRS
+
+- **What:** Command Query Responsibility Segregation: separate the write model from one or more read models that are optimized for queries.
+- **When / trade-off:** Fast, flexible reads at scale. Read models are eventually consistent and there is more code.
+- **Say it in an interview:** "Writes go to Postgres; a projection keeps a denormalized search index for reads."
+
+### 4.2 Event sourcing
+
+- **What:** Store every change as an immutable event; the current state is rebuilt by replaying events.
+- **When / trade-off:** Full audit history and time travel. Harder schema changes, and you need snapshots for speed.
+- **Say it in an interview:** "Good for ledgers and audit-heavy domains, overkill for simple CRUD."
+
+---
+
+## 5. DSA — Heaps (light day before the exam)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Quickselect finds the k-th largest in O(n) on average; a heap gives O(n log k).
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: CQRS; Event sourcing (explain each aloud in 1 minute)
+- [ ] DSA (Heaps (light day before the exam)): Kth Largest Element in an Array
+<!-- extras-tasks:end -->
 - [ ] Study retrieval metrics, answer metrics, golden datasets, LLM-as-a-judge, CI and online evals
 - [ ] Answer the 5 interview questions aloud
 - [ ] AI-300 practice test 3, score ≥ 80%

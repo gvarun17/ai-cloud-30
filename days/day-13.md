@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AI-300 infrastructure (part 2) + ML lifecycle (part 1) |
 | 09:30–12:30 | Interview prep: AWS AI services |
 | 13:30–16:00 | Project: P1 Bedrock Guardrails + injection tests |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -142,8 +142,59 @@ Create a Bedrock Knowledge Base on the same S3 docs bucket (use the quick-create
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Queues vs streams
+
+- **What:** A queue (SQS, RabbitMQ) gives each message to one consumer and deletes it. A stream (Kafka, Kinesis) keeps an ordered log that many consumer groups can read and replay.
+- **When / trade-off:** Queues are simple work distribution. Streams fit event history, replay and many independent readers.
+- **Say it in an interview:** "Jobs go to SQS; business events go to Kafka so that new services can replay them."
+
+### 4.2 Pub/sub and fan-out
+
+- **What:** A publisher sends one event; every subscriber gets a copy (SNS → several SQS queues, EventBridge rules).
+- **When / trade-off:** Decouples producers from consumers. You need schema versioning and idempotent consumers.
+- **Say it in an interview:** "SNS fans out to one SQS queue per consumer so each can fail and retry on its own."
+
+---
+
+## 5. DSA — Trees: breadth-first search
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Use a queue (`collections.deque`); process one level at a time with `for _ in range(len(q))`.
+- Level-order traversal answers "per level" questions (right side view, averages).
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | Medium |
+| [Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) | Medium |
+| [Same Tree](https://leetcode.com/problems/same-tree/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Queues vs streams; Pub/sub and fan-out (explain each aloud in 1 minute)
+- [ ] DSA (Trees: breadth-first search): Binary Tree Level Order Traversal, Binary Tree Right Side View, Same Tree
+<!-- extras-tasks:end -->
 - [ ] Study Bedrock features (KB, Agents, AgentCore, Guardrails, evaluation, throughput)
 - [ ] Learn the build vs managed table
 - [ ] Answer the 4 interview questions aloud

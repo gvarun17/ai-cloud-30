@@ -9,7 +9,7 @@
 | 07:00–09:30 | Certification: AIF-C01 practice exam 2 + review |
 | 10:00–12:30 | Interview prep: how LLMs work |
 | 13:30–16:00 | Project: P1 Bedrock call with token and cost logging |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Study weak domains |
 
 ---
@@ -127,8 +127,60 @@ Use a tokenizer (for example `tiktoken` or the Hugging Face tokenizer of an open
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Latency numbers to know
+
+- **What:** Memory read ~100 ns; SSD read ~100 µs; same-AZ network round trip ~0.5 ms; cross-region round trip 50–150 ms; LLM time to first token ~0.3–2 s.
+- **When / trade-off:** Use them for quick estimates and to spot where time goes in a design.
+- **Say it in an interview:** "A cross-region call in the hot path costs more than 100 database lookups in memory."
+
+### 4.2 Throughput, latency and Little's law
+
+- **What:** Little's law: items in the system = arrival rate × time in system. With 200 RPS and 0.5 s latency, about 100 requests are in flight.
+- **When / trade-off:** Use it to size thread pools, connection pools and concurrency limits.
+- **Say it in an interview:** "At 200 RPS and 500 ms, I need about 100 concurrent workers, plus headroom."
+
+---
+
+## 5. DSA — Binary search
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Search a sorted space by halving it: O(log n).
+- Use `lo <= hi` or `lo < hi` consistently; check the mid-point update to avoid infinite loops.
+- Binary search on the answer: find the smallest value that makes a condition true.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Binary Search](https://leetcode.com/problems/binary-search/) | Easy |
+| [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) | Medium |
+| [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Latency numbers to know; Throughput, latency and Little's law (explain each aloud in 1 minute)
+- [ ] DSA (Binary search): Binary Search, Search in Rotated Sorted Array, Koko Eating Bananas
+<!-- extras-tasks:end -->
 - [ ] Study tokenization, self-attention, decoding, training stages, KV cache
 - [ ] Answer the 6 interview questions aloud (do the cost estimate on paper)
 - [ ] Mini-lab: count tokens for text, code and JSON
@@ -139,7 +191,6 @@ Use a tokenizer (for example `tiktoken` or the Hugging Face tokenizer of an open
 - [ ] P1: `llm.py` with the Converse API, token usage and cost logging
 - [ ] P1: least-privilege Bedrock permission on the task role
 - [ ] P1: token and cost metrics on the dashboard
-- [ ] Python: 2 medium problems (heaps)
 
 ## Resources
 

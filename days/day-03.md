@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIF-C01 Domain 2 |
 | 09:30–12:30 | Interview prep: networking and Linux |
 | 13:30–16:00 | Project: P1 FastAPI app + Dockerfile |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -183,8 +183,60 @@ Data selection → model selection → pre-training → fine-tuning → evaluati
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 CDN and edge caching
+
+- **What:** A CDN keeps copies of content at edge locations near users. The cache key (path, headers, query strings) and the TTL decide what is cached.
+- **When / trade-off:** Large latency and cost savings for static and cacheable content. Risk: stale content and cache-key mistakes that leak private data.
+- **Say it in an interview:** "Version static file names so that deploys never need a cache invalidation."
+
+### 4.2 DNS-based global routing
+
+- **What:** DNS answers differ by user location, latency or health (Route 53 latency, geolocation, failover policies). This is a simple form of global server load balancing.
+- **When / trade-off:** Cheap and simple, but DNS caching (TTL) slows failover. Anycast (Global Accelerator) fails over faster.
+- **Say it in an interview:** "For fast regional failover I add Global Accelerator; DNS alone depends on client TTLs."
+
+---
+
+## 5. DSA — Strings and sets
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Two indexes from both ends for palindromes; skip non-alphanumeric characters.
+- Use a set to find sequence starts (a number whose n-1 is not in the set).
+- Python strings are immutable: build with a list and `''.join()`.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Valid Palindrome](https://leetcode.com/problems/valid-palindrome/) | Easy |
+| [Longest Common Prefix](https://leetcode.com/problems/longest-common-prefix/) | Easy |
+| [Longest Consecutive Sequence](https://leetcode.com/problems/longest-consecutive-sequence/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: CDN and edge caching; DNS-based global routing (explain each aloud in 1 minute)
+- [ ] DSA (Strings and sets): Valid Palindrome, Longest Common Prefix, Longest Consecutive Sequence
+<!-- extras-tasks:end -->
 - [ ] Practice the "what happens when you type a URL" answer (3 minutes, recorded)
 - [ ] Study DNS records, Route 53 policies and CloudFront caching
 - [ ] Learn the Linux troubleshooting command table
@@ -195,7 +247,6 @@ Data selection → model selection → pre-training → fine-tuning → evaluati
 - [ ] Answer the 5 self-check questions
 - [ ] P1: FastAPI app with /healthz and a test
 - [ ] P1: multi-stage Dockerfile, non-root user, image runs locally
-- [ ] Python: 2 easy problems (strings)
 
 ## Resources
 

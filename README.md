@@ -34,6 +34,8 @@ Start: **Mon 30 Nov 2026**. End: **Tue 29 Dec 2026**.
    - **Certification:** the exam domain, a detailed explanation, and self-check questions.
    - **Project:** the build task for the day.
    - **Lab:** step-by-step hands-on work.
+   - **System design and architecture:** 2 concepts a day, each with the trade-off and a line to say in an interview.
+   - **DSA:** the pattern of the day, key ideas, and 2–3 practice problems (LeetCode links).
    - **Tasks:** a checklist. The same checklist is in the GitHub issue for that day.
 2. Work through the time blocks for the day.
 3. Tick the tasks in the issue. Close the issue when the day is done.
@@ -46,8 +48,8 @@ Start: **Mon 30 Nov 2026**. End: **Tue 29 Dec 2026**.
 | 07:00–09:00 | Certification study |
 | 09:30–12:30 | Interview prep |
 | 13:30–16:00 | Project |
-| 16:30–17:30 | Python practice + interview questions aloud |
-| 20:00–20:30 | Review wrong answers |
+| 16:30–17:30 | DSA practice + interview questions aloud |
+| 20:00–20:30 | 2 system design concepts + review wrong answers |
 
 Practice-exam days, the day before an exam, exam days and Sundays use different blocks. Each day file shows its blocks.
 

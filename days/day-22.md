@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 Domain 2 scenario practice |
 | 09:30–12:30 | Interview prep: system design fundamentals |
 | 13:30–16:00 | Project: P2 on EKS with Helm and CI/CD |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -92,8 +92,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Back-of-envelope estimation
+
+- **What:** 1 day ≈ 10⁵ seconds; 1M requests/day ≈ 12 RPS; peak ≈ 2–3× average. Storage = items × size × retention. Bandwidth = RPS × payload size.
+- **When / trade-off:** Shows you can size a system before you choose components.
+- **Say it in an interview:** "100M writes a month is about 40 writes a second on average, so one DB node is fine for writes."
+
+### 4.2 Data modeling from access patterns
+
+- **What:** List the queries first, then design tables and keys. SQL for relations and ad-hoc queries; NoSQL (DynamoDB) when access patterns are known and scale is large.
+- **When / trade-off:** A NoSQL model fitted to known queries is fast but rigid. SQL is flexible but needs care at very large scale.
+- **Say it in an interview:** "In DynamoDB I design keys from the access patterns, often a single-table design."
+
+---
+
+## 5. DSA — Backtracking
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Build a choice, recurse, then undo the choice ("choose → explore → unchoose").
+- Prune branches early when they cannot lead to an answer.
+- Complexity is often exponential: say it out loud.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Subsets](https://leetcode.com/problems/subsets/) | Medium |
+| [Combination Sum](https://leetcode.com/problems/combination-sum/) | Medium |
+| [Permutations](https://leetcode.com/problems/permutations/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Back-of-envelope estimation; Data modeling from access patterns (explain each aloud in 1 minute)
+- [ ] DSA (Backtracking): Subsets, Combination Sum, Permutations
+<!-- extras-tasks:end -->
 - [ ] Learn the 7-step system design method
 - [ ] Study the building-blocks table
 - [ ] Design a URL shortener in 45 minutes, aloud and recorded

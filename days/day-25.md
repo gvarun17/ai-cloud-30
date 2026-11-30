@@ -9,7 +9,7 @@
 | 07:00–09:30 | Certification: AIP-C01 official practice exam 1 + review |
 | 10:00–12:30 | Interview prep: AI system design 1 |
 | 13:30–16:00 | Project: polish all READMEs, pin repos |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Study weak domains |
 
 ---
@@ -70,8 +70,60 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Vector search at scale
+
+- **What:** ANN indexes (HNSW, IVF-PQ) find similar vectors fast. At scale: shard by tenant or ID range, quantize vectors, and filter with metadata.
+- **When / trade-off:** Memory is the main cost. Recall falls with aggressive quantization or filtering.
+- **Say it in an interview:** "20M 1,024-dim vectors are ~80 GB raw, so I quantize or reduce dimensions."
+
+### 4.2 LLM gateway
+
+- **What:** One internal service in front of all model providers: auth, quotas per team, routing, fallbacks, caching, logging, PII masking and cost tracking.
+- **When / trade-off:** Central control and one place to change providers. It must be highly available and add little latency.
+- **Say it in an interview:** "Teams call the gateway, never the model APIs directly."
+
+---
+
+## 5. DSA — Dynamic programming (more patterns)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Subsequence DP (LIS): dp[i] = best ending at i; O(n²), or O(n log n) with binary search.
+- Word Break: dp[i] = can the prefix of length i be split.
+- Grid DP: dp[r][c] = dp[r-1][c] + dp[r][c-1].
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/) | Medium |
+| [Word Break](https://leetcode.com/problems/word-break/) | Medium |
+| [Unique Paths](https://leetcode.com/problems/unique-paths/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Vector search at scale; LLM gateway (explain each aloud in 1 minute)
+- [ ] DSA (Dynamic programming (more patterns)): Longest Increasing Subsequence, Word Break, Unique Paths
+<!-- extras-tasks:end -->
 - [ ] Design document Q&A for 1M documents, aloud and recorded
 - [ ] Answer the 4 interview questions aloud
 - [ ] AIP-C01 practice exam 1 under real conditions

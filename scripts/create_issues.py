@@ -110,7 +110,7 @@ def main():
         body = (
             f"📘 **Day guide:** [{f.name}]({url})\n\n"
             f"### Time blocks\n\n{section(text, 'Time blocks')}\n\n"
-            f"### Tasks\n\n{section(text, 'Tasks')}\n\n"
+            f"### Tasks\n\n{chr(10).join(l for l in section(text, 'Tasks').splitlines() if not l.startswith('<!--'))}\n\n"
             "---\nTick the tasks as you go. Close this issue when the day is done. "
             "Add weak answers to `weak-answers.md`."
         )

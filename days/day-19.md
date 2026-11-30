@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 exam guide + Domain 1 (FM integration) |
 | 09:30–12:30 | Interview prep: LLMOps and serving |
 | 13:30–16:00 | Project: P2 design + LangGraph skeleton |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -130,8 +130,60 @@ Plan is in [`projects/p2-sre-copilot`](../projects/p2-sre-copilot). Use the repo
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Rate limiting algorithms
+
+- **What:** Token bucket (tokens refill at a rate; allows bursts), leaky bucket (fixed outflow), fixed window, sliding window log/counter.
+- **When / trade-off:** Token bucket is the common default. Distributed limits need a shared store (Redis) or local limits per node.
+- **Say it in an interview:** "Token bucket per API key in Redis, with a local fallback if Redis is down."
+
+### 4.2 Load shedding and graceful degradation
+
+- **What:** Under overload, reject low-priority work early (503/429) and turn off non-critical features.
+- **When / trade-off:** Keeps the core path alive. You must define priorities in advance.
+- **Say it in an interview:** "Checkout stays up; recommendations and reviews degrade first."
+
+---
+
+## 5. DSA — Graphs: BFS and DFS on grids
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- A grid is a graph: neighbors are up, down, left and right.
+- Mark cells as visited (in place or with a set) to avoid loops.
+- Count components by starting a DFS/BFS from each unvisited cell.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Number of Islands](https://leetcode.com/problems/number-of-islands/) | Medium |
+| [Max Area of Island](https://leetcode.com/problems/max-area-of-island/) | Medium |
+| [Clone Graph](https://leetcode.com/problems/clone-graph/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Rate limiting algorithms; Load shedding and graceful degradation (explain each aloud in 1 minute)
+- [ ] DSA (Graphs: BFS and DFS on grids): Number of Islands, Max Area of Island, Clone Graph
+<!-- extras-tasks:end -->
 - [ ] Study serving engines, continuous batching, KV cache, quantization, GPU memory math
 - [ ] Study production patterns: streaming, caching, rate limits, fallbacks, gateway, cost control
 - [ ] Answer the 5 interview questions aloud

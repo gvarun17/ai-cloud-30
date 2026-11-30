@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 Domains 4 and 5 |
 | 09:30–12:30 | Interview prep: platform system design |
 | 13:30–16:00 | Project: P2 README, demo video, LinkedIn post |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -97,8 +97,60 @@ Cover these points:
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Object storage and presigned URLs
+
+- **What:** Store large files in S3/Blob, not in the database. Presigned URLs let clients upload or download directly for a short time.
+- **When / trade-off:** Removes file traffic from your servers. URLs must be short-lived and scoped to one object.
+- **Say it in an interview:** "Clients upload straight to S3 with a presigned URL; an S3 event starts processing."
+
+### 4.2 Inverted index and search
+
+- **What:** A search engine maps each term to the documents that contain it, with scores (BM25). OpenSearch/Elasticsearch shard and replicate the index.
+- **When / trade-off:** Fast full-text search and filters. Index updates are eventually consistent with the source DB.
+- **Say it in an interview:** "The DB is the source of truth; the search index is a read model fed by change events."
+
+---
+
+## 5. DSA — Dynamic programming (1-D)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Define the state (dp[i] = best answer up to i) and the transition.
+- Start with recursion + memoization, then convert to a bottom-up table.
+- Often you only need the last 1–2 values: O(1) space.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Climbing Stairs](https://leetcode.com/problems/climbing-stairs/) | Easy |
+| [House Robber](https://leetcode.com/problems/house-robber/) | Medium |
+| [Coin Change](https://leetcode.com/problems/coin-change/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Object storage and presigned URLs; Inverted index and search (explain each aloud in 1 minute)
+- [ ] DSA (Dynamic programming (1-D)): Climbing Stairs, House Robber, Coin Change
+<!-- extras-tasks:end -->
 - [ ] Design a CI/CD platform for 100 teams, aloud (45 minutes)
 - [ ] Design a multi-tenant Kubernetes platform, aloud (45 minutes)
 - [ ] Answer the 4 interview questions aloud

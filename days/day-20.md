@@ -9,7 +9,7 @@
 | 07:00–09:00 | Certification: AIP-C01 Domain 1 (data management and compliance) |
 | 09:30–12:30 | Interview prep: tell the end-to-end story of your projects |
 | 13:30–16:00 | Project: P2 real tools for Kubernetes and CloudWatch |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Review wrong answers |
 
 ---
@@ -95,8 +95,60 @@ Most interviews include "Tell me about a project you built." Today you prepare a
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Strangler fig migration
+
+- **What:** Put a facade (proxy or gateway) in front of a legacy system and move features to the new system one route at a time until the old one can be removed.
+- **When / trade-off:** Low-risk, incremental migration. You run two systems for a while.
+- **Say it in an interview:** "Route by path at the ALB; move one endpoint at a time with metrics to compare."
+
+### 4.2 Sidecar and service mesh
+
+- **What:** A sidecar container runs next to the app (proxy, log agent). A mesh (Istio, Linkerd) uses sidecars or node proxies for mTLS, retries, traffic splitting and telemetry.
+- **When / trade-off:** Consistent networking features without code changes. Adds latency, resource use and operational complexity.
+- **Say it in an interview:** "I adopt a mesh when mTLS and traffic policy across many services justify the cost."
+
+---
+
+## 5. DSA — Graphs: topological sort and multi-source BFS
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Topological sort (Kahn's algorithm): repeatedly take nodes with in-degree 0. A cycle means no valid order.
+- Multi-source BFS: put all starting points in the queue at once (rotting oranges).
+- This is the same logic as dependency ordering in build systems and Terraform.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Course Schedule](https://leetcode.com/problems/course-schedule/) | Medium |
+| [Rotting Oranges](https://leetcode.com/problems/rotting-oranges/) | Medium |
+| [Pacific Atlantic Water Flow](https://leetcode.com/problems/pacific-atlantic-water-flow/) | Medium |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Strangler fig migration; Sidecar and service mesh (explain each aloud in 1 minute)
+- [ ] DSA (Graphs: topological sort and multi-source BFS): Course Schedule, Rotting Oranges, Pacific Atlantic Water Flow
+<!-- extras-tasks:end -->
 - [ ] Write the 3-minute project story for P1 and P3
 - [ ] Record each story 3 times; cut to 3 minutes
 - [ ] Write answers to the 6 follow-up questions for P1

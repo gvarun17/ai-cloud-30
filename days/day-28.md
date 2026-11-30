@@ -70,8 +70,56 @@
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 AWS Well-Architected Framework
+
+- **What:** Six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.
+- **When / trade-off:** A checklist to review any design. Interviewers like answers that touch several pillars.
+- **Say it in an interview:** "Let me check this design against reliability, security and cost."
+
+### 4.2 Architecture Decision Records (ADRs)
+
+- **What:** Short documents that record one decision: context, options, decision, consequences.
+- **When / trade-off:** Keeps the "why" for future engineers. Cheap to write; valuable in reviews and interviews.
+- **Say it in an interview:** "I wrote an ADR for pgvector vs OpenSearch; here are the trade-offs."
+
+---
+
+## 5. DSA — Review (light day)
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Solve again, without notes, the 3 problems you marked as hardest this month.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| Redo: your 3 hardest problems | Review |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: AWS Well-Architected Framework; Architecture Decision Records (ADRs) (explain each aloud in 1 minute)
+- [ ] DSA (Review (light day)): Redo: your 3 hardest problems
+<!-- extras-tasks:end -->
 - [ ] Write 6 STAR stories; record each under 2 minutes
 - [ ] Write and record "tell me about yourself" (90 seconds)
 - [ ] Write and record the career-break answer (30 seconds)

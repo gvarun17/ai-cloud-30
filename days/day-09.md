@@ -9,7 +9,7 @@
 | 07:00–09:30 | Certification: AIF-C01 practice exam 3 + review |
 | 10:00–12:30 | Interview prep: prompting and structured output |
 | 13:30–16:00 | Project: P1 ingestion job |
-| 16:30–17:30 | Python practice + questions aloud |
+| 16:30–17:30 | DSA practice + questions aloud |
 | 20:00–20:30 | Study weak domains |
 
 ---
@@ -121,8 +121,60 @@ Write one extraction prompt three ways (zero-shot, few-shot, tool calling) for: 
 
 ---
 
+
+---
+
+
+---
+
+<!-- extras:start -->
+
+## 4. System design and architecture — 2 concepts
+
+Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.
+
+### 4.1 Idempotency
+
+- **What:** An operation is idempotent if doing it twice has the same effect as once. Clients send an idempotency key; the server stores the result for that key.
+- **When / trade-off:** Makes retries safe for payments, orders and any write. Costs a lookup table with a TTL.
+- **Say it in an interview:** "Every write API that can be retried takes an idempotency key."
+
+### 4.2 Retries with exponential backoff and jitter
+
+- **What:** Wait longer after each failure (100 ms, 200 ms, 400 ms…) and add randomness so that clients do not retry at the same moment.
+- **When / trade-off:** Recovers from short failures. Without limits and jitter, retries cause retry storms. Retry only idempotent calls.
+- **Say it in an interview:** "Capped exponential backoff with full jitter, and a retry budget per client."
+
+---
+
+## 5. DSA — Linked lists
+
+Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
+**Key ideas**
+
+- Use a dummy head node to simplify edge cases.
+- Reverse in place with three pointers: prev, curr, next.
+- Fast and slow pointers find cycles and the middle node.
+
+**Practice**
+
+| Problem | Level |
+| --- | --- |
+| [Reverse Linked List](https://leetcode.com/problems/reverse-linked-list/) | Easy |
+| [Merge Two Sorted Lists](https://leetcode.com/problems/merge-two-sorted-lists/) | Easy |
+| [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Easy |
+
+<!-- extras:end -->
+
+---
+
 ## Tasks
 
+<!-- extras-tasks:start -->
+- [ ] Design concepts: Idempotency; Retries with exponential backoff and jitter (explain each aloud in 1 minute)
+- [ ] DSA (Linked lists): Reverse Linked List, Merge Two Sorted Lists, Linked List Cycle
+<!-- extras-tasks:end -->
 - [ ] Study prompt parts, techniques, structured output and tool calling
 - [ ] Study prompt-injection defenses
 - [ ] Answer the 5 interview questions aloud
@@ -133,7 +185,6 @@ Write one extraction prompt three ways (zero-shot, few-shot, tool calling) for: 
 - [ ] P1: `chunks` table with HNSW and GIN indexes
 - [ ] P1: `ingest.py` (chunk, embed, upsert) running as an ECS task
 - [ ] P1: ingest 20–30 documents
-- [ ] Python: 1 medium problem + write one Pydantic model with validation
 
 ## Resources
 
