@@ -145,6 +145,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Cloud, DevOps and platform interviews often replace puzzles with **practical coding**: parse a log, limit a rate, retry a call, call an API and handle errors. They grade: clean structure (small functions), correct handling of bad input, the use of the standard library, a small test, and how you talk about edge cases, performance and production concerns (memory for big files, time zones, concurrency).
 
 **How to approach any practical task (say it out loud)**

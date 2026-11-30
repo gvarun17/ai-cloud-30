@@ -54,6 +54,24 @@
 
 - Practice: show cost per unit (cost per 1,000 requests, cost per customer), not only the total bill.
 
+<!-- deep:interview:start -->
+### Deep dive: turning SLOs into alerts, and finding 30% in cloud savings
+
+**SLOs in practice.** Start from the user: "checkout succeeds quickly". SLI = good requests / all requests, where good = HTTP status < 500 and latency < 300 ms. SLO = 99.9% over 30 days. Error budget = 0.1% = about 43 minutes of full outage, or many more minutes of partial failure. Decisions follow from the budget: if half is used in the first week, slow down risky releases.
+
+**Burn-rate alerts.** Alerting on "CPU > 80%" pages people for things users do not feel. Alert on how fast the error budget burns instead. A burn rate of 1 uses the budget exactly in 30 days. A **fast-burn** alert (burn rate ~14 over 1 hour, confirmed over 5 minutes) catches outages — it would use 2% of the budget per hour. A **slow-burn** alert (burn rate ~6 over 6 hours) catches smaller ongoing problems. Both are symptom-based and actionable, with a runbook link. Non-urgent signals become tickets.
+
+**Using the three signals together.** The burn-rate alert fires (metrics). You open a slow **trace** for checkout and see 2 s spent in the payments call. You jump to the **logs** for that trace ID and see "connection pool exhausted". Metrics told you *that*, traces told you *where*, logs told you *why*.
+
+**Finding 30% savings — a method, not a guess.**
+1. **Visibility:** Cost Explorer by service, then by tag (team/service). Without tags, you cannot assign cost.
+2. **Biggest items first.** Typical findings: idle or oversized instances (Compute Optimizer), dev environments running nights and weekends, NAT gateway data processing (fix with VPC endpoints for S3/ECR/DynamoDB), cross-AZ chatter, gp2 volumes (→ gp3, ~20% cheaper), unattached EBS volumes and old snapshots, CloudWatch Logs with infinite retention, no Savings Plans for the steady base.
+3. **Commitments last:** buy Savings Plans after rightsizing, or you commit to waste.
+4. **Unit cost:** show cost per 1,000 orders before and after, so the savings are real and not just less traffic.
+
+**Worked example.** A ₹10 lakh/month bill: dev schedules (−8%), rightsizing (−9%), NAT → endpoints (−5%), gp3 + snapshot cleanup (−3%), log retention (−3%), Savings Plans on the remaining base (−10% of what is left) → about 33% total, with no user impact.
+<!-- deep:interview:end -->
+
 ### Mock 1 (60 minutes, timed)
 
 Answer each question aloud in 2–3 minutes. Record yourself. Mark the weak ones in `weak-answers.md`.
@@ -82,6 +100,30 @@ Answer each question aloud in 2–3 minutes. Record yourself. Mark the weak ones
 ---
 
 ## 2. Certification — AIF-C01 official practice question set
+
+<!-- deep:cert:start -->
+### Deep dive: how to review a practice exam so that your score really goes up
+
+Taking practice exams helps only if the review is deep. Use this method today.
+
+**1. Review every question, not only the wrong ones.** For a right answer you guessed, write it down as if it were wrong. For each question, explain in one sentence why the right option is right **and** why each wrong option is wrong. Wrong options are often real services used for a different job — learning them teaches you a second question for free.
+
+**2. Classify each mistake.** *Knowledge gap* (you did not know what Clarify does) → study that topic. *Misread* (you missed "LEAST operational overhead") → slow down and underline requirement words. *Confusion between two services* → add the pair to your comparison table. *Overthinking* (you picked a complex custom solution when a managed service was enough) → remember AWS exams favour managed services when the question says "least effort".
+
+**3. Count by domain.** Compare your errors with the domain weights: an error rate of 40% in Domain 3 (28% of the exam) costs far more than 40% in Domain 5 (14%). Spend Days 8–10 in that order.
+
+**4. Learn the question patterns.** Requirement words decide the answer:
+- "least operational overhead / no ML expertise" → managed AI service or Bedrock;
+- "custom model / full control" → SageMaker;
+- "company data / up to date / cite sources" → RAG / Knowledge Bases;
+- "consistent output" → lower temperature;
+- "harmful content / PII in responses" → Guardrails;
+- "explain predictions / detect bias" → Clarify;
+- "human review" → A2I;
+- "audit / compliance reports" → CloudTrail / Artifact / Audit Manager.
+
+**5. Re-test.** On Day 9, take a new set. Your target is 80%+. If one domain stays weak, read the official exam guide's task statements for it and do 20 targeted questions.
+<!-- deep:cert:end -->
 
 ### Steps
 
@@ -197,6 +239,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d07-monotonic-stack-weekly-review.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d07-monotonic-stack-weekly-review.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A **monotonic stack** keeps its items in increasing or decreasing order. When a new item breaks the order, you **pop** items until the order is restored — and each popped item has just found its answer: "the next greater (or smaller) element is the new item". Each index is pushed once and popped once → O(n), instead of O(n²) for "look right until you find a bigger one".
 
 **Spot it when**

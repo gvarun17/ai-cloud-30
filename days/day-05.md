@@ -59,6 +59,22 @@
 | Service has no traffic | `kubectl get endpoints`, selector labels, readiness probe, NetworkPolicy |
 | Node `NotReady` | kubelet logs, disk/memory pressure, CNI |
 
+<!-- deep:interview:start -->
+### Deep dive: what happens when you run `kubectl apply`
+
+Walking through this flow shows that you understand Kubernetes as a system, not just commands.
+
+1. **kubectl** reads the YAML, and sends it to the **kube-apiserver** over HTTPS with your credentials (on EKS: an IAM identity mapped through access entries or aws-auth).
+2. The API server **authenticates** you, **authorizes** the request with RBAC, runs **admission controllers** (mutating: inject defaults or sidecars; validating: policies such as Pod Security or Kyverno), and stores the object in **etcd**.
+3. The **Deployment controller** (in kube-controller-manager) sees a new or changed Deployment and creates or updates a **ReplicaSet**. The ReplicaSet controller creates **Pod** objects to reach the desired count.
+4. The **scheduler** sees Pods with no node. It filters nodes (enough CPU/memory requests free, taints/tolerations, affinity, topology spread) and scores them, then binds each Pod to a node.
+5. The **kubelet** on that node sees the Pod, pulls the image through the container runtime (containerd), sets up networking through the CNI plugin (on EKS, the VPC CNI gives the pod a VPC IP), mounts volumes and secrets, and starts the containers.
+6. **Probes** run: the startup probe, then readiness — when ready, the Pod's IP is added to the Service's **EndpointSlice**, so kube-proxy/eBPF starts sending traffic to it. Liveness restarts the container if it hangs.
+7. During a rolling update, `maxSurge`/`maxUnavailable` control how many new Pods start before old ones stop.
+
+**Worked troubleshooting example.** A new version is stuck: `kubectl rollout status` waits forever. `kubectl get pods` shows the new pods `Running` but `0/1 READY`. `kubectl describe pod` shows "Readiness probe failed: HTTP 500 on /ready". The logs show the app cannot reach its database because the new version reads `DB_HOST` from a ConfigMap key that was renamed. The old pods keep serving (that is why the rollout did not cause an outage). Fix the ConfigMap, and the rollout completes. Point out that **readiness probes + rolling updates** protected users here.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Walk me through what happens when you run `kubectl apply -f deployment.yaml`.
@@ -113,6 +129,24 @@ Then add a readiness probe and a memory limit of `20Mi`. Watch for OOMKilled und
 - **Bedrock Playgrounds** let you test models and parameters in the console.
 - **Model evaluation in Bedrock:** automatic (with built-in metrics) or human (your team or AWS-managed).
 - **Vector stores for embeddings:** OpenSearch Serverless, Aurora PostgreSQL (pgvector), Amazon Neptune, DocumentDB, RDS for PostgreSQL.
+
+<!-- deep:cert:start -->
+### Deep dive: Bedrock vs SageMaker, and how cost really works
+
+**The core decision.** Bedrock = "I want to **use** foundation models through an API, with managed RAG, agents and guardrails, and no infrastructure". SageMaker = "I want to **build, train, tune or host** models myself with full control". Many exam answers hinge on "least operational overhead" (→ Bedrock or an AI service) vs "custom model / full control / any framework" (→ SageMaker).
+
+**How Bedrock charges.**
+- **On-demand:** price per 1,000 (or 1M) input tokens + output tokens. Output tokens usually cost more. Good for variable or unpredictable use.
+- **Batch:** submit many prompts in a file in S3; results arrive later in S3, at a lower price. Good for offline jobs (summarize 1M documents overnight).
+- **Provisioned Throughput:** you buy **model units** for a term (or no commitment at higher hourly cost) for guaranteed throughput — and it is **required for most custom (fine-tuned) models**.
+- Customization jobs and Knowledge Bases' vector stores add their own costs.
+
+**Worked cost example.** A summarization feature: 50,000 requests/day, 2,000 input tokens and 300 output tokens each. Daily input = 100M tokens, output = 15M tokens. Multiply by the model's per-token prices to get the daily cost. Then the levers: a smaller model (often 5–10× cheaper), shorter prompts (trim context), lower max tokens, caching repeated answers, and batch for anything that does not need a real-time answer. The exam may ask which change "reduces cost the most with minimal effort" — usually choosing a smaller model that still meets quality, or batch for offline work.
+
+**Model choice in one sentence.** Pick by modality, quality on your task, latency, context window, cost, language, and customization support; test in **Bedrock playgrounds** and confirm with **model evaluation** jobs.
+
+**Other Domain 3 facts.** SageMaker JumpStart offers open models you deploy on your own endpoints. Bedrock **Custom Model Import** brings your own open-weights model into Bedrock. Vector stores for Knowledge Bases include OpenSearch Serverless and Aurora PostgreSQL with pgvector.
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -257,6 +291,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d05-sliding-window.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d05-sliding-window.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A **sliding window** is a range `[l, r]` over an array or string. You **grow** it by moving `r` to the right one step at a time, and **shrink** it by moving `l` when the window breaks a rule (too many repeats, too big a sum). Each index enters and leaves the window at most once, so the whole scan is O(n). Keep what you need about the window in a counter or map.
 
 **Spot it when**

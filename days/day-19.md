@@ -207,6 +207,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A grid is a **graph**: each cell is a node, and its neighbours are the cells up, down, left and right. To find connected groups (islands), start a **DFS or BFS** from each unvisited land cell and mark everything reachable from it as visited. Each start = one new group. Every cell is visited a constant number of times → O(rows × cols).
 
 **Spot it when**

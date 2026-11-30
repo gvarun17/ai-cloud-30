@@ -216,6 +216,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d08-binary-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d08-binary-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Binary search** finds a target in a **sorted** space by checking the middle and throwing away the half that cannot contain the answer. Each step halves the space: 1 million items need at most ~20 checks (log₂ 10⁶ ≈ 20). It also works on any **monotonic condition**: "find the smallest x such that condition(x) is true" (binary search on the answer).
 
 **Spot it when**

@@ -62,6 +62,20 @@
 | Order | All rules evaluated | Lowest rule number first |
 | Typical use | Main control | Block a bad IP range at subnet level |
 
+<!-- deep:interview:start -->
+### Deep dive: follow one request through IAM and the VPC
+
+Picture an ECS task in a private subnet that reads an object from S3. Two systems must say yes: the **network** (can the packets get there?) and **IAM** (is this identity allowed?).
+
+**The network path.** The task's ENI has a private IP such as `10.0.11.25`. Its subnet's route table has no route to the internet gateway, so it is private. To reach S3, it has two options. (1) A route `0.0.0.0/0 → NAT gateway` in a public subnet: the NAT gateway changes the source IP to its own Elastic IP and sends the traffic out through the IGW. You pay per hour and per GB. (2) An **S3 gateway endpoint**: a route to the S3 prefix list goes to the endpoint, and traffic stays on the AWS network — free. On the way out, the task's **security group** must allow outbound 443. Security groups are stateful, so the reply is allowed back automatically. A **NACL** is stateless: it must allow outbound 443 **and** inbound ephemeral ports (1024–65535) for the reply. This is a classic interview trap.
+
+**The identity path.** The task has a **task role**. The ECS agent gives the container temporary credentials from STS (they rotate automatically). The SDK signs the request with SigV4. S3 then evaluates: an **SCP** on the account (must not deny), the role's **identity policy** (must allow `s3:GetObject` on `arn:aws:s3:::docs-bucket/team-a/*`), the **bucket policy** (must not deny — and for cross-account access it must allow), the **VPC endpoint policy** (if used), and the **KMS key policy** if the object is encrypted with a customer-managed key. One explicit deny anywhere ends it.
+
+**How to debug "AccessDenied" quickly.** Read the error message (AWS often names the policy type that denied: "explicit deny in a service control policy"). Check CloudTrail for the call: it shows the principal, the action and the error code. Use the IAM policy simulator for identity policies. Remember KMS: `s3:GetObject` succeeds only if the role can also `kms:Decrypt`.
+
+**What a strong answer sounds like.** "First I check the network path: route table, SG, NACL, endpoint. Then the identity path: which principal, which policies apply, and whether there is an explicit deny — SCP, bucket policy, endpoint policy or KMS key policy."
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. A Lambda function gets `AccessDenied` on `s3:GetObject`. The role has the permission. What else can block it? (Bucket policy deny, SCP, KMS key policy, VPC endpoint policy, permission boundary.)
@@ -142,6 +156,23 @@
 | Forecasting | Forecast |
 | Foundation models by API | Bedrock |
 | Build, train and deploy your own models | SageMaker |
+
+<!-- deep:cert:start -->
+### Deep dive: how AIF-C01 asks about AI and ML basics
+
+AIF-C01 is not a math exam. It tests whether you can **match a business problem to the right type of AI and the right AWS service**, and whether you know the vocabulary. Most questions are short scenarios.
+
+**Think in three questions for every scenario.**
+1. *What kind of output is needed?* A category → classification. A number → regression. Groups with no labels → clustering. New text/images → generative AI. A ranked list of items → recommendation.
+2. *Is there labeled data?* Yes → supervised. No → unsupervised (or self-supervised for foundation models). Learning from rewards → reinforcement learning.
+3. *How much ML skill and control does the company want?* No ML team, common task → a ready-made AI service (Comprehend, Textract, Rekognition, Transcribe, Translate, Polly, Lex, Personalize, Forecast). Generative tasks → Bedrock. Custom models and full control → SageMaker.
+
+**Worked example.** "A company wants to find unusual patterns in sensor data. There are no labels. Which approach?" → unsupervised learning, anomaly detection. "A bank wants to predict whether a loan will default, using 10 years of labeled loan data." → supervised classification. "A support team wants to extract the customer name and the order number from emails." → Comprehend (entity recognition) or an FM with a prompt — choose the **least effort** option the question asks for.
+
+**Training vs inference shows up often.** Training = learning the weights (expensive, done once or periodically, batch). Inference = using the model to predict (every request, cost per call). Real-time inference needs a low-latency endpoint; batch inference scores large datasets on a schedule; asynchronous inference handles large payloads with a queue. If the question says "results needed overnight for millions of records", the answer is batch.
+
+**When ML is the wrong tool.** If a fixed rule gives the right answer every time (tax rules, a fixed discount), or the result must be exactly explainable and deterministic, the exam expects "do not use ML".
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -260,6 +291,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d01-big-o-and-arrays-hash-maps.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d01-big-o-and-arrays-hash-maps.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Big-O describes how the work grows as the input size *n* grows. O(n) doubles when *n* doubles; O(n²) grows four times. A **hash map** (Python `dict`) and a **hash set** (`set`) find, add and delete items in **O(1) on average**: the key is hashed straight to a bucket, with no search. The main trick of this week: **trade memory for time** — store what you have already seen, so you never search for it again.
 
 **Spot it when**

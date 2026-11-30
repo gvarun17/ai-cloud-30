@@ -152,6 +152,7 @@ An **LLM gateway** is an internal service that all LLM traffic goes through:
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d25-dynamic-programming-more-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d25-dynamic-programming-more-patterns.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** More DP shapes:
 - **Subsequence DP:** dp[i] = the best answer for a subsequence that **ends at** i; look back at all j < i. LIS is the classic (O(n²); O(n log n) with a "tails" array + binary search).
 - **Prefix/segmentation DP:** dp[i] = can the first i characters be split into valid words? dp[i] is true if some j < i has dp[j] true and `s[j:i]` is a word.

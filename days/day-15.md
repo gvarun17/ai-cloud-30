@@ -206,6 +206,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d15-heaps-priority-queues.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d15-heaps-priority-queues.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A **heap** (priority queue) always gives you the smallest item (min-heap) in O(1), and push/pop in O(log n). It is stored as an array where node i has children 2i+1 and 2i+2; each parent is ≤ its children. Python's `heapq` is a min-heap; push `-x` to simulate a max-heap. Key trick for "k largest": keep a **min-heap of size k** — its root is the k-th largest, and anything smaller than the root can be ignored.
 
 **Spot it when**

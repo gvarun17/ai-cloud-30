@@ -170,6 +170,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Topological sort** orders the nodes of a directed graph so that every edge goes from earlier to later — like taking prerequisite courses first, or building dependencies before the things that need them. **Kahn's algorithm:** count each node's **in-degree** (number of prerequisites); put all nodes with in-degree 0 in a queue; repeatedly take one, "complete" it, and reduce the in-degree of its dependents; when a dependent reaches 0, enqueue it. If you cannot process all nodes, there is a **cycle**. **Multi-source BFS** starts BFS from many sources at once (all rotten oranges) to measure the spread in "minutes".
 
 **Spot it when**

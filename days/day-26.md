@@ -149,6 +149,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d26-design-style-coding-tries-and-caches.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d26-design-style-coding-tries-and-caches.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** "Design-style" coding questions ask you to build a small data structure with fast operations. They are common in platform interviews because they look like real systems.
 - **Trie (prefix tree):** each node has children by character and an end-of-word flag. Insert/search/prefix in O(length of word). Used for autocomplete and routing tables.
 - **LRU cache:** O(1) `get` and `put` with eviction of the least recently used key = a **hash map** (key → node) + a **doubly linked list** ordered by use (move to front on access, evict from the back). In Python, `OrderedDict` gives both.

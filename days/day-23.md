@@ -189,6 +189,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d23-intervals.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d23-intervals.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Interval problems become simple after **sorting by start time**: then overlapping intervals are next to each other. Two intervals [a, b] and [c, d] (with a ≤ c) overlap if `c ≤ b`. To **merge**, extend the current end to `max(b, d)`. To **remove the fewest intervals** so that none overlap, sort by **end time** and greedily keep the interval that ends first.
 
 **Spot it when**

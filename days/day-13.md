@@ -223,6 +223,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d13-trees-breadth-first-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d13-trees-breadth-first-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Breadth-first search (BFS)** visits a tree (or graph) **level by level** with a **queue**: take a node from the front, add its children to the back. To process one level at a time, read the queue size at the start of each level and pop exactly that many nodes. BFS also finds **shortest paths** in unweighted graphs.
 
 **Spot it when**

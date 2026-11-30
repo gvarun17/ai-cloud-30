@@ -225,6 +225,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d12-trees-depth-first-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d12-trees-depth-first-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A binary tree is recursive: a node + a left subtree + a right subtree. **Depth-first search (DFS)** solves a problem for each subtree and combines the results. Ask two questions: (1) What is the answer for an empty tree (base case)? (2) If I know the answers for the left and right subtrees, how do I get the answer for this node? Orders: **pre-order** (node, left, right), **in-order** (left, node, right — sorted for a BST), **post-order** (left, right, node — when the node needs its children's results).
 
 **Spot it when**

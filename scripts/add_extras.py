@@ -57,7 +57,7 @@ def dsa_md(day):
            "**Key ideas**", ""] + [f"- {x}" for x in ideas] + [""]
     key = f"d{day:02d}"
     if key in DSAL:
-        return out[:3] + [DSAL[key], ""] if not xl else out[:5] + [DSAL[key], ""]
+        return out[:4] + [DSAL[key], ""] if not xl else out[:6] + [DSAL[key], ""]
     if probs:
         out += ["**Practice**", "", "| Problem | Level |", "| --- | --- |"]
         for name, level, slug in probs:

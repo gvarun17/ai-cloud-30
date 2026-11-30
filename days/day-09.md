@@ -197,6 +197,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d09-linked-lists.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d09-linked-lists.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A **linked list** is a chain of nodes; each node has a value and a pointer to the next node. You cannot jump to index i (O(n) to reach it), but you can insert or remove a node in O(1) once you hold the node before it. Almost every linked-list problem is solved by **careful pointer moves**: save the next node before you change a pointer, and use a **dummy head** to avoid special cases.
 
 **Spot it when**

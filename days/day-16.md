@@ -197,6 +197,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d16-heaps-for-scheduling-and-streams.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d16-heaps-for-scheduling-and-streams.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Heaps also drive **greedy scheduling** (always handle the most frequent / most urgent item next) and **running statistics**. For a running median, keep **two heaps**: `lo` is a max-heap with the smaller half, `hi` is a min-heap with the larger half. Keep `len(lo) == len(hi)` or `len(lo) == len(hi) + 1`. The median is `lo`'s top (odd count) or the average of both tops (even count).
 
 **Spot it when**

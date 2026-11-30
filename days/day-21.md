@@ -170,6 +170,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d21-union-find-disjoint-set.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d21-union-find-disjoint-set.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Union-Find (disjoint set union)** keeps track of which items are in the same group, with two operations: `find(x)` → the group's representative (root), and `union(a, b)` → merge the two groups. With **path compression** (point nodes closer to the root while finding) and **union by rank/size** (attach the smaller tree under the larger), both are almost O(1). If `find(a) == find(b)` before you add edge (a, b), that edge creates a **cycle**.
 
 **Spot it when**

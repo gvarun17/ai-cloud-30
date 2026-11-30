@@ -65,6 +65,22 @@
 - SNS: pub/sub fan-out.
 - EventBridge: event bus with rules and filtering.
 
+<!-- deep:interview:start -->
+### Deep dive: choosing compute, storage and a database for a real service
+
+Take a concrete service: an order API with 2,000 requests/second at peak, 50 GB of order data that grows 5 GB a month, product images, and a nightly report.
+
+**Compute.** The API is stateless and steady with daily peaks, so containers on **ECS Fargate** (or EC2 in an ASG) behind an **ALB** fit well. Target-tracking auto scaling keeps CPU around 50%. Use **Savings Plans** for the base load and let peaks run on demand. The nightly report is a batch job: run it on **Spot** capacity (it can retry if interrupted) or as an ECS scheduled task. Lambda fits spiky, short, event-driven work (image thumbnails after upload), but not long jobs (15-minute limit) or very steady high traffic, where per-request pricing costs more than containers.
+
+**Storage.** Images go to **S3** (never the database), served through CloudFront. Lifecycle rules move old images to Standard-IA after 90 days. Block Public Access stays on; CloudFront uses Origin Access Control.
+
+**Database.** Orders are relational (orders, items, payments) and need transactions → **Aurora PostgreSQL** with Multi-AZ. Reads are 10× writes → add a reader replica and send read-only queries (order history pages) to the reader endpoint. If one access pattern explodes later (for example a "track my order" status lookup at 50,000 reads/s), put that data in **DynamoDB** or a **cache** (ElastiCache) instead of scaling Aurora further.
+
+**Decoupling.** "Order placed" → **SNS** fan-out to SQS queues for email, inventory and analytics, each with a DLQ. The API returns in 50 ms instead of waiting for all of them.
+
+**Why interviewers like this answer.** Each choice has a reason tied to a requirement (stateless → containers; relational + transactions → Aurora; large files → S3; spiky events → Lambda; async work → queues). Always say the trade-off you accepted: "Aurora costs more than RDS, but it gives faster failover and up to 15 low-lag readers."
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Your web app has traffic spikes at 09:00 every weekday. How do you scale?
@@ -115,6 +131,26 @@ Create an SQS queue with a DLQ (maxReceiveCount = 3). Send a message, receive it
 
 **Business metrics**
 - Cost per prediction, ROI, customer satisfaction, time saved.
+
+<!-- deep:cert:start -->
+### Deep dive: the ML lifecycle on AWS, step by step
+
+Domain 1 questions often describe **one stage** of an ML project and ask which service or concept fits. Learn the lifecycle as a story.
+
+**1. Business problem and success metric.** "Reduce churn by 10%" becomes "predict which customers will cancel in the next 30 days" — a binary classification. Decide the metric now: if missing a churner is costly, **recall** matters most.
+
+**2. Data collection and preparation.** Data comes from S3, databases and logs. **AWS Glue** or **SageMaker Data Wrangler** clean and transform it. If labels are missing, **SageMaker Ground Truth** lets humans (your team or a workforce) label data, and can use active learning to label the easy items automatically. Features that several models reuse go into **SageMaker Feature Store** (online for low-latency inference, offline for training).
+
+**3. Training and tuning.** A **training job** runs your algorithm on managed instances; **automatic model tuning** (hyperparameter optimization) tries many settings. **SageMaker Canvas** gives business users no-code models; **JumpStart** gives pre-trained models to start from.
+
+**4. Evaluation.** Use the held-out test set. For classification: the confusion matrix, precision, recall, F1, AUC. For regression: MAE, RMSE, R². **SageMaker Clarify** checks bias before and after training and explains which features drove predictions.
+
+**5. Deployment.** Real-time endpoints (low latency), serverless inference (spiky, can tolerate cold starts), asynchronous inference (large payloads, minutes), batch transform (whole datasets). **Model Registry** stores versions and approval status; **SageMaker Pipelines** automates the steps (MLOps).
+
+**6. Monitoring.** **Model Monitor** detects data drift and quality drops in production; when drift appears, retrain with new data.
+
+**Worked metric example.** 1,000 customers; 100 really churn. The model flags 120; 80 of them really churn. Precision = 80/120 = 67%. Recall = 80/100 = 80%. Accuracy can look high (e.g. 94%) even for a weak model when classes are imbalanced — the exam likes this trap.
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -230,6 +266,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d02-hashing-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d02-hashing-patterns.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Many problems become easy once you **group** or **count** items with a hash map. Choose a good **key**: items that belong together must produce the same key (for anagrams, the sorted word or a 26-letter count tuple). For "top k" problems, counting is O(n), and **bucket sort** by frequency avoids a full O(n log n) sort: frequencies are between 1 and n, so make n+1 buckets.
 
 **Spot it when**

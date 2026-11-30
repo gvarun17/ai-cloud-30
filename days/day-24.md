@@ -172,6 +172,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d24-dynamic-programming-1-d.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d24-dynamic-programming-1-d.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Dynamic programming (DP)** solves a problem by combining answers to **smaller sub-problems** that repeat. Steps: (1) define the **state** in words ("dp[a] = fewest coins to make amount a"); (2) write the **transition** (how dp[a] comes from smaller states); (3) set the **base cases**; (4) choose the **order** (bottom-up so that smaller states are ready). Start with recursion + memoization if that is easier to see, then convert to a table. If dp[i] only needs the last one or two values, keep just those (O(1) space).
 
 **Spot it when**

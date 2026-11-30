@@ -148,6 +148,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d11-exam-day-one-warm-up-only-optional.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d11-exam-day-one-warm-up-only-optional.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea (exam day — optional).** **Slow and fast pointers:** slow moves 1 step, fast moves 2. When fast reaches the end, slow has covered half the distance → the middle. The same idea detects cycles (Day 9) and finds the cycle start.
 
 **Practice**

@@ -57,6 +57,24 @@
 | Disk I/O? | `iostat -x 1`, `iotop` |
 | Why did a process die? | `dmesg -T \| grep -i oom` |
 
+<!-- deep:interview:start -->
+### Deep dive: debugging "the site is slow / unreachable" from the network up
+
+When an interviewer says "users cannot reach the site", walk the layers in order and name the tool for each.
+
+**1. DNS.** `dig app.example.com` — does it resolve, to the right IP, with what TTL? A wrong record or a stale cached answer after a migration is common. Check from several resolvers (`dig @8.8.8.8`). In Route 53, check the record, health checks and routing policy.
+
+**2. Reachability and TCP.** `curl -v https://app.example.com` shows the IP it connects to, the TCP connect time, and the TLS handshake. "Connection timed out" points to the network (security groups, NACLs, routes, a load balancer with no healthy targets). "Connection refused" means the host answered but nothing listens on that port. `nc -zv host 443` tests the port alone.
+
+**3. TLS.** `openssl s_client -connect host:443 -servername host` shows the certificate chain, expiry dates and the name. Expired certificates and missing intermediate certificates break some clients but not others. SNI matters when one IP serves many names.
+
+**4. HTTP and the load balancer.** A 502 from an ALB means the target sent an invalid response or closed the connection (app crash, wrong port, keep-alive timeout shorter than the ALB's). A 503 means no healthy targets. A 504 means the target did not answer in time. ALB access logs and target health show which.
+
+**5. The host (Linux).** On the instance or container: `top`/`vmstat` (CPU, run queue), `free -h` (memory, swap), `df -h` and `df -i` (disk and inodes), `ss -tulpn` (is the app listening, on which address — `127.0.0.1` vs `0.0.0.0` is a common mistake in containers), `journalctl -u app` or container logs (errors), `dmesg -T | grep -i oom` (the kernel killed the process).
+
+**Worked example.** After a deploy, users get 502s. `curl -v` to the ALB works for TLS; the ALB shows targets "unhealthy". On a task, `ss -tulpn` shows the app listening on `127.0.0.1:8000`. The new Dockerfile changed the bind address. Fix: bind to `0.0.0.0`. Total time to root cause: a few minutes, because you followed the layers instead of guessing.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Explain "what happens when you type a URL" in 3 minutes.
@@ -120,6 +138,24 @@ Data selection → model selection → pre-training → fine-tuning → evaluati
 - **PartyRock:** a no-code Bedrock playground for learning.
 
 **Cost factors:** tokens in and out, model size, on-demand vs provisioned throughput, latency needs, regional availability.
+
+<!-- deep:cert:start -->
+### Deep dive: how a foundation model turns a prompt into an answer
+
+Domain 2 checks that you understand what an FM does well, what it does badly, and which knobs change its behavior.
+
+**From prompt to tokens.** The model splits text into **tokens**. Prices, limits and latency are all in tokens: a 10-page document can be 5,000 tokens. The **context window** (for example 200k tokens) must hold the system prompt, the conversation, any retrieved documents and the answer.
+
+**From tokens to meaning.** Each token becomes an **embedding** vector. The transformer's **self-attention** lets every token weigh every other token ("bank" next to "river" vs next to "loan"). Embeddings are also used on their own: to compare meaning (semantic search, RAG, clustering, recommendations).
+
+**From meaning to output.** The model predicts a probability for every possible next token, picks one, adds it, and repeats. **Temperature** reshapes the probabilities: near 0 → almost always the most likely token (consistent, good for extraction and classification); higher → more variety (good for brainstorming). **Top-p** keeps only the most likely tokens whose probabilities add up to p. **Max tokens** caps the length and the cost. **Stop sequences** end the output early.
+
+**Why hallucinations happen.** The model produces **likely** text, not **verified** text. If the fact is not in its training data or its context, it still writes something fluent. Exam answers that reduce hallucinations: RAG with trusted sources, lower temperature, instructions to say "I don't know", grounding checks (Guardrails), and human review for high-risk output.
+
+**Choosing a model (exam pattern).** The "best" model is the **smallest/cheapest that meets the requirement**: modality (text, image, multimodal), context length, latency, language, cost, and whether it can be customized. Multimodal models handle text + images; diffusion models generate images; embedding models produce vectors, not text.
+
+**Worked example.** "A company needs product descriptions with consistent style and wants the same output for the same input." → Bedrock text model, low temperature, a prompt template with examples (few-shot). "It must also follow the brand voice precisely across thousands of products." → consider fine-tuning after prompt engineering.
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -264,6 +300,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d03-strings-and-sets.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d03-strings-and-sets.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** Strings are sequences, so many array tricks apply. Two useful tools today: **two indexes from both ends** (palindromes) and a **set to find where a sequence starts** (only start counting at an item whose predecessor is missing — this keeps the total work O(n)). In Python, strings are immutable: build results in a list and `''.join()` them, because `s += c` in a loop can be O(n²).
 
 **Spot it when**

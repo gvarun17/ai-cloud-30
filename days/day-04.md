@@ -43,6 +43,20 @@
 - `CMD` vs `ENTRYPOINT`: `ENTRYPOINT` is the fixed command, `CMD` gives default arguments.
 - Networking: bridge (default), host, none. Volumes keep data after the container stops.
 
+<!-- deep:interview:start -->
+### Deep dive: what really happens in `terraform plan` and `docker build`
+
+**Terraform.** `terraform plan` does three things. (1) **Refresh:** it asks the cloud APIs for the current state of every resource in the state file. (2) **Diff:** it compares three things — your code (desired), the state file (what Terraform thinks exists), and the refreshed real state. (3) **Plan:** it shows creates (+), updates in place (~), and **replacements (-/+)**. Replacements happen when you change an attribute the API cannot update (for example an RDS `identifier`, a subnet's CIDR) — always read them carefully; `prevent_destroy` and `create_before_destroy` protect critical resources.
+
+State is the reason for **remote backends and locking**: if two people apply with different local state files, Terraform can create duplicates or delete things it thinks are gone. With an S3 backend, the state is shared, versioned (you can recover an older state) and locked during apply. Split state by **environment and layer** (network, data, apps): a small state is faster to plan and limits the blast radius of mistakes.
+
+**Drift workflow.** Someone changed a security group in the console. `terraform plan` shows Terraform wants to change it back. Decide: is the console change right? Then put it in code (and `import` new resources). Is it wrong? Then apply to revert it. Prevent repeats with read-only console access in prod and SCPs.
+
+**Docker.** `docker build` reads the Dockerfile step by step. Each instruction creates a **layer**; if the instruction and its inputs did not change, Docker reuses the cached layer. That is why you `COPY requirements.txt` and `pip install` **before** `COPY . .`: changing app code does not reinstall dependencies. **Multi-stage builds** compile or install in a big "build" image, then copy only the results into a small "runtime" image — a Python image can drop from ~1 GB to ~150 MB.
+
+**Worked example.** A team's image is 1.4 GB and builds take 12 minutes on every commit. Fixes: a `.dockerignore` (exclude `.git`, tests, data); dependency files copied first (cache hits → 1-minute builds); a slim or distroless base; multi-stage to drop compilers; a non-root `USER`. Result: 180 MB, 90-second builds, fewer CVEs in the scan.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Two engineers run `terraform apply` at the same time. What protects you?
@@ -101,6 +115,26 @@
 - Human evaluation, benchmark datasets, Bedrock model evaluation.
 - Metrics: ROUGE (summaries, overlap with a reference), BLEU (translation), BERTScore (semantic similarity).
 - Business metrics: task success, user satisfaction, cost per task.
+
+<!-- deep:cert:start -->
+### Deep dive: choosing between prompting, RAG, fine-tuning and agents
+
+Domain 3 is 28% of AIF-C01. Most questions describe a goal and ask for the **cheapest, simplest approach that works**. Learn this decision order.
+
+**Step 1 — Prompt engineering (always first).** Clear instructions, a role, examples (few-shot), an output format, constraints. No training cost; changes are instant. Fits: format and tone, classification, extraction, summarization of text you pass in.
+
+**Step 2 — RAG (when the model lacks your knowledge).** If answers must come from company documents, data that changes, or must cite sources, add retrieval. **Bedrock Knowledge Bases** does it managed: connect S3 (or other sources), it chunks, embeds (with an embedding model) and stores vectors (OpenSearch Serverless, Aurora pgvector, and others). At query time it retrieves relevant chunks and adds them to the prompt. No model weights change, so updating knowledge = re-syncing documents.
+
+**Step 3 — Fine-tuning (when behavior, not knowledge, must change).** Labeled prompt/response pairs teach a consistent style, format or a narrow task. It costs training time and usually provisioned throughput to serve. It does **not** reliably add up-to-date facts.
+
+**Step 4 — Continued pre-training (when the language of a domain is unusual).** Large amounts of **unlabeled** domain text (legal, medical) teach the model the vocabulary. The most expensive option of the four.
+
+**Agents (when the task needs actions).** If the assistant must look up an order, call an API, or complete multi-step tasks, use **Agents for Amazon Bedrock**: the FM plans steps and calls action groups (Lambda functions described by OpenAPI schemas) and Knowledge Bases.
+
+**Worked examples.** "Answer employee questions from HR policies updated monthly" → RAG. "Generate support replies in the company's exact tone and format" → prompt templates, then fine-tuning if needed. "Let customers check order status and request returns in chat" → an agent with action groups. "Summaries must be checked against a reference" → evaluate with ROUGE / Bedrock model evaluation.
+
+**Prompt attacks to recognize.** Prompt injection ("ignore previous instructions…"), jailbreaking (role-play to bypass rules), prompt leaking (revealing the system prompt), and poisoning (bad data in training or the RAG index). Defenses: Guardrails, input validation, least-privilege tools, and keeping instructions separate from user data.
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -217,6 +251,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d04-two-pointers.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d04-two-pointers.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Two pointers** move through the data from two places at once — usually from **both ends inward**, or both from the left at different speeds. On a **sorted** array, each comparison tells you which pointer to move, so you skip whole groups of pairs and reach O(n) instead of O(n²).
 
 **Spot it when**

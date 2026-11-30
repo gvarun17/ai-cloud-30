@@ -54,6 +54,24 @@
 **Core AWS security services**
 - GuardDuty (threat detection), Security Hub (findings and standards), Inspector (vulnerability scans), Macie (sensitive data in S3), Config (resource configuration history and rules), CloudTrail (API audit log), KMS (keys), WAF and Shield (web protection), IAM Access Analyzer.
 
+<!-- deep:interview:start -->
+### Deep dive: designing a secure pipeline from commit to production
+
+Here is the pipeline you should be able to describe, with the reason for each stage.
+
+**On every pull request:** unit tests and linting (fast feedback), **SAST** (CodeQL/Semgrep: insecure code patterns), **dependency scanning** (known CVEs in libraries), **secret scanning** (gitleaks: a key committed by mistake), **IaC scanning** (Checkov/tfsec: an open security group, an unencrypted bucket), and `terraform plan` posted as a comment. A reviewer approves; branch protection blocks merges that fail checks.
+
+**On merge to main:** build the image **once**, tag it with the commit SHA, scan it (Trivy/Inspector), generate an **SBOM**, **sign** it (cosign/Notation), push to ECR with immutable tags. Authenticate to AWS with **OIDC**: GitHub issues a short-lived token; STS exchanges it for temporary credentials of a role whose trust policy allows only this repo and branch. No stored keys.
+
+**Deploy:** dev automatically → staging automatically with integration tests → prod with a manual approval (GitHub environment protection) or automated checks. In production use **progressive delivery**: canary 5% → watch error rate and latency against the SLO for 10 minutes → 50% → 100%, with **automatic rollback** on alarm (CodeDeploy, Argo Rollouts). Admission control in the cluster can require signed images from your registry only.
+
+**Secrets:** the app reads them at runtime from Secrets Manager/SSM through its task role — never baked into images or stored in plain environment files in git.
+
+**Worked incident: a leaked key.** Within 15 minutes: deactivate the key (do not delete yet — keep it for investigation), check CloudTrail for what it did (look for new users, keys, instances in unusual regions), remove anything created, rotate any secrets it could read, then remove the key from git history and **replace the pattern**: move that workload to OIDC/roles so that there is no key to leak.
+
+**Shared responsibility in one line:** AWS secures the infrastructure of the cloud; you secure your identities, data, configuration and code in it — and the line moves toward AWS as you use more managed services.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Design a CI/CD pipeline for a containerized service. Cover security and rollback.
@@ -130,6 +148,26 @@ Add `gitleaks` to the P1 CI workflow as a job that runs on every pull request:
 - **AWS Trusted Advisor:** best-practice checks.
 - Data governance: data residency, retention, lifecycle, logging, monitoring.
 - Standards to know by name: ISO 42001 (AI management system), the EU AI Act, NIST AI RMF.
+
+<!-- deep:cert:start -->
+### Deep dive: responsible AI and governance as the exam frames them
+
+Domains 4 and 5 are 28% of the exam together. The questions are practical: a risk is described, and you choose the AWS tool or practice that addresses it.
+
+**Bias and fairness.** Bias usually comes from the **data**: a hiring model trained on past hires repeats past patterns; a voice model trained mostly on one accent works worse for others. Detect it **before training** (data imbalance) and **after training** (different error rates across groups) with **SageMaker Clarify**. Fix it with more representative data, re-sampling, and monitoring in production (**Model Monitor** with Clarify bias drift).
+
+**Explainability and transparency.** Regulated decisions (loans, insurance) need explanations. Clarify gives feature importance (SHAP) per prediction. Simpler models (linear, trees) are easier to explain than deep networks — a real trade-off with accuracy. Document intended use, limits and evaluation results in **SageMaker Model Cards**; AWS publishes **AI Service Cards** for its own services.
+
+**Human oversight.** **Amazon A2I** sends low-confidence predictions (for example a Textract field with confidence < 80%) to human reviewers, and records their decisions.
+
+**Safety for GenAI.** **Guardrails for Amazon Bedrock**: content filters (hate, violence, sexual, misconduct, prompt attacks), denied topics, word filters, PII masking/blocking, and **contextual grounding** checks to catch answers not supported by the source.
+
+**Security and privacy.** Encrypt data with **KMS**, keep traffic private with **VPC endpoints (PrivateLink)**, use least-privilege **IAM**, find PII in training data with **Macie**, and know that Bedrock does not use your prompts to train the base models. Watch for threats: prompt injection, data poisoning, model inversion/extraction.
+
+**Governance and compliance.** **CloudTrail** (who called which API), **AWS Config** (configuration history and rules), **Audit Manager** (collect evidence for audits), **Artifact** (AWS's compliance reports), **Trusted Advisor** and **Inspector**. Data governance means knowing data **lineage** (where training data came from), retention, residency and access logging.
+
+**Worked example.** "A bank's model rejects more applicants from one region; regulators ask why." → Clarify to measure bias and explain features, Model Cards to document, A2I for human review of borderline cases, CloudTrail/Config/Audit Manager for evidence.
+<!-- deep:cert:end -->
 
 ### Self-check
 
@@ -242,6 +280,7 @@ Place independent layers, so that an attacker must beat several of them:
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d06-stacks.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d06-stacks.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** A **stack** is last-in, first-out (LIFO): push on top, pop from the top, both O(1). Use it when the **most recent unfinished thing** must be handled first: matching brackets, undo, nested structures, evaluating expressions. You can store extra data with each entry (for example the minimum so far) to answer queries in O(1).
 
 **Spot it when**

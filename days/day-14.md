@@ -195,6 +195,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d14-binary-search-trees.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d14-binary-search-trees.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** In a **binary search tree (BST)**, every value in a node's left subtree is smaller and every value in its right subtree is larger — for **all** descendants, not only the direct children. So: an **in-order traversal gives sorted values**, and search/insert can go to one side at each step (O(h)). To **validate** a BST, pass down the allowed range `(low, high)`: going left, the high bound becomes the node's value; going right, the low bound becomes the node's value.
 
 **Spot it when**

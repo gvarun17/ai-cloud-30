@@ -174,6 +174,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d22-backtracking.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d22-backtracking.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
+
 **The idea.** **Backtracking** builds candidates one choice at a time and explores all of them with recursion: **choose** → **explore** (recurse) → **unchoose** (undo), then try the next choice. It is a depth-first walk of a decision tree. **Prune** branches that cannot lead to a valid answer to save time. The output size is often exponential (2ⁿ subsets, n! permutations), so state that complexity clearly.
 
 **Spot it when**
