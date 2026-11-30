@@ -136,6 +136,12 @@ Plan is in [`projects/p2-sre-copilot`](../projects/p2-sre-copilot). Use the repo
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -147,16 +153,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Token bucket (tokens refill at a rate; allows bursts), leaky bucket (fixed outflow), fixed window, sliding window log/counter.
 - **When / trade-off:** Token bucket is the common default. Distributed limits need a shared store (Redis) or local limits per node.
 - **Say it in an interview:** "Token bucket per API key in Redis, with a local fallback if Redis is down."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d19-1-rate-limiting-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d19-1-rate-limiting-algorithms.html)
 
 ### 4.2 Load shedding and graceful degradation
 
 - **What:** Under overload, reject low-priority work early (503/429) and turn off non-critical features.
 - **When / trade-off:** Keeps the core path alive. You must define priorities in advance.
 - **Say it in an interview:** "Checkout stays up; recommendations and reviews degrade first."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d19-2-load-shedding-and-graceful-degradation.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d19-2-load-shedding-and-graceful-degradation.html)
 
 ---
 
 ## 5. DSA — Graphs: BFS and DFS on grids
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

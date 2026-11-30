@@ -189,6 +189,12 @@ Data selection → model selection → pre-training → fine-tuning → evaluati
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -200,16 +206,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A CDN keeps copies of content at edge locations near users. The cache key (path, headers, query strings) and the TTL decide what is cached.
 - **When / trade-off:** Large latency and cost savings for static and cacheable content. Risk: stale content and cache-key mistakes that leak private data.
 - **Say it in an interview:** "Version static file names so that deploys never need a cache invalidation."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d03-1-cdn-and-edge-caching.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d03-1-cdn-and-edge-caching.html)
 
 ### 4.2 DNS-based global routing
 
 - **What:** DNS answers differ by user location, latency or health (Route 53 latency, geolocation, failover policies). This is a simple form of global server load balancing.
 - **When / trade-off:** Cheap and simple, but DNS caching (TTL) slows failover. Anycast (Global Accelerator) fails over faster.
 - **Say it in an interview:** "For fast regional failover I add Global Accelerator; DNS alone depends on client TTLs."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d03-2-dns-based-global-routing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d03-2-dns-based-global-routing.html)
 
 ---
 
 ## 5. DSA — Strings and sets
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d03-strings-and-sets.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d03-strings-and-sets.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

@@ -159,6 +159,12 @@ Create an SQS queue with a DLQ (maxReceiveCount = 3). Send a message, receive it
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -170,16 +176,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Round robin (each server in turn), least connections (the server with fewest active requests), weighted (bigger servers get more), IP hash / consistent hashing (the same client goes to the same server).
 - **When / trade-off:** Least connections fits long or uneven requests. Hashing gives stickiness for caches but can make hot spots.
 - **Say it in an interview:** "For uneven request times I prefer least outstanding requests, which ALB supports."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d02-1-load-balancing-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d02-1-load-balancing-algorithms.html)
 
 ### 4.2 Caching strategies
 
 - **What:** Cache-aside: the app reads the cache, and on a miss reads the DB and fills the cache. Write-through: write the cache and the DB together. Write-back: write the cache now, the DB later.
 - **When / trade-off:** Cache-aside is the default and simple. Write-through keeps the cache fresh but slows writes. Write-back is fast but can lose data. Always plan TTLs and invalidation.
 - **Say it in an interview:** "I use cache-aside with a TTL, and delete the key on update to avoid stale reads."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d02-2-caching-strategies.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d02-2-caching-strategies.html)
 
 ---
 
 ## 5. DSA — Hashing patterns
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d02-hashing-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d02-hashing-patterns.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

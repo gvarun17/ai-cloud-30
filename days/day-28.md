@@ -76,6 +76,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -87,12 +93,14 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Six pillars: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.
 - **When / trade-off:** A checklist to review any design. Interviewers like answers that touch several pillars.
 - **Say it in an interview:** "Let me check this design against reliability, security and cost."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d28-1-aws-well-architected-framework.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d28-1-aws-well-architected-framework.html)
 
 ### 4.2 Architecture Decision Records (ADRs)
 
 - **What:** Short documents that record one decision: context, options, decision, consequences.
 - **When / trade-off:** Keeps the "why" for future engineers. Cheap to write; valuable in reviews and interviews.
 - **Say it in an interview:** "I wrote an ADR for pgvector vs OpenSearch; here are the trade-offs."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d28-2-architecture-decision-records-adrs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d28-2-architecture-decision-records-adrs.html)
 
 ---
 

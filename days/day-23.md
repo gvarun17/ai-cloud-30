@@ -117,6 +117,12 @@ Cover: the single-region HA design; the DR choice (warm standby fits RPO 1 min /
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -128,16 +134,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Both regions serve traffic and accept writes. Data replicates both ways (DynamoDB global tables, Aurora Global Database for one writer).
 - **When / trade-off:** Near-zero RTO and lower latency for global users. Write conflicts need a rule (last writer wins, CRDTs, or single-writer per key).
 - **Say it in an interview:** "Active-active reads everywhere, but each customer's writes go to a home region."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d23-1-multi-region-active-active.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d23-1-multi-region-active-active.html)
 
 ### 4.2 Leader election and consensus
 
 - **What:** Raft/Paxos let a cluster agree on one leader and one order of changes (etcd, ZooKeeper, Consul). A majority (quorum) must agree.
 - **When / trade-off:** Gives strong consistency for small, critical state. A cluster of 2N+1 nodes survives N failures.
 - **Say it in an interview:** "etcd needs a quorum, so I run 3 or 5 members across AZs."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d23-2-leader-election-and-consensus.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d23-2-leader-election-and-consensus.html)
 
 ---
 
 ## 5. DSA — Intervals
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d23-intervals.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d23-intervals.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

@@ -104,6 +104,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -115,16 +121,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Command Query Responsibility Segregation: separate the write model from one or more read models that are optimized for queries.
 - **When / trade-off:** Fast, flexible reads at scale. Read models are eventually consistent and there is more code.
 - **Say it in an interview:** "Writes go to Postgres; a projection keeps a denormalized search index for reads."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d17-1-cqrs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d17-1-cqrs.html)
 
 ### 4.2 Event sourcing
 
 - **What:** Store every change as an immutable event; the current state is rebuilt by replaying events.
 - **When / trade-off:** Full audit history and time travel. Harder schema changes, and you need snapshots for speed.
 - **Say it in an interview:** "Good for ledgers and audit-heavy domains, overkill for simple CRUD."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d17-2-event-sourcing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d17-2-event-sourcing.html)
 
 ---
 
 ## 5. DSA — Heaps (light day before the exam)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d17-heaps-light-day-before-the-exam.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d17-heaps-light-day-before-the-exam.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

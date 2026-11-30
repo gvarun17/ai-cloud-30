@@ -130,6 +130,12 @@ Code goes in [`projects/p3-azure-mlops`](../projects/p3-azure-mlops) (copy it to
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -141,16 +147,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A modular monolith is one deployable app with strict internal modules. Microservices split modules into separate deployables with their own data.
 - **When / trade-off:** Microservices help large teams deploy on their own, but add network calls, distributed data and ops cost. Start modular; split where teams or scaling need it.
 - **Say it in an interview:** "I split a service out when a team or a scaling need demands it, not by default."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d15-1-microservices-vs-modular-monolith.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d15-1-microservices-vs-modular-monolith.html)
 
 ### 4.2 API gateway and backend-for-frontend (BFF)
 
 - **What:** A gateway is one entry point for auth, rate limits, routing and request transforms. A BFF is a thin API made for one client type (web, mobile).
 - **When / trade-off:** Central policy and simpler clients. The gateway must not become a monolith of business logic.
 - **Say it in an interview:** "Cross-cutting concerns live in the gateway; business logic stays in services."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html)
 
 ---
 
 ## 5. DSA — Heaps (priority queues)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d15-heaps-priority-queues.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d15-heaps-priority-queues.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

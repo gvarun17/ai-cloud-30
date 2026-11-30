@@ -148,6 +148,12 @@ Create a Bedrock Knowledge Base on the same S3 docs bucket (use the quick-create
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -159,16 +165,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A queue (SQS, RabbitMQ) gives each message to one consumer and deletes it. A stream (Kafka, Kinesis) keeps an ordered log that many consumer groups can read and replay.
 - **When / trade-off:** Queues are simple work distribution. Streams fit event history, replay and many independent readers.
 - **Say it in an interview:** "Jobs go to SQS; business events go to Kafka so that new services can replay them."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d13-1-queues-vs-streams.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d13-1-queues-vs-streams.html)
 
 ### 4.2 Pub/sub and fan-out
 
 - **What:** A publisher sends one event; every subscriber gets a copy (SNS → several SQS queues, EventBridge rules).
 - **When / trade-off:** Decouples producers from consumers. You need schema versioning and idempotent consumers.
 - **Say it in an interview:** "SNS fans out to one SQS queue per consumer so each can fail and retry on its own."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d13-2-pub-sub-and-fan-out.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d13-2-pub-sub-and-fan-out.html)
 
 ---
 
 ## 5. DSA — Trees: breadth-first search
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d13-trees-breadth-first-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d13-trees-breadth-first-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

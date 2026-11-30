@@ -77,6 +77,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -88,16 +94,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Semantic cache: return a stored answer when a new question's embedding is very close to an old one. Prompt cache: the provider reuses the computed long prompt prefix.
 - **When / trade-off:** Big cost and latency savings. Semantic caches can return wrong answers if the threshold is loose or the data is per user.
 - **Say it in an interview:** "I cache per tenant, with a strict similarity threshold and a short TTL."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d26-1-semantic-cache-and-prompt-cache.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d26-1-semantic-cache-and-prompt-cache.html)
 
 ### 4.2 Human-in-the-loop agents
 
 - **What:** The agent pauses before risky actions and waits for approval; state is saved (checkpointed) so that it can resume.
 - **When / trade-off:** Safety for writes and money. Adds latency and needs a review UI and timeouts.
 - **Say it in an interview:** "Read tools run freely; write tools need approval through a checkpointed interrupt."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d26-2-human-in-the-loop-agents.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d26-2-human-in-the-loop-agents.html)
 
 ---
 
 ## 5. DSA — Design-style coding: tries and caches
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d26-design-style-coding-tries-and-caches.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d26-design-style-coding-tries-and-caches.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

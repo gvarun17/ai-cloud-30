@@ -190,6 +190,12 @@ Code is in [`projects/p1-rag-platform-aws`](../projects/p1-rag-platform-aws).
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -201,16 +207,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Vertical scaling makes one machine bigger (more CPU, RAM). Horizontal scaling adds more machines behind a load balancer.
 - **When / trade-off:** Vertical is simple but has a ceiling and a single point of failure. Horizontal needs stateless services and a load balancer, but it scales further and survives node loss.
 - **Say it in an interview:** "I scale the stateless tier horizontally and scale the database vertically first, then with read replicas and sharding."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d01-1-vertical-vs-horizontal-scaling.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d01-1-vertical-vs-horizontal-scaling.html)
 
 ### 4.2 Stateless services
 
 - **What:** A stateless service keeps no user session in its own memory. Session data lives in a shared store (Redis, DynamoDB) or in a signed token.
 - **When / trade-off:** Any instance can serve any request, so auto scaling, rolling deploys and failover are easy. The cost is an extra network call to the session store.
 - **Say it in an interview:** "Keep the app tier stateless so that instances are cattle, not pets."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d01-2-stateless-services.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d01-2-stateless-services.html)
 
 ---
 
 ## 5. DSA — Big-O and arrays + hash maps
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d01-big-o-and-arrays-hash-maps.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d01-big-o-and-arrays-hash-maps.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

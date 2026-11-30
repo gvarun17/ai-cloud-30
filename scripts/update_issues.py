@@ -8,6 +8,8 @@ import argparse, json, pathlib, re, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from create_issues import DAYS, section  # noqa: E402
+from build_viz import links_for  # noqa: E402
+from daily_extras import CONCEPTS, DSA  # noqa: E402
 
 
 def gh_json(*args, payload=None):
@@ -36,7 +38,10 @@ def main():
             l.replace("- [ ] ", "- [x] ", 1) if l.startswith("- [ ] ") and l[6:] in checked else l
             for l in tasks.splitlines() if not l.startswith("<!--"))
         url = f"https://github.com/{a.repo}/blob/{a.branch}/days/{f.name}"
+        day = int(f.stem.split("-")[1]); dl, xl = links_for(day)
+        viz = "\n".join([f"- [{CONCEPTS[day][k][0]}]({dl[k]})" for k in (0, 1)] + ([f"- [DSA: {DSA[day][0]}]({xl})"] if xl else []))
         body = (f"📘 **Day guide:** [{f.name}]({url})\n\n"
+                f"### Interactive 3D views\n\n{viz}\n\n"
                 f"### Time blocks\n\n{section(text, 'Time blocks')}\n\n"
                 f"### Tasks\n\n{tasks}\n\n"
                 "---\nTick the tasks as you go. Close this issue when the day is done. "

@@ -133,6 +133,12 @@ Use a tokenizer (for example `tiktoken` or the Hugging Face tokenizer of an open
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -144,16 +150,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Memory read ~100 ns; SSD read ~100 µs; same-AZ network round trip ~0.5 ms; cross-region round trip 50–150 ms; LLM time to first token ~0.3–2 s.
 - **When / trade-off:** Use them for quick estimates and to spot where time goes in a design.
 - **Say it in an interview:** "A cross-region call in the hot path costs more than 100 database lookups in memory."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d08-1-latency-numbers-to-know.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d08-1-latency-numbers-to-know.html)
 
 ### 4.2 Throughput, latency and Little's law
 
 - **What:** Little's law: items in the system = arrival rate × time in system. With 200 RPS and 0.5 s latency, about 100 requests are in flight.
 - **When / trade-off:** Use it to size thread pools, connection pools and concurrency limits.
 - **Say it in an interview:** "At 200 RPS and 500 ms, I need about 100 concurrent workers, plus headroom."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d08-2-throughput-latency-and-little-s-law.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d08-2-throughput-latency-and-little-s-law.html)
 
 ---
 
 ## 5. DSA — Binary search
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d08-binary-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d08-binary-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

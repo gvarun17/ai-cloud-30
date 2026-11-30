@@ -190,6 +190,12 @@ Then add a readiness probe and a memory limit of `20Mi`. Watch for OOMKilled und
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -201,16 +207,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Services find each other by name, not by IP. Options: DNS (Kubernetes Services, Cloud Map), a registry (Consul), or a service mesh.
 - **When / trade-off:** Needed when instances come and go. DNS-based discovery is simple but caching can send traffic to dead instances.
 - **Say it in an interview:** "In Kubernetes, the Service name is the stable address; endpoints change underneath."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d05-1-service-discovery.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d05-1-service-discovery.html)
 
 ### 4.2 Reconciliation loops (self-healing)
 
 - **What:** A controller compares the desired state with the actual state and acts to close the gap, again and again. This is how Kubernetes, ASGs and Terraform-style tools work.
 - **When / trade-off:** Systems recover from failures without humans. Bad desired state is also enforced, so changes must be reviewed.
 - **Say it in an interview:** "I design operators and platforms as level-triggered loops, not one-time scripts."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d05-2-reconciliation-loops-self-healing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d05-2-reconciliation-loops-self-healing.html)
 
 ---
 
 ## 5. DSA — Sliding window
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d05-sliding-window.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d05-sliding-window.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

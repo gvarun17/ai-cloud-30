@@ -76,6 +76,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -87,16 +93,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** ANN indexes (HNSW, IVF-PQ) find similar vectors fast. At scale: shard by tenant or ID range, quantize vectors, and filter with metadata.
 - **When / trade-off:** Memory is the main cost. Recall falls with aggressive quantization or filtering.
 - **Say it in an interview:** "20M 1,024-dim vectors are ~80 GB raw, so I quantize or reduce dimensions."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d25-1-vector-search-at-scale.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d25-1-vector-search-at-scale.html)
 
 ### 4.2 LLM gateway
 
 - **What:** One internal service in front of all model providers: auth, quotas per team, routing, fallbacks, caching, logging, PII masking and cost tracking.
 - **When / trade-off:** Central control and one place to change providers. It must be highly available and add little latency.
 - **Say it in an interview:** "Teams call the gateway, never the model APIs directly."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d25-2-llm-gateway.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d25-2-llm-gateway.html)
 
 ---
 
 ## 5. DSA — Dynamic programming (more patterns)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d25-dynamic-programming-more-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d25-dynamic-programming-more-patterns.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

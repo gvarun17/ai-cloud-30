@@ -59,6 +59,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -70,12 +76,14 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A small bit array that answers "definitely not present" or "maybe present" for a set. No false negatives; some false positives.
 - **When / trade-off:** Saves expensive lookups (DB reads, cache misses). It cannot list or delete items (counting variants can delete).
 - **Say it in an interview:** "A Bloom filter in front of the DB skips lookups for keys that do not exist."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d30-1-bloom-filter.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d30-1-bloom-filter.html)
 
 ### 4.2 Write-ahead log (WAL)
 
 - **What:** Before changing data, the system appends the change to a durable log. After a crash, it replays the log. Replication can also ship the log.
 - **When / trade-off:** Gives durability and is the basis of replication in Postgres, Kafka and etcd.
 - **Say it in an interview:** "Postgres replicas stream the WAL; that is why replication lag is measured in log position."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d30-2-write-ahead-log-wal.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d30-2-write-ahead-log-wal.html)
 
 ---
 

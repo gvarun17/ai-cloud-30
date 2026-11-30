@@ -98,6 +98,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -109,16 +115,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** 1 day ≈ 10⁵ seconds; 1M requests/day ≈ 12 RPS; peak ≈ 2–3× average. Storage = items × size × retention. Bandwidth = RPS × payload size.
 - **When / trade-off:** Shows you can size a system before you choose components.
 - **Say it in an interview:** "100M writes a month is about 40 writes a second on average, so one DB node is fine for writes."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d22-1-back-of-envelope-estimation.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d22-1-back-of-envelope-estimation.html)
 
 ### 4.2 Data modeling from access patterns
 
 - **What:** List the queries first, then design tables and keys. SQL for relations and ad-hoc queries; NoSQL (DynamoDB) when access patterns are known and scale is large.
 - **When / trade-off:** A NoSQL model fitted to known queries is fast but rigid. SQL is flexible but needs care at very large scale.
 - **Say it in an interview:** "In DynamoDB I design keys from the access patterns, often a single-table design."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d22-2-data-modeling-from-access-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d22-2-data-modeling-from-access-patterns.html)
 
 ---
 
 ## 5. DSA — Backtracking
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d22-backtracking.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d22-backtracking.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

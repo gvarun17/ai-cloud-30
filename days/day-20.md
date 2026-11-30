@@ -101,6 +101,12 @@ Most interviews include "Tell me about a project you built." Today you prepare a
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -112,16 +118,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Put a facade (proxy or gateway) in front of a legacy system and move features to the new system one route at a time until the old one can be removed.
 - **When / trade-off:** Low-risk, incremental migration. You run two systems for a while.
 - **Say it in an interview:** "Route by path at the ALB; move one endpoint at a time with metrics to compare."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d20-1-strangler-fig-migration.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d20-1-strangler-fig-migration.html)
 
 ### 4.2 Sidecar and service mesh
 
 - **What:** A sidecar container runs next to the app (proxy, log agent). A mesh (Istio, Linkerd) uses sidecars or node proxies for mTLS, retries, traffic splitting and telemetry.
 - **When / trade-off:** Consistent networking features without code changes. Adds latency, resource use and operational complexity.
 - **Say it in an interview:** "I adopt a mesh when mTLS and traffic policy across many services justify the cost."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d20-2-sidecar-and-service-mesh.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d20-2-sidecar-and-service-mesh.html)
 
 ---
 
 ## 5. DSA — Graphs: topological sort and multi-source BFS
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

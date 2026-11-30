@@ -170,6 +170,12 @@ Add `gitleaks` to the P1 CI workflow as a job that runs on every pull request:
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -181,16 +187,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** No request is trusted because of where it comes from. Every call is authenticated and authorized (mTLS, IAM, short-lived tokens).
 - **When / trade-off:** Limits the blast radius of a breach. It adds identity infrastructure and some latency.
 - **Say it in an interview:** "Network location is not identity; every service call carries a verifiable identity."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d06-1-zero-trust-networking.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d06-1-zero-trust-networking.html)
 
 ### 4.2 Defense in depth
 
 - **What:** Several independent layers of security: edge (WAF), network (SGs, NACLs), identity (IAM), workload (pod security), data (encryption), and detection (GuardDuty).
 - **When / trade-off:** One failed control does not mean a breach. More layers mean more to operate.
 - **Say it in an interview:** "I assume each layer will fail sometime, so no single control protects the data."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d06-2-defense-in-depth.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d06-2-defense-in-depth.html)
 
 ---
 
 ## 5. DSA — Stacks
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d06-stacks.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d06-stacks.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

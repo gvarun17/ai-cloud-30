@@ -77,6 +77,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -88,16 +94,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Split data across many databases by a key: by hash (even spread) or by range (good for range queries, risk of hot spots).
 - **When / trade-off:** Scales writes and storage. Cross-shard queries and transactions become hard, and resharding is costly.
 - **Say it in an interview:** "Pick the shard key from the main access pattern, for example customer_id."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d11-1-sharding-partitioning.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d11-1-sharding-partitioning.html)
 
 ### 4.2 Consistent hashing
 
 - **What:** Nodes and keys sit on a hash ring; each key goes to the next node on the ring. Adding a node moves only about 1/N of the keys. Virtual nodes even out the load.
 - **When / trade-off:** Used in caches, DynamoDB-style stores and load balancers.
 - **Say it in an interview:** "Consistent hashing keeps cache misses low when we add or remove nodes."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d11-2-consistent-hashing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d11-2-consistent-hashing.html)
 
 ---
 
 ## 5. DSA — Exam day — one warm-up only (optional)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d11-exam-day-one-warm-up-only-optional.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d11-exam-day-one-warm-up-only-optional.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

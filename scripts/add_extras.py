@@ -6,25 +6,32 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from daily_extras import CONCEPTS, DSA, LC  # noqa: E402
+from daily_extras import CONCEPTS, DSA, LC, PAGES_BASE, MIRROR_BASE  # noqa: E402
+from build_viz import links_for  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!-- extras:start -->", "<!-- extras:end -->"
 TSTART, TEND = "<!-- extras-tasks:start -->", "<!-- extras-tasks:end -->"
 
 
+def link(url):
+    return f"[open the interactive 3D view]({url}) · [mirror]({url.replace(PAGES_BASE, MIRROR_BASE)})"
+
+
 def concepts_md(day):
+    dl, _ = links_for(day)
     out = ["## 4. System design and architecture — 2 concepts", "",
            "Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 minute.", ""]
     for i, (name, what, trade, line) in enumerate(CONCEPTS[day], 1):
         out += [f"### 4.{i} {name}", "", f"- **What:** {what}", f"- **When / trade-off:** {trade}",
-                f"- **Say it in an interview:** {line}", ""]
+                f"- **Say it in an interview:** {line}", f"- **Interactive:** {link(dl[i - 1])}", ""]
     return out
 
 
 def dsa_md(day):
     title, ideas, probs = DSA[day]
-    out = [f"## 5. DSA — {title}", "",
+    _, xl = links_for(day)
+    out = [f"## 5. DSA — {title}", ""] + ([f"**Interactive:** {link(xl)} — watch the algorithm run step by step, with the code line.", ""] if xl else []) + [
            "Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.", "",
            "**Key ideas**", ""] + [f"- {x}" for x in ideas] + [""]
     if probs:

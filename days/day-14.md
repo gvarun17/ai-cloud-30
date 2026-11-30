@@ -123,6 +123,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -134,16 +140,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Services react to events ("OrderPlaced") instead of calling each other directly.
 - **When / trade-off:** Loose coupling and easy extension. Harder to trace and debug; needs good observability and event contracts.
 - **Say it in an interview:** "I use events between bounded contexts and direct calls only where the caller needs the answer now."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d14-1-event-driven-architecture.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d14-1-event-driven-architecture.html)
 
 ### 4.2 Delivery semantics
 
 - **What:** At-most-once (may lose), at-least-once (may duplicate), exactly-once (hard; usually at-least-once plus idempotent processing).
 - **When / trade-off:** Most cloud messaging is at-least-once. Design consumers to handle duplicates.
 - **Say it in an interview:** "Exactly-once in practice means at-least-once delivery with idempotent consumers."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d14-2-delivery-semantics.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d14-2-delivery-semantics.html)
 
 ---
 
 ## 5. DSA — Binary search trees
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d14-binary-search-trees.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d14-binary-search-trees.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

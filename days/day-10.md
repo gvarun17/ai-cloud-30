@@ -118,6 +118,12 @@ In `psql`, run the same query with `SET hnsw.ef_search = 10;` and then `= 100;`.
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -129,16 +135,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** B-tree indexes (Postgres, MySQL) are good for reads and range queries. LSM-trees (Cassandra, RocksDB, DynamoDB internals) write to memory and flush sorted files, so writes are fast.
 - **When / trade-off:** Indexes speed up reads but slow down writes and use storage. Index the columns in your WHERE and JOIN clauses, not everything.
 - **Say it in an interview:** "I add indexes from the real query patterns and check them with EXPLAIN."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html)
 
 ### 4.2 Read replicas and replication lag
 
 - **What:** Replicas copy the leader's data asynchronously and serve reads.
 - **When / trade-off:** Scales reads, but replicas can be behind. Read-your-own-writes may need the leader.
 - **Say it in an interview:** "After a user writes, I read from the leader for that user for a few seconds."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d10-2-read-replicas-and-replication-lag.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d10-2-read-replicas-and-replication-lag.html)
 
 ---
 
 ## 5. DSA — Linked lists (light day before the exam)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d10-linked-lists-light-day-before-the-exam.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d10-linked-lists-light-day-before-the-exam.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

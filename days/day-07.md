@@ -126,6 +126,12 @@ Write `README.md` in the P1 repo with these sections:
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -137,16 +143,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Apps emit metrics, logs and traces (OpenTelemetry) to collectors, which filter, sample and route them to backends.
 - **When / trade-off:** A collector layer lets you change vendors and control cost (sampling, dropping debug logs).
 - **Say it in an interview:** "Collect everything at the edge, then sample and route centrally to control cost."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d07-1-telemetry-pipeline.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d07-1-telemetry-pipeline.html)
 
 ### 4.2 Backpressure
 
 - **What:** A slow consumer signals the producer to slow down (bounded queues, 429 responses, TCP flow control) instead of being overwhelmed.
 - **When / trade-off:** Protects the system under load. Without it, queues grow without limit and latency explodes.
 - **Say it in an interview:** "Bounded queues plus 429s keep a slow dependency from taking down the caller."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d07-2-backpressure.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d07-2-backpressure.html)
 
 ---
 
 ## 5. DSA — Monotonic stack + weekly review
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d07-monotonic-stack-weekly-review.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d07-monotonic-stack-weekly-review.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

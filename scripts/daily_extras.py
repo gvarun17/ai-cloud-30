@@ -7,6 +7,12 @@ Each DSA day: (pattern title, key ideas, [(problem, difficulty, LeetCode number 
 
 LC = "https://leetcode.com/problems/"
 
+# Interactive pages. Change REPO after a rename, then run:
+#   python3 scripts/build_viz.py && python3 scripts/add_extras.py && python3 scripts/update_issues.py --repo <owner/repo>
+REPO = "gvarun17/aws-aif-study"
+PAGES_BASE = f"https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/viz/"
+MIRROR_BASE = f"https://raw.githack.com/{REPO}/main/viz/"
+
 CONCEPTS = {
     1: [
         ("Vertical vs horizontal scaling",

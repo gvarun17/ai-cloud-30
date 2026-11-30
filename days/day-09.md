@@ -127,6 +127,12 @@ Write one extraction prompt three ways (zero-shot, few-shot, tool calling) for: 
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -138,16 +144,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** An operation is idempotent if doing it twice has the same effect as once. Clients send an idempotency key; the server stores the result for that key.
 - **When / trade-off:** Makes retries safe for payments, orders and any write. Costs a lookup table with a TTL.
 - **Say it in an interview:** "Every write API that can be retried takes an idempotency key."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d09-1-idempotency.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d09-1-idempotency.html)
 
 ### 4.2 Retries with exponential backoff and jitter
 
 - **What:** Wait longer after each failure (100 ms, 200 ms, 400 ms…) and add randomness so that clients do not retry at the same moment.
 - **When / trade-off:** Recovers from short failures. Without limits and jitter, retries cause retry storms. Retry only idempotent calls.
 - **Say it in an interview:** "Capped exponential backoff with full jitter, and a retry budget per client."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html)
 
 ---
 
 ## 5. DSA — Linked lists
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d09-linked-lists.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d09-linked-lists.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

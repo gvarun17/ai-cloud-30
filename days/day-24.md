@@ -103,6 +103,12 @@ Cover these points:
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -114,16 +120,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Store large files in S3/Blob, not in the database. Presigned URLs let clients upload or download directly for a short time.
 - **When / trade-off:** Removes file traffic from your servers. URLs must be short-lived and scoped to one object.
 - **Say it in an interview:** "Clients upload straight to S3 with a presigned URL; an S3 event starts processing."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d24-1-object-storage-and-presigned-urls.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d24-1-object-storage-and-presigned-urls.html)
 
 ### 4.2 Inverted index and search
 
 - **What:** A search engine maps each term to the documents that contain it, with scores (BM25). OpenSearch/Elasticsearch shard and replicate the index.
 - **When / trade-off:** Fast full-text search and filters. Index updates are eventually consistent with the source DB.
 - **Say it in an interview:** "The DB is the source of truth; the search index is a read model fed by change events."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d24-2-inverted-index-and-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d24-2-inverted-index-and-search.html)
 
 ---
 
 ## 5. DSA — Dynamic programming (1-D)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d24-dynamic-programming-1-d.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d24-dynamic-programming-1-d.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

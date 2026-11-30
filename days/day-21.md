@@ -103,6 +103,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -114,16 +120,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** Silo (separate stack per tenant), pool (shared stack, tenant ID on every row), bridge (mix: shared app, separate databases).
 - **When / trade-off:** Silo gives isolation and per-tenant cost clarity but costs more. Pool is efficient but needs strong isolation in code and noisy-neighbor controls.
 - **Say it in an interview:** "Pool for small tenants, silo for regulated or very large tenants."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d21-1-multi-tenancy-models.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d21-1-multi-tenancy-models.html)
 
 ### 4.2 Cell-based architecture
 
 - **What:** Split the system into independent copies (cells), each serving a slice of customers, with a thin routing layer in front.
 - **When / trade-off:** A failure or bad deploy hits only one cell. Cross-cell features and routing are harder.
 - **Say it in an interview:** "Cells cap the blast radius: one bad deploy affects 5% of customers, not 100%."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d21-2-cell-based-architecture.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d21-2-cell-based-architecture.html)
 
 ---
 
 ## 5. DSA — Union-Find (disjoint set)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d21-union-find-disjoint-set.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d21-union-find-disjoint-set.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

@@ -146,6 +146,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -157,16 +163,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** You never patch running servers. You build a new image (AMI or container), deploy it, and remove the old one.
 - **When / trade-off:** No configuration drift, easy rollback, and the same artifact in every environment. It needs a fast build pipeline.
 - **Say it in an interview:** "A deploy is a new image, never an SSH session."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d04-1-immutable-infrastructure.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d04-1-immutable-infrastructure.html)
 
 ### 4.2 Infrastructure as Code and GitOps
 
 - **What:** IaC describes infrastructure in versioned code (Terraform, Bicep). GitOps makes git the source of truth: an agent (Argo CD, Flux) pulls and applies the desired state.
 - **When / trade-off:** Reviewable, repeatable and auditable changes. GitOps also detects and fixes drift automatically.
 - **Say it in an interview:** "Every change to prod goes through a pull request, a plan and an approval."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d04-2-infrastructure-as-code-and-gitops.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d04-2-infrastructure-as-code-and-gitops.html)
 
 ---
 
 ## 5. DSA — Two pointers
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d04-two-pointers.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d04-two-pointers.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

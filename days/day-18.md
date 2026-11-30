@@ -71,6 +71,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -82,16 +88,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** After many failures to a dependency, stop calling it for a while (open), then test with a few calls (half-open), then resume (closed).
 - **When / trade-off:** Fails fast and gives the dependency time to recover. Needs a fallback response.
 - **Say it in an interview:** "A circuit breaker plus a cached fallback keeps the page up when recommendations are down."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d18-1-circuit-breaker.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d18-1-circuit-breaker.html)
 
 ### 4.2 Bulkhead
 
 - **What:** Isolate resources (thread pools, connection pools, queues, cells) per dependency or tenant, so that one failure cannot use up everything.
 - **When / trade-off:** Limits the blast radius. Some capacity sits idle.
 - **Say it in an interview:** "A slow payment provider can only exhaust its own pool, not the whole service."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d18-2-bulkhead.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d18-2-bulkhead.html)
 
 ---
 
 ## 5. DSA — Exam day — one warm-up only (optional)
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d18-exam-day-one-warm-up-only-optional.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d18-exam-day-one-warm-up-only-optional.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

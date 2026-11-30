@@ -152,6 +152,12 @@
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -163,16 +169,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** CAP: during a network partition, choose consistency or availability. PACELC adds: else (no partition), choose latency or consistency.
 - **When / trade-off:** Most systems pick per operation: strong consistency for money, eventual for feeds and counters.
 - **Say it in an interview:** "Payments are CP; the product catalog view can be AP with eventual consistency."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d12-1-cap-and-pacelc.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d12-1-cap-and-pacelc.html)
 
 ### 4.2 Consistency models
 
 - **What:** Strong (every read sees the latest write), read-your-writes, monotonic reads, eventual (all replicas agree over time).
 - **When / trade-off:** Stronger models cost latency and availability. State the model you need for each data type.
 - **Say it in an interview:** "Users must see their own edits at once, but others can see them a second later."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d12-2-consistency-models.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d12-2-consistency-models.html)
 
 ---
 
 ## 5. DSA — Trees: depth-first search
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d12-trees-depth-first-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d12-trees-depth-first-search.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

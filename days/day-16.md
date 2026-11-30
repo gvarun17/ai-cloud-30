@@ -126,6 +126,12 @@ Install `langgraph`. Build a 2-node graph (`agent` → `tools` → `agent`) with
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -137,16 +143,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A long business transaction across services is a chain of local transactions. If one step fails, compensating actions undo the earlier steps. Choreography (events) or orchestration (Step Functions).
 - **When / trade-off:** Avoids distributed locks and two-phase commit. Compensations must be designed and tested.
 - **Say it in an interview:** "Order → payment → inventory as a saga, with refund and release as compensations."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d16-1-saga-pattern.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d16-1-saga-pattern.html)
 
 ### 4.2 Transactional outbox
 
 - **What:** Write the business change and an "event to publish" row in the same DB transaction. A relay reads the outbox and publishes to the broker.
 - **When / trade-off:** Solves the dual-write problem (DB updated but event lost). Adds a relay process.
 - **Say it in an interview:** "Never write to the DB and the broker separately; use an outbox."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d16-2-transactional-outbox.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d16-2-transactional-outbox.html)
 
 ---
 
 ## 5. DSA — Heaps for scheduling and streams
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d16-heaps-for-scheduling-and-streams.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d16-heaps-for-scheduling-and-streams.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

@@ -74,6 +74,12 @@ Pick 5 scenarios at random and answer each with the fixed method, recorded.
 
 ---
 
+
+---
+
+
+---
+
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
@@ -85,16 +91,20 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - **What:** A trace ID passes through every service call (W3C traceparent header). Logs include the trace ID so that you can join logs and traces.
 - **When / trade-off:** Finds where time and errors come from across services. Needs sampling to control cost.
 - **Say it in an interview:** "The first thing I check in an incident is one slow trace end to end."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d27-1-distributed-tracing-and-correlation-ids.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d27-1-distributed-tracing-and-correlation-ids.html)
 
 ### 4.2 Chaos engineering
 
 - **What:** Inject failures on purpose (kill instances, add latency, break an AZ) in a controlled way to test resilience (AWS FIS, Chaos Mesh).
 - **When / trade-off:** Finds weak points before real incidents. Start small, in staging, with a stop condition.
 - **Say it in an interview:** "Every game day has a hypothesis, a blast-radius limit and an abort switch."
+- **Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d27-2-chaos-engineering.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d27-2-chaos-engineering.html)
 
 ---
 
 ## 5. DSA — Practical coding for DevOps/platform rounds
+
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html) — watch the algorithm run step by step, with the code line.
 
 Do this in the DSA block (16:30 on normal days; any free 45 minutes on other days). Say the approach and its time/space complexity before you code.
 

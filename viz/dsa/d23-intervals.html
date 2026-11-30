@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intervals</title><link rel="stylesheet" href="../assets/viz.css"></head><body><div class="wrap">
+<header class="top"><a class="btn" href="https://github.com/gvarun17/aws-aif-study/blob/main/days/day-23.md" title="Day notes">‹</a><div class="logo">3D</div>
+<h1>Intervals<small>Day 23 · DSA</small></h1><a class="btn" href="../index.html">All</a></header><div class="grid2"><div><div class="stage"><canvas id="cv"></canvas>
+<div class="hint">drag · pinch · double-tap</div></div>
+<div class="panel"><div class="ph"><h2>Step details</h2></div><div class="pb" id="pb"></div></div></div>
+<div><div class="panel"><div class="ph"><h2 id="ptitle">Problem</h2><a class="btn" id="lc" target="_blank" rel="noopener">LeetCode ↗</a></div>
+<div class="pb"><div class="sub" id="prob"></div><ul class="body" style="margin:8px 0 0;padding-left:18px"><li>Sort by start time first.</li><li>Merge when the next start ≤ the current end.</li><li>Greedy by end time to remove the fewest intervals.</li></ul>
+<div class="code" id="code"></div></div></div></div></div></div><div class="controls"><div class="row"><button class="btn" id="spd">1×</button>
+<button class="btn" id="prev">‹</button><button class="btn primary" id="play">PLAY</button>
+<button class="btn" id="next">STEP</button><button class="btn" id="reset">↺</button></div></div><script src="../assets/engine.js"></script><script src="../assets/dsa-tracers.js"></script>
+<script>const D=Viz.DSA.d23;document.getElementById('ptitle').textContent=D.title;document.getElementById('prob').textContent=D.problem;
+const lc=document.getElementById('lc');if(D.slug)lc.href='https://leetcode.com/problems/'+D.slug+'/';else lc.style.display='none';
+Viz.dsa(D,D.run.bind(D));</script></body></html>
