@@ -1,0 +1,168 @@
+# Day 12 — Fri 11 Dec — Advanced RAG · AI-300 start: Azure + MLOps infrastructure · P1 evals in CI
+
+> Week 2: LLMs + RAG · AI-300 exam in 6 days
+
+## Time blocks
+
+| Time | Block |
+| --- | --- |
+| 07:00–09:00 | Certification: AI-300 study guide, Azure basics, MLOps infrastructure |
+| 09:30–12:30 | Interview prep: advanced RAG and failure modes |
+| 13:30–16:00 | Project: P1 golden set + evals in CI |
+| 16:30–17:30 | Python practice + questions aloud |
+| 20:00–20:30 | Review wrong answers |
+
+---
+
+## 1. Interview prep — advanced RAG and failure modes
+
+### What to know
+
+**Retrieval improvements**
+- **Hybrid search:** keyword (BM25) finds exact terms like error codes and names; vectors find meaning. Merge with RRF.
+- **Reranking:** a cross-encoder reads the query and the chunk together. It is slower but much more accurate. Retrieve 20–50, rerank to 5.
+- **Query rewriting:** turn "what about the second one?" into a standalone question using chat history.
+- **Multi-query / HyDE:** make several versions of the query, or a hypothetical answer, and search with each.
+- **Parent-child chunks:** search small chunks for precision, then return the bigger parent section for context.
+- **Metadata filters:** date, product, team, access level.
+
+**Failure modes and fixes**
+
+| Failure | Symptom | Fix |
+| --- | --- | --- |
+| Wrong chunk retrieved | Answer is about a nearby topic | Hybrid search, reranking, better chunking, metadata filters |
+| Right info split across chunks | Partial answer | Larger chunks, overlap, parent-child retrieval |
+| Missing context | "I don't know" when the doc exists | Check ingestion and parsing (tables, PDFs), raise k |
+| Lost in the middle | Model ignores chunks in the middle of a long context | Fewer, better-ranked chunks; put the best first |
+| Stale data | Old answer after a doc update | Incremental re-indexing, delete handling, show doc dates |
+| Hallucinated citation | Cites a source that does not say that | Faithfulness evals, citation check in code |
+| Access leak | User sees a doc they should not | Filter by ACL at retrieval, not after |
+
+**How to debug a bad answer (say this in interviews)**
+1. Look at the retrieved chunks first. Was the right chunk in the top k?
+2. If no → a retrieval problem (chunking, embedding, query, filters).
+3. If yes → a generation problem (prompt, context order, model choice).
+4. Add the case to the eval set so that it never comes back.
+
+### Questions to answer aloud
+
+1. Your RAG bot gives wrong answers for error codes like `ERR-4012`. Why, and what do you change?
+2. How do you debug one bad RAG answer?
+3. What is "lost in the middle," and how do you avoid it?
+4. Where do you enforce document permissions in a RAG system?
+5. How do you show that hybrid search + reranking is better than vector only?
+
+---
+
+## 2. Certification — AI-300: start
+
+### Exam facts
+
+- Exam AI-300: *Operationalizing Machine Learning and Generative AI Solutions*. It earns **Microsoft Certified: Machine Learning Operations Engineer Associate**.
+- 120 minutes. Pass mark 700 out of 1,000. The price depends on your country.
+- Microsoft Learn is open during the exam, but the timer does not stop.
+- Skills measured:
+  1. Design and implement MLOps infrastructure (15–20%)
+  2. Implement machine learning model lifecycle and operations (25–30%)
+  3. Design and implement GenAIOps infrastructure (20–25%)
+  4. Implement generative AI quality assurance and observability (10–15%)
+  5. Optimize generative AI systems and model performance (10–15%)
+- Products in scope: Azure Machine Learning (SDK and CLI v2), Microsoft Foundry, GitHub Actions, Bicep, Azure CLI, MLflow.
+
+### Azure for an AWS engineer (quick map)
+
+| Azure | AWS equivalent |
+| --- | --- |
+| Tenant (Microsoft Entra ID) | Identity root (like IAM Identity Center + the org) |
+| Management group | AWS Organizations OU |
+| Subscription | AWS account |
+| Resource group | No direct match (a folder for resources with a shared lifecycle) |
+| Entra ID user / group | IAM Identity Center user / group |
+| Service principal / app registration | IAM role for an app |
+| **Managed identity** (system- or user-assigned) | IAM role attached to a resource |
+| Azure RBAC role assignment (scope + role + principal) | IAM policy attachment |
+| Key Vault | Secrets Manager + KMS |
+| Storage account (Blob) | S3 |
+| Container Registry (ACR) | ECR |
+| Azure Monitor / Log Analytics / Application Insights | CloudWatch / CloudWatch Logs / X-Ray |
+| Bicep / ARM | CloudFormation |
+
+### Domain 1 — Design and implement MLOps infrastructure (15–20%)
+
+**Azure Machine Learning workspace**
+- The top-level resource for ML work. It links to: a **storage account** (default datastore), a **Key Vault**, **Application Insights**, and a **Container Registry**.
+- **Compute:**
+  - **Compute instance:** a personal dev VM (notebooks). Set auto-shutdown on idle.
+  - **Compute cluster:** auto-scaling nodes for training jobs. Set **min nodes = 0** so that it costs nothing when idle.
+  - **Serverless compute:** Azure ML manages the compute for a job.
+  - **Kubernetes compute (attached AKS / Arc):** run jobs or endpoints on your own cluster.
+- **Datastores:** connections to Blob, ADLS Gen2, Azure Files. Use identity-based access (no account keys).
+- **Data assets:** versioned references to data (`uri_file`, `uri_folder`, `mltable`).
+- **Environments:** a Docker image + conda/pip dependencies. Curated (built-in) or custom. Versioned.
+- **Registries:** share models, environments and components across workspaces (dev → test → prod).
+
+**Infrastructure as code**
+- **Bicep:** a declarative language that compiles to ARM templates. `az deployment group create -g <rg> -f main.bicep`.
+- **Azure CLI ML extension (v2):** `az ml workspace create`, `az ml compute create`, `az ml job create -f job.yml`.
+- YAML files describe jobs, environments, endpoints and deployments.
+
+**Security**
+- Managed identities for the workspace and compute.
+- RBAC roles: AzureML Data Scientist, AzureML Compute Operator, Contributor, Reader.
+- Network isolation: managed virtual network (allow internet outbound, or allow only approved outbound), private endpoints for the workspace.
+
+### Self-check
+
+1. Which 4 Azure resources does an Azure ML workspace depend on?
+2. How do you make a compute cluster cost nothing when no jobs run?
+3. What is the Azure equivalent of an IAM role attached to an EC2 instance?
+4. How do you share a model between a dev workspace and a prod workspace?
+5. Which language do you use for Azure IaC in this exam?
+
+<details><summary>Answers</summary>
+
+1. Storage account, Key Vault, Application Insights, Container Registry. 2. Min nodes = 0 (with an idle scale-down time). 3. A managed identity. 4. An Azure ML registry. 5. Bicep.
+</details>
+
+---
+
+## 3. Project — P1 golden set and evals in CI
+
+### Lab steps
+
+1. Create `evals/golden.jsonl` with **30 questions**. Each line:
+   ```json
+   {"id": "q01", "question": "...", "expected_sources": ["runbook-db.md"], "reference_answer": "...", "in_scope": true}
+   ```
+   Include 5 out-of-scope questions (`in_scope: false`).
+2. Create `evals/run_evals.py`. For each question:
+   - **Retrieval hit rate@5:** is any expected source in the top 5?
+   - **MRR:** 1 / rank of the first expected source.
+   - **Faithfulness (LLM-as-judge):** ask a judge model: "Is every claim in the answer supported by the context? Answer 1 or 0 with a reason."
+   - **Refusal correctness:** for out-of-scope questions, the answer must be "I don't know."
+   - Write `evals/report.json` and a Markdown summary.
+3. Compare `RETRIEVAL_MODE=vector`, `hybrid` and `hybrid_rerank`. Put the table in the README.
+4. Add a CI job that runs the evals on every pull request and **fails** if hit rate@5 < 0.8 or faithfulness < 0.85.
+
+---
+
+## Tasks
+
+- [ ] Study retrieval improvements and the failure-mode table
+- [ ] Practice "how to debug a bad RAG answer"
+- [ ] Answer the 5 interview questions aloud
+- [ ] AI-300: read the official study guide and note the 5 domain weights
+- [ ] AI-300: learn the Azure-for-AWS map
+- [ ] AI-300 Domain 1: workspace, compute, datastores, environments, registries, Bicep, CLI v2
+- [ ] Create a free Azure account and a resource group `rg-mlops-dev`
+- [ ] Answer the 5 self-check questions
+- [ ] P1: 30-question golden set
+- [ ] P1: eval script (hit rate, MRR, faithfulness, refusal)
+- [ ] P1: comparison table of 3 retrieval modes in the README
+- [ ] P1: CI gate on eval scores
+
+## Resources
+
+- AI-300 study guide: https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-300
+- Azure ML workspace concepts: https://learn.microsoft.com/azure/machine-learning/concept-workspace
+- Azure ML CLI v2: https://learn.microsoft.com/azure/machine-learning/how-to-configure-cli

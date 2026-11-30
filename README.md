@@ -1,89 +1,102 @@
-# AWS Certified AI Practitioner (AIF-C01) — Study Repo
+# 30-Day Cloud + AI Interview Prep
 
-This repo holds my study plan, lessons, labs, practice and tracking for the AWS AIF-C01 exam.
-A coach (Claude) follows the rules in [`COACH_PROMPT.md`](COACH_PROMPT.md).
+A 30-day plan to become interview-ready for Cloud, Platform and AI engineering roles.
+It has 3 tracks that run every day:
 
-**Last verified:** 2026-11-24 against the official exam guide, version 1.2 (published 2026-10-29).
-AWS publishes guide updates about one month before they take effect. Check again before the exam.
+| Track | Goal |
+| --- | --- |
+| **Interview prep** | Cloud core, platform/DevOps, LLMs, RAG, agents, system design, behavioral |
+| **Certifications** | AIF-C01 (AWS AI Practitioner), AI-300 (Microsoft MLOps Engineer Associate), AIP-C01 (AWS GenAI Developer – Professional) |
+| **Projects** | 3 deployed projects for your portfolio |
 
-## Exam facts (verified)
+Start: **Mon 30 Nov 2026**. End: **Tue 29 Dec 2026**.
 
-| Item | Value | Source |
-|---|---|---|
-| Questions | 65 (50 scored, 15 unscored; unscored are not marked) | Exam guide |
-| Time | 90 minutes (120 minutes with the ESL +30 accommodation) | AWS exam page, AWS policies |
-| Passing score | 700 on a scale of 100–1,000 | Exam guide |
-| Scoring model | Compensatory: no need to pass each domain alone | Exam guide |
-| Guessing | No penalty. Unanswered = wrong. Answer every question. | Exam guide |
-| Question types | Multiple choice and multiple response (official page). Some sites also list ordering, matching and case study. Practice all five to be safe. | Exam guide; third-party (unconfirmed) |
-| Cost | 100 USD (tax and exchange rate can change the final price) | AWS exam page |
-| Delivery | Pearson VUE test centre or online proctored | AWS exam page |
+## Exam dates
 
-| Domain | Weight | Task statements |
-|---|---|---|
-| D1 Fundamentals of AI and ML | 20% | 1.1, 1.2, 1.3 |
-| D2 Fundamentals of GenAI | 24% | 2.1, 2.2, 2.3 |
-| D3 Applications of Foundation Models | 28% | 3.1, 3.2, 3.3, 3.4 |
-| D4 Guidelines for Responsible AI | 14% | 4.1, 4.2 |
-| D5 Security, Compliance, and Governance for AI Solutions | 14% | 5.1, 5.2 |
+| Exam | Date | Day | Book via |
+| --- | --- | --- | --- |
+| AWS Certified AI Practitioner (AIF-C01) | Thu 10 Dec | 11 | AWS Certification → Pearson VUE |
+| Microsoft AI-300: Operationalizing ML and GenAI Solutions | Thu 17 Dec | 18 | Microsoft Learn → Pearson VUE |
+| AWS Certified Generative AI Developer – Professional (AIP-C01) | Tue 29 Dec | 30 | AWS Certification → Pearson VUE |
 
-Target candidate (from the guide): up to 6 months of exposure to AI/ML on AWS. The candidate **uses** AI/ML solutions and does not necessarily build them.
-Out of scope for the candidate: developing models, feature engineering, hyperparameter tuning, building pipelines, statistical analysis of models.
+## Projects
 
-> The guide changed in 2026. It now covers **agentic AI, MCP, context engineering, prompt caching, model distillation, Amazon Nova, Bedrock AgentCore, Strands Agents and Kiro.**
-> Older study material may miss these. See [`plan/exam-guide-map.md`](plan/exam-guide-map.md).
+| Project | What it shows | Live by |
+| --- | --- | --- |
+| [P1 — Production RAG platform on AWS](projects/p1-rag-platform-aws) | Terraform, ECS Fargate, Bedrock, pgvector, evals in CI, guardrails | Day 14 |
+| [P3 — MLOps pipeline on Azure ML](projects/p3-azure-mlops) | Bicep, Azure ML, MLflow, managed endpoints, blue/green, drift monitoring | Day 18 |
+| [P2 — SRE Copilot on EKS](projects/p2-sre-copilot) | LangGraph agent, MCP tools, Kubernetes + CloudWatch, evals, tracing | Day 24 |
 
-## Study flow
+## How to use this repo
 
-```mermaid
-flowchart LR
-    A[Day 0: check live exam guide] --> B[5 diagnostic questions]
-    B --> C[Adjust day-by-day plan]
-    C --> D[Daily lesson + lab + 5 questions]
-    D --> E{Every 5th day?}
-    E -- yes --> F[Review day]
-    E -- no --> D
-    F --> G[Update scoreboard]
-    G --> D
-    D --> H[Last week: 2 timed mock exams]
-    H --> I[Review every wrong answer]
-    I --> J[Exam day]
-```
+1. Open the day file in [`days/`](days). Each file has:
+   - **Interview prep:** the topic, what to know, and questions to answer aloud.
+   - **Certification:** the exam domain, a detailed explanation, and self-check questions.
+   - **Project:** the build task for the day.
+   - **Lab:** step-by-step hands-on work.
+   - **Tasks:** a checklist. The same checklist is in the GitHub issue for that day.
+2. Work through the time blocks for the day.
+3. Tick the tasks in the issue. Close the issue when the day is done.
+4. Write each question that you could not answer in [`weak-answers.md`](weak-answers.md). Review it on every practice-exam day and in Week 4.
 
-## Repo layout
+## Daily time blocks (normal day)
 
-```
-aws-aif-study/
-├── COACH_PROMPT.md      # Rules for the coach (source of truth)
-├── CHANGELOG.md         # Every change, with source
-├── scoreboard.md        # % correct by domain and task statement
-├── exam-day.md          # Booking steps and exam-day tactics
-├── plan/
-│   ├── README.md        # Day-by-day plan (draft, 24 days)
-│   └── exam-guide-map.md# All 14 task statements, mapped to days
-├── days/                # One lesson file per day (dayNN-topic.md)
-├── labs/                # Low-cost hands-on labs with cleanup steps
-├── cheatsheets/         # One page per domain + service lists
-├── mocks/               # Mock exams and wrong-answer reviews
-└── templates/           # Lesson template
-```
+| Time | Block |
+| --- | --- |
+| 07:00–09:00 | Certification study |
+| 09:30–12:30 | Interview prep |
+| 13:30–16:00 | Project |
+| 16:30–17:30 | Python practice + interview questions aloud |
+| 20:00–20:30 | Review wrong answers |
 
-## How each lesson is taught
+Practice-exam days, the day before an exam, exam days and Sundays use different blocks. Each day file shows its blocks.
 
-1. Plain definition
-2. Why it matters and where the exam tests it (task statement number)
-3. Diagram
-4. Real example (DevOps / cloud case)
-5. Comparison table with look-alike options
-6. "Pick this when / not this when" rule
-7. Exam traps and keywords
-8. 3 practice questions (include multiple response), then explanations
-9. Recap, sources and "Last verified" date
+## Weeks
 
-## Personal settings (fill in)
+| Week | Dates | Interview prep | Certification | Project |
+| --- | --- | --- | --- | --- |
+| 1 | 30 Nov – 6 Dec | Cloud core + platform | AIF-C01 | P1 infra, app, CI/CD |
+| 2 | 7 – 13 Dec | LLMs + RAG | AIF-C01 exam (Day 11), AI-300 | P1 RAG, evals, guardrails |
+| 3 | 14 – 20 Dec | Agents, evals, LLMOps | AI-300 exam (Day 18), AIP-C01 | P1 publish, P3, P2 start |
+| 4 | 21 – 29 Dec | System design + mock interviews | AIP-C01 exam (Day 30) | P2, portfolio, resume |
 
-- Study time: `[X]` hours per day
-- Duration: `[Y]` weeks (the draft plan uses 24 days)
-- Target exam date: `[date]`
-- Time zone: IST
-- ESL +30 minutes: request it **before** you schedule the exam (see `exam-day.md`)
+## Day index
+
+| Day | Date | Interview prep | Certification | Project |
+| --- | --- | --- | --- | --- |
+| [01](days/day-01.md) | Mon 30 Nov | IAM and VPC | Book exams; AI and ML basics | P1: budget alarm, state, VPC |
+| [02](days/day-02.md) | Tue 1 Dec | Compute, storage, databases | AIF-C01 D1: ML lifecycle and metrics | P1: ECR, RDS + pgvector |
+| [03](days/day-03.md) | Wed 2 Dec | Networking and Linux | AIF-C01 D2: GenAI basics | P1: FastAPI + Dockerfile |
+| [04](days/day-04.md) | Thu 3 Dec | Terraform and Docker | AIF-C01 D3: foundation model apps | P1: ECS Fargate + ALB |
+| [05](days/day-05.md) | Fri 4 Dec | Kubernetes | AIF-C01 D3: model choice, Bedrock vs SageMaker | P1: CI/CD with OIDC |
+| [06](days/day-06.md) | Sat 5 Dec | CI/CD and security | AIF-C01 D4–D5: responsible AI, governance | P1: CloudWatch |
+| [07](days/day-07.md) | Sun 6 Dec | Observability, FinOps, mock 1 | AIF-C01 practice set 1 | P1: README v0 |
+| [08](days/day-08.md) | Mon 7 Dec | How LLMs work | AIF-C01 practice exam 2 | P1: Bedrock + cost logging |
+| [09](days/day-09.md) | Tue 8 Dec | Prompting and structured output | AIF-C01 practice exam 3 | P1: ingestion job |
+| [10](days/day-10.md) | Wed 9 Dec | Embeddings and vector DBs | AIF-C01 final review | P1: /ask RAG endpoint |
+| [11](days/day-11.md) | Thu 10 Dec | RAG pipeline | **AIF-C01 exam** | P1: hybrid search + rerank |
+| [12](days/day-12.md) | Fri 11 Dec | Advanced RAG | AI-300: Azure + MLOps infra | P1: evals in CI |
+| [13](days/day-13.md) | Sat 12 Dec | AWS AI services | AI-300: infra + ML lifecycle | P1: guardrails |
+| [14](days/day-14.md) | Sun 13 Dec | Review + mock 2 | AI-300: endpoints, monitoring; practice 1 | P1: demo + post |
+| [15](days/day-15.md) | Mon 14 Dec | Agent basics | AI-300: GenAIOps infra | P3: Bicep + OIDC |
+| [16](days/day-16.md) | Tue 15 Dec | LangGraph, MCP, multi-agent | AI-300: GenAI QA + optimization; practice 2 | P3: training pipeline |
+| [17](days/day-17.md) | Wed 16 Dec | Evaluation | AI-300: practice 3 + final review | P3: endpoint + drift |
+| [18](days/day-18.md) | Thu 17 Dec | Safety and guardrails | **AI-300 exam** | P3: README + demo |
+| [19](days/day-19.md) | Fri 18 Dec | LLMOps and serving | AIP-C01 D1: FM integration | P2: design + skeleton |
+| [20](days/day-20.md) | Sat 19 Dec | Deploy end to end | AIP-C01 D1: data management | P2: tools |
+| [21](days/day-21.md) | Sun 20 Dec | Review, mock 3, apply | AIP-C01 D2: implementation | P2: MCP server |
+| [22](days/day-22.md) | Mon 21 Dec | System design fundamentals | AIP-C01 D2: scenarios | P2: EKS + Helm |
+| [23](days/day-23.md) | Tue 22 Dec | Cloud system design | AIP-C01 D3: safety and security | P2: evals + traces |
+| [24](days/day-24.md) | Wed 23 Dec | Platform system design | AIP-C01 D4–D5: efficiency, testing | P2: README + demo |
+| [25](days/day-25.md) | Thu 24 Dec | AI system design 1 | AIP-C01 practice exam 1 | Polish READMEs |
+| [26](days/day-26.md) | Fri 25 Dec | AI system design 2 | AIP-C01 weak domains | GitHub profile |
+| [27](days/day-27.md) | Sat 26 Dec | Troubleshooting scenarios | AIP-C01 practice exam 2 | Resume bullets |
+| [28](days/day-28.md) | Sun 27 Dec | Behavioral round | AIP-C01 weak domains | Tear down unused AWS |
+| [29](days/day-29.md) | Mon 28 Dec | Full mock interviews | AIP-C01 final review | LinkedIn certs |
+| [30](days/day-30.md) | Tue 29 Dec | Final polish, apply | **AIP-C01 exam** | Summary post |
+
+## Cost rules
+
+- Set the AWS budget alarm on Day 1 (P1 bootstrap does this).
+- Use an Azure free account for P3. Set compute clusters to min nodes 0.
+- Run `terraform destroy` or stop compute on days you do not use it.
