@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create one GitHub issue per day from days/day-XX.md.
+"""Create one GitHub issue per day from days/day-XX.md (REST API only).
 
 Each issue gets:
   - title: the H1 line of the day file
@@ -82,16 +82,20 @@ def main():
 
     if not a.dry_run:
         for name, color in LABELS.items():
-            gh("label", "create", name, "--color", color, "--force", "-R", a.repo)
+            r = subprocess.run(["gh", "api", f"repos/{a.repo}/labels", "-f", f"name={name}",
+                                "-f", f"color={color}"], text=True, capture_output=True)
+            if r.returncode != 0 and "already_exists" not in r.stdout + r.stderr:
+                sys.exit(f"label {name} failed:\n{r.stderr}")
         existing_ms = json.loads(gh("api", f"repos/{a.repo}/milestones?state=all&per_page=100"))
         ms_titles = {m["title"] for m in existing_ms}
         for title, due, _ in WEEKS.values():
             if title not in ms_titles:
                 gh("api", f"repos/{a.repo}/milestones", "-f", f"title={title}",
                    "-f", f"due_on={due}T23:59:59Z")
-        existing = json.loads(gh("issue", "list", "-R", a.repo, "--state", "all",
-                                 "--limit", "200", "--json", "title"))
+        existing = json.loads(gh("api", "--paginate", f"repos/{a.repo}/issues?state=all&per_page=100"))
         existing_titles = {i["title"] for i in existing}
+        ms_by_title = {m["title"]: m["number"] for m in
+                       json.loads(gh("api", f"repos/{a.repo}/milestones?state=all&per_page=100"))}
     else:
         existing_titles = set()
 
@@ -115,8 +119,12 @@ def main():
         if a.dry_run:
             print(f"--- {title}\nlabels={labels} milestone={milestone}\n{body[:300]}...\n")
             continue
-        gh("issue", "create", "-R", a.repo, "--title", title, "--body", body,
-           "--milestone", milestone, *sum((["--label", l] for l in labels), []))
+        payload = json.dumps({"title": title, "body": body, "labels": labels,
+                              "milestone": ms_by_title[milestone]})
+        res = subprocess.run(["gh", "api", f"repos/{a.repo}/issues", "--input", "-"],
+                             input=payload, text=True, capture_output=True)
+        if res.returncode != 0:
+            sys.exit(f"issue create failed for {title}:\n{res.stderr}")
         print(f"created: {title}")
 
 
