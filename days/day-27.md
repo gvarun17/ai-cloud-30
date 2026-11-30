@@ -39,6 +39,24 @@
 | 9 | Disk full on a node | `df -h`, `du`, container logs, image cache (`crictl rmi --prune`), log rotation; inodes |
 | 10 | Intermittent DNS failures in Kubernetes | CoreDNS load and replicas, `ndots` setting, conntrack table, node-local DNS cache |
 
+<!-- deep:interview:start -->
+### Deep dive: how to answer troubleshooting questions like a senior engineer
+
+Interviewers care less about the final cause than about **how you search**. Use the same structure every time, and talk while you think.
+
+**1. Clarify and scope (1 minute).** What exactly fails (errors, latency, partial)? For whom (all users, one region, one tenant)? Since when? What changed (deploy, config, traffic, dependency, certificate expiry)?
+
+**2. Mitigate first.** If users are hurting: roll back the recent change, fail over, scale out, or disable a feature flag — **then** find the root cause. Saying this shows production experience.
+
+**3. Follow the request path with evidence.** Metrics (where did the error/latency start?), traces (which hop?), logs (why?). Check the layers in order: DNS → CDN → load balancer → service → dependencies → data store → infrastructure (nodes, disks, network).
+
+**4. Hypothesis → test → narrow.** "If it's the DB, I'd expect high query latency and connection waits — let me check." Rule things out quickly.
+
+**5. Fix, verify, prevent.** Confirm with metrics that the symptom is gone. Then a blameless postmortem: timeline, root cause, contributing factors, and action items (alerts, tests, guardrails) so it cannot happen the same way again.
+
+**Worked example (ALB 504s after a deploy).** Scope: all users, checkout only, since the 14:05 deploy. Mitigate: roll back → 504s stop (confirms the deploy). Root cause: the new version calls a pricing API synchronously with a 60 s timeout; the pricing API is slow; requests exceed the ALB's idle timeout. Fix: 2 s timeout + circuit breaker + cached prices; add a latency SLO alert and a load test for checkout in CI.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 Pick 5 scenarios at random and answer each with the fixed method, recorded.
@@ -46,6 +64,16 @@ Pick 5 scenarios at random and answer each with the fixed method, recorded.
 ---
 
 ## 2. Certification — AIP-C01 practice exam 2
+
+<!-- deep:cert:start -->
+### Deep dive: practice exam 2 — turn the score into a final plan
+
+1. Take the exam under **real conditions** (time, no notes, no pauses).
+2. **Score ≥ 80%:** you are ready. Days 28–29: light review of your revision sheet and flash cards only.
+3. **70–80%:** review every wrong answer tonight; tomorrow, 2 hours on the single weakest domain.
+4. **< 70%:** consider moving the exam (rescheduling is allowed up to 24 hours before). The decision is fine either way — the certification is worth more passed in January than failed in December.
+5. Update the requirement → feature map with every new pattern you saw. Read it once more before sleeping.
+<!-- deep:cert:end -->
 
 ### Steps
 

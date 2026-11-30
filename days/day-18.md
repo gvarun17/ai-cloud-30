@@ -46,6 +46,26 @@
 **Hallucination controls**
 - RAG with citations; "say I don't know" instructions; contextual grounding checks; low temperature; evals for faithfulness; show sources in the UI.
 
+<!-- deep:interview:start -->
+### Deep dive: threat-model an LLM app in 10 minutes (light reading)
+
+A threat model answers: what can go wrong, how likely, how bad, and what control reduces it. For an LLM app, walk the data flow:
+
+**User input → app.** Risks: direct prompt injection/jailbreaks, abusive content, very long inputs (cost). Controls: input filters (Guardrails/Prompt Shields), length and rate limits per user, authentication.
+
+**App → retrieval.** Risks: retrieving documents the user may not see; poisoned documents with hidden instructions (indirect injection). Controls: permission filters **at retrieval time**; sanitize documents at ingestion (strip hidden text, scripts); document provenance.
+
+**App → model.** Risks: sending PII/secrets to the provider; data residency. Controls: PII masking before the call; regional/data-zone deployments; private endpoints; provider terms that do not train on your data.
+
+**Model → tools.** Risks: excessive agency (deleting, paying, emailing); injection that triggers tool calls. Controls: least-privilege tool credentials, read-only by default, human approval for risky tools, argument validation, allow-lists.
+
+**Model output → user/systems.** Risks: hallucinations presented as fact; toxic output; output used as code/SQL/HTML (injection into other systems). Controls: grounding checks and citations; output filters; never execute model output without validation; encode output for its target.
+
+**Operations.** Risks: unbounded cost (long loops, huge prompts), logs full of PII, no audit trail. Controls: token budgets and step limits, quotas per user/team, redacted logs, traces with user IDs, alerts on cost and guardrail hits.
+
+Saying "I'd threat-model the data flow" and walking these six steps is a strong senior-level answer.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud (when you have time)
 
 1. A customer-support bot reads emails. How can an attacker abuse it, and how do you stop it?

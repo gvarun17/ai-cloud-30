@@ -41,6 +41,20 @@
 **LLMOps loop**
 Prompts and configs in git → evals in CI → deploy → traces and metrics (tokens, latency, cost, guardrail hits, eval scores) → collect failures → add them to the eval set → repeat.
 
+<!-- deep:interview:start -->
+### Deep dive: serving an open model yourself — sizing and trade-offs
+
+**When to self-host.** Data must not leave your environment, very high steady volume where per-token API prices cost more than GPUs, a fine-tuned open model, or latency control. Otherwise, a managed API (Bedrock, Azure OpenAI) is usually cheaper to run and simpler.
+
+**Memory sizing.** Weights: parameters × bytes per parameter. 8B model in FP16 ≈ 16 GB; 70B in FP16 ≈ 140 GB (needs several GPUs with tensor parallelism); 70B in 4-bit ≈ ~40 GB. Add the **KV cache**: it grows with (batch size × sequence length × layers × hidden size) — at long contexts and big batches it can be as large as the weights. Leave ~10–20% overhead.
+
+**Throughput.** Inference servers like **vLLM** use **continuous batching** (new requests join the running batch at every decode step) and **PagedAttention** (KV cache in pages, little waste), which give several times the throughput of naive serving. Measure **TTFT** (time to first token), **ITL/TPOT** (time per output token), and total tokens/s at your target concurrency.
+
+**Worked example.** An 8B model on one 24 GB GPU (FP16 weights 16 GB): about 6 GB left for KV cache — enough for moderate concurrency at 4k context. If you need 32k context or 100 concurrent users, use 8-bit/4-bit weights (more room for KV cache) or a bigger GPU. Cost check: GPU $/hour ÷ tokens/hour at real utilization = $/1M tokens — compare with the API price. Low utilization makes self-hosting expensive.
+
+**Production pattern on Kubernetes.** A GPU node pool (Karpenter or a managed node group), the NVIDIA device plugin/GPU operator, vLLM deployment with readiness on model load, an HPA on queue length or GPU utilization (not CPU), a gateway in front for auth/quotas/fallback to a managed API, and DCGM metrics for GPU health.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Why does continuous batching increase throughput?
@@ -88,6 +102,28 @@ Prompts and configs in git → evals in CI → deploy → traces and metrics (to
 **Customizing FMs**
 - Fine-tuning (labeled pairs), continued pre-training (unlabeled domain text), **model distillation** (a large teacher model trains a smaller student), **custom model import** (bring your own open-weights model).
 - Customization jobs read training data from S3, need an IAM service role, and output a custom model. You then use provisioned throughput (or on-demand where it is supported) to run it.
+
+<!-- deep:cert:start -->
+### Deep dive: AIP-C01 Domain 1 — integrating foundation models
+
+AIP-C01 is a **professional** exam: long scenarios, several services, and "most efficient / least overhead / most secure" choices. Domain 1 (31%) is the largest.
+
+**Choosing a model, the professional way.** Not "the best model" but "the right one for the constraints": quality on **your** evaluation set (Bedrock model evaluation, LLM-as-a-judge), latency targets (TTFT and tokens/s), cost per request, context window, modality, region availability and data residency, and whether it supports features you need (tool use, prompt caching, fine-tuning, distillation).
+
+**Calling models.** The **Converse API** (and `ConverseStream`) gives one interface across models: messages, system prompts, **tool use** (`toolConfig`), **guardrails** (`guardrailConfig`), inference parameters. `InvokeModel` uses provider-specific bodies — needed for some features or models, but more code to maintain.
+
+**Capacity and resilience.**
+- On-demand quotas (tokens/requests per minute) → handle `ThrottlingException` with backoff + jitter.
+- **Cross-region inference profiles** spread requests across regions for more throughput and resilience (check residency rules).
+- **Provisioned Throughput** for guaranteed capacity and for custom models.
+- **Batch inference** for large offline jobs at a lower price.
+- **Prompt caching** for long, repeated prompt prefixes (system prompts, documents, tool definitions).
+- **Intelligent prompt routing** sends each request to a smaller or larger model in a family based on predicted difficulty.
+
+**Customization path.** Prompting → RAG → fine-tuning (labeled pairs) → continued pre-training (unlabeled domain data) → **distillation** (teacher → smaller student) → **custom model import** (bring your own open weights). Customization jobs read data from S3 through an IAM service role and need encryption and network settings for compliance.
+
+**Worked scenario.** "A legal-tech app summarizes 200-page contracts. Users complain about slow responses and cost is high; the same 20,000-token clause library is included in every request." → Prompt caching for the clause library prefix; `ConverseStream` for perceived latency; evaluate a smaller model on a summary test set; batch the nightly bulk summaries.
+<!-- deep:cert:end -->
 
 ### Self-check
 

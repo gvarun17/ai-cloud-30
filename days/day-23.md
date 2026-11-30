@@ -44,6 +44,24 @@ Requirements: an e-commerce API, 2,000 RPS at peak, p95 < 200 ms, 99.95% availab
 
 Cover: the single-region HA design; the DR choice (warm standby fits RPO 1 min / RTO 15 min); Aurora Global Database (typical replication lag under 1 second); S3 cross-region replication; IaC to scale region 2; a DNS failover plan; the runbook; and the cost trade-off.
 
+<!-- deep:interview:start -->
+### Deep dive: choosing a disaster-recovery strategy with the business
+
+**Start with the business, not the technology.** Ask: what does one hour of downtime cost? How much data loss is acceptable? Then set **RTO** (maximum time to restore service) and **RPO** (maximum data loss, in time) per system. Payments might need RTO 15 min / RPO ~0; an internal report might accept RTO 24 h / RPO 24 h.
+
+**Match the strategy to RTO/RPO and budget.**
+- **Backup & restore** (RTO hours, RPO hours): AWS Backup with cross-region copies; IaC to rebuild. Cheapest. Test restores!
+- **Pilot light** (RTO tens of minutes, RPO minutes): data replicated continuously (Aurora Global Database, S3 CRR, DynamoDB global tables); minimal core infrastructure in the DR region; compute is created on failover by IaC/ASG.
+- **Warm standby** (RTO minutes, RPO seconds): a smaller full copy running in DR; scale up on failover.
+- **Multi-site active/active** (RTO ~0, RPO ~0–seconds): both regions serve traffic (Day 23 concept).
+
+**The parts people forget.** DNS/traffic failover (Route 53 failover records, ARC routing controls); **secrets, certificates, AMIs and container images** in the DR region; **quotas** in the DR region (can you launch 200 instances there?); data stores that are not replicated (Elasticsearch, Redis); third-party allow-lists that include only primary-region IPs; and the **runbook** — who decides to fail over, and how to fail back.
+
+**Testing.** Quarterly game days: fail over a non-critical service for real, measure the actual RTO and RPO, update the runbook. AWS Resilience Hub can assess RTO/RPO against policies; FIS can inject failures.
+
+**Worked answer.** "For an e-commerce API with RTO 15 min / RPO 1 min, I'd use warm standby: Aurora Global Database (typically under 1 s lag), S3 CRR for assets, the app tier running at 20% in us-west-2 behind Route 53 failover with ARC controls, images replicated to ECR there, quotas raised, and a tested runbook. Cost is roughly +30–40%, versus ~2× for active-active."
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. RTO vs RPO, with an example.
@@ -80,6 +98,27 @@ Cover: the single-region HA design; the DR choice (warm standby fits RPO 1 min /
 - **Bedrock evaluations** (automatic, human, LLM-as-a-judge) before release.
 - Watermark detection for Amazon image models; AI service cards.
 - Human review (A2I) for high-risk outputs.
+
+<!-- deep:cert:start -->
+### Deep dive: AIP-C01 Domain 3 — safety, security and governance
+
+**Guardrails, configured deliberately.**
+- **Content filters** per category (hate, insults, sexual, violence, misconduct) with strength per direction (input vs output), plus a **prompt attack** filter for inputs. Image content filters exist for supported models.
+- **Denied topics:** natural-language definitions + example phrases ("investment advice").
+- **Word filters:** custom terms, profanity list.
+- **Sensitive information:** PII entity types with **BLOCK** or **ANONYMIZE (mask)**, and custom **regex** patterns (employee IDs).
+- **Contextual grounding:** grounding and relevance thresholds — blocks answers not supported by the provided source (key for RAG/summarization).
+- **Automated reasoning checks:** validate answers against formal policies derived from your documents.
+- Use **versions** for production; attach to Converse calls, agents and Knowledge Bases; or call **ApplyGuardrail** to use the same policies for any model (including self-hosted or other providers).
+
+**Identity and access.** Separate roles for the app, agents, Knowledge Base service roles and customization jobs. Scope `bedrock:InvokeModel` to specific model or inference-profile ARNs. Use **SCPs** or IAM conditions to deny unapproved models or regions across the organization. Use resource tags and ABAC where teams share accounts.
+
+**Data protection.** KMS CMKs; VPC endpoints; encryption of invocation logs; least-privilege access to S3 data sources; PII detection before ingestion.
+
+**Governance and responsible AI.** Model evaluation before release (and after changes); human review for high-risk outputs (A2I, or approvals in Step Functions); documentation (SageMaker Model Cards / your own model registry entries); **CloudTrail** for API audit, **Config** rules for configuration, **Audit Manager** for evidence; watermark detection for Amazon image models; clear user disclosure that content is AI-generated.
+
+**Worked scenario.** "A healthcare company's assistant must never give diagnoses, must mask patient identifiers, must not answer beyond the provided clinical guidelines, and the same rules must apply to a model they host on SageMaker." → A guardrail with a denied topic (diagnosis), PII anonymize (with custom regex for patient IDs), contextual grounding thresholds; ApplyGuardrail for the SageMaker-hosted model; IAM scoped to approved models; CloudTrail + invocation logs encrypted with a CMK.
+<!-- deep:cert:end -->
 
 ### Self-check
 

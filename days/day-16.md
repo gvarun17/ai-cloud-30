@@ -39,6 +39,42 @@
 - **Hierarchical:** supervisors of supervisors for large tasks.
 - Cost: more agents = more tokens, more latency and harder debugging. Use them only when one agent with good tools is not enough.
 
+<!-- deep:interview:start -->
+### Deep dive: MCP — why it exists and how to secure it
+
+**The problem MCP solves.** Before MCP, every AI app needed custom code for every tool: N apps × M tools integrations. The **Model Context Protocol** standardizes the connection: a tool provider writes one **MCP server**; any MCP-aware app (an IDE assistant, a desktop app, your LangGraph agent) can use it through an **MCP client**.
+
+**What a server exposes.**
+- **Tools:** functions the model can call (with a JSON schema for inputs) — `get_pod_logs`, `create_ticket`.
+- **Resources:** data the app can read (files, records) by URI.
+- **Prompts:** reusable prompt templates.
+
+**How a call works.** The client connects (over **stdio** for a local server process, or **streamable HTTP** for a remote server), asks the server for its tool list, and passes the tool descriptions to the model. When the model asks to call a tool, the client sends the call to the server and returns the result to the model.
+
+**Minimal server (Python SDK):**
+```python
+from mcp.server.fastmcp import FastMCP
+mcp = FastMCP("sre-tools")
+
+@mcp.tool()
+def get_pod_logs(namespace: str, pod: str, tail: int = 100) -> str:
+    """Return the last lines of a pod's logs (read-only)."""
+    return read_logs(namespace, pod, min(tail, 500))
+
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http")
+```
+
+**Security — say these in interviews.**
+- **Authenticate** remote servers (OAuth 2.1 is the spec's approach for HTTP) and authorize per tool.
+- **Least privilege:** the server's own credentials should allow only what its tools need (read-only Kubernetes RBAC for `get_pod_logs`).
+- **Tool poisoning / prompt injection:** a malicious server can put instructions in tool descriptions or results. Only connect trusted servers, pin versions, review descriptions, and treat results as data.
+- **Human approval** for tools that change things.
+- **Logging and rate limits** on every call.
+
+**LangGraph + MCP together.** LangGraph controls the flow (state, steps, retries, checkpoints, approvals); MCP provides the tools. You can swap or add tools without changing the graph.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Why use LangGraph instead of a simple while-loop?
@@ -88,6 +124,33 @@ Install `langgraph`. Build a 2-node graph (`agent` → `tools` → `agent`) with
 1. A new practice set, timed (120 minutes or a proportional time).
 2. **Target: 75% or more.**
 3. Update the weak-domain counts. Tomorrow you study only the 2 weakest domains.
+
+<!-- deep:cert:start -->
+### Deep dive: evaluating and optimizing GenAI apps on Azure
+
+**Why evaluation is its own domain.** GenAI output is non-deterministic, and prompt/model/data changes can silently make it worse. AI-300 expects you to treat evaluation like testing in CI/CD.
+
+**Evaluators in Foundry (know the families).**
+- **AI-assisted quality** (a judge model scores 1–5): **groundedness** (is the answer supported by the provided context?), **relevance** (does it answer the question?), **coherence**, **fluency**, **similarity** to a ground-truth answer; **retrieval** quality for RAG.
+- **NLP metrics** (need a reference answer): F1, BLEU, ROUGE, METEOR.
+- **Risk and safety** evaluators: hate/unfairness, sexual, violence, self-harm, protected material, **indirect attacks** (jailbreaks hidden in documents), code vulnerabilities.
+- **Agent** evaluators: intent resolution, **tool-call accuracy**, task adherence.
+
+**Where evaluations run.** On a test dataset (JSONL with query, context, response, ground truth) from the portal or SDK; in **GitHub Actions** as a release gate (fail the pipeline if groundedness drops below a threshold); and **continuously** on sampled production traffic.
+
+**Observability.** Instrument the app with **OpenTelemetry tracing** — each model call, retrieval and tool call becomes a span — and send traces to **Application Insights**. Dashboards: tokens, latency, errors, evaluation scores, safety flags.
+
+**Content safety.** **Azure AI Content Safety** provides harm categories with severity levels, **Prompt Shields** (detects direct jailbreak attempts and **indirect** attacks in documents/tool outputs), **groundedness detection**, and **protected material** detection. Deployments have default content filters you can make stricter.
+
+**Optimization levers (cost, latency, quality).**
+- **Model choice:** a smaller model when evaluations show quality is enough; route by task difficulty.
+- **Prompt:** shorter prompts, fewer few-shot examples, structured outputs; put stable content first to benefit from **prompt caching**.
+- **RAG:** chunk size, top-k, hybrid search + semantic ranker, filters.
+- **Capacity:** provisioned throughput for steady load; batch for offline; global/data-zone deployments for capacity.
+- **Fine-tuning lifecycle:** prepare JSONL examples → fine-tune (often LoRA-based) → **evaluate against the base model** → deploy → monitor; **distillation** trains a small model on a large model's outputs.
+
+**Worked example.** A new prompt raised fluency but groundedness fell from 4.4 to 3.9 on the test set. The CI gate (≥ 4.2) blocks the release. Fix: add "answer only from the sources, cite them" and move the instructions before the documents; groundedness returns to 4.5.
+<!-- deep:cert:end -->
 
 ### Self-check
 

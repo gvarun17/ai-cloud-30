@@ -43,6 +43,31 @@
 - **In CI:** run evals on every PR; block the merge if scores drop below thresholds.
 - **Online:** user feedback (thumbs up/down), sampled judge scores on production traffic, and A/B tests.
 
+<!-- deep:interview:start -->
+### Deep dive: building an evaluation harness you can defend in an interview
+
+**1. Golden dataset.** Start with 50 real questions (from users, tickets, or written by experts), then grow to 200. For each: the question, the expected source document(s), a reference answer (short), and tags (topic, difficulty, in-scope or not). Store it in git as JSONL. Version it.
+
+**2. Retrieval metrics (cheap, deterministic).**
+- **Hit rate@k**: share of questions where an expected source is in the top k.
+- **MRR**: average of 1/rank of the first correct source (rewards ranking it first).
+- **Precision@k**: share of the top k that is relevant (matters when you stuff many chunks into the prompt).
+
+**3. Answer metrics (need a judge).**
+- **Faithfulness / groundedness**: every claim is supported by the retrieved context.
+- **Answer relevance**: it addresses the question.
+- **Correctness**: agrees with the reference answer.
+- **Refusal correctness**: out-of-scope questions get "I don't know".
+
+**4. LLM-as-a-judge, done carefully.** A clear rubric ("score 1 if any claim lacks support; quote the unsupported claim"), temperature 0, a strong judge model, structured output. **Calibrate:** label 50 answers by hand and check agreement with the judge. Known biases: favours longer answers, its own model family, and the first option in pairwise comparisons — randomize order and keep rubrics specific.
+
+**5. Run it everywhere.** Locally while you change prompts; in **CI** on every PR (fail below thresholds); **nightly** on the full set; **online** on a sample of real traffic + user feedback (thumbs up/down with a reason).
+
+**6. Close the loop.** Every bad answer from production → a new golden-set item → a fix → the CI gate prevents it from coming back.
+
+**Worked example (what to say).** "Our CI gate requires hit@5 ≥ 0.85 and faithfulness ≥ 0.90 on 120 questions. A prompt change that made answers shorter dropped faithfulness to 0.84 because citations were cut — the gate blocked it, we fixed the prompt, and it passed at 0.92."
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. How do you measure whether your RAG system improved?
@@ -54,6 +79,20 @@
 ---
 
 ## 2. Certification — AI-300 practice test 3 + final review
+
+<!-- deep:cert:start -->
+### Deep dive: the last-day AI-300 review method
+
+**1. Rebuild the end-to-end story from memory (15 minutes).** Say it aloud: "Bicep creates the workspace and its storage, Key Vault, App Insights and ACR; a compute cluster with min 0; GitHub Actions signs in with OIDC; a pipeline job runs prep → train (MLflow autolog) → register if the metric passes; the model goes to a registry; a managed online endpoint gets a green deployment with mirrored traffic, then a traffic split; the data collector and model monitoring watch drift; an alert triggers retraining. For GenAI: a Foundry project with model deployments, AI Search for RAG, evaluations in CI, tracing to App Insights, content safety with Prompt Shields." If you can tell this story, you can answer most scenario questions.
+
+**2. Weak domains only (60 minutes).** Use your practice-test counts. For each weak domain, read the official skills list and write one line per skill: "what it is + the command/feature".
+
+**3. Practice lookups (20 minutes).** Microsoft Learn is open during the exam, but the clock keeps running. Practice finding, in under a minute each: the online deployment YAML schema; the CLI command to set traffic (`az ml online-endpoint update --traffic`); the sweep job early termination policies; the list of Foundry built-in evaluators; managed VNet isolation modes. Learn the doc paths so that you do not search blindly.
+
+**4. Exam rules for yourself.** Do not look up what you already know; use lookups only for exact syntax or a list. Spend at most ~90 seconds before flagging. Case studies: read the requirements first, then the questions.
+
+**5. Logistics.** Run the system test, prepare your ID, clear the desk, sleep early.
+<!-- deep:cert:end -->
 
 ### Steps
 

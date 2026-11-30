@@ -36,6 +36,27 @@ Most interviews include "Tell me about a project you built." Today you prepare a
 - What was the hardest bug?
 - How would you make it multi-tenant?
 
+<!-- deep:interview:start -->
+### Deep dive: system design answers that use your own projects
+
+Your projects are evidence. Use them inside design answers, not only in "tell me about a project".
+
+**Pattern: "Here is the general design — and here is what I learned building it."**
+- Asked "How would you deploy a containerized service on AWS?" → describe the general answer (ALB, ECS/EKS, IaC, CI/CD with OIDC, scans, blue/green), then add: "In P1 I hit the NAT-gateway cost problem and moved ECR/S3 traffic to VPC endpoints; it cut the bill by about a third."
+- Asked "How do you make an LLM feature reliable?" → evals, guardrails, tracing, fallbacks; then: "In P1 my CI gate blocked a prompt change that dropped faithfulness from 0.92 to 0.84."
+- Asked about MLOps → "In P3 the pipeline registers a model only if R² passes a threshold, and the endpoint rollout uses mirrored traffic before a 10% split."
+
+**Have your numbers ready (fill them in as you build):** p95 latency; hit rate@5 and faithfulness; cost per month and per 1,000 requests; deployment time; how many failure scenarios P2 diagnosed correctly.
+
+**Follow-up questions to rehearse for P1:**
+1. Why Fargate and not EKS or Lambda? (Simple ops for one service; long-running HTTP; Lambda cold starts and 15-min limit for ingestion; EKS when there are many services or a platform team.)
+2. Why pgvector? (ADR: existing Postgres, SQL filters, small scale; revisit at 5M vectors.)
+3. What breaks first at 100× traffic? (Bedrock quotas → cross-region inference/provisioned throughput; the RDS instance → read replicas or OpenSearch for retrieval; generation cost → caching and model routing.)
+4. Biggest cost item and how you reduced it.
+5. The hardest bug and how you found it.
+6. How to make it multi-tenant (tenant ID from the token, RLS or per-tenant filters at retrieval, per-tenant quotas, cost per tenant).
+<!-- deep:interview:end -->
+
 ### Steps
 
 1. Write the 3-minute answer for **P1** and for **P3** in `interview/project-stories.md` (create the folder in this repo).
@@ -65,6 +86,30 @@ Most interviews include "Tell me about a project you built." Today you prepare a
 - PII: detect with Comprehend or Macie before ingestion; redact with Guardrails at runtime.
 - Bedrock does not store or use your prompts and outputs to train base models.
 - VPC interface endpoints (PrivateLink) for Bedrock runtime, agents and Knowledge Bases.
+
+<!-- deep:cert:start -->
+### Deep dive: AIP-C01 — data management and compliance for GenAI
+
+**Ingestion choices in Bedrock Knowledge Bases.**
+- **Data sources:** S3, web crawler, Confluence, SharePoint, Salesforce, and custom sources (ingest documents directly via API).
+- **Parsing:** default text parsing, or **advanced parsing** with a foundation model or **Bedrock Data Automation** for PDFs with tables, charts and images.
+- **Chunking:** fixed-size, **hierarchical** (search small chunks, return the parent), **semantic** (split on meaning changes), none (you pre-chunk), or a **custom Lambda** transformation.
+- **Embeddings:** choose the model and dimension; smaller dimensions or binary embeddings cut storage cost.
+- **Vector stores:** OpenSearch Serverless (quick create), Aurora PostgreSQL (pgvector), Neptune Analytics (GraphRAG), S3 Vectors, and third parties (Pinecone, Redis Enterprise Cloud, MongoDB Atlas).
+- **Metadata:** `.metadata.json` next to each S3 object; filter at query time (department, date, access level).
+- **Sync:** start an ingestion job after changes (event-driven with EventBridge, or on a schedule); deletions are removed on sync.
+- **Structured data:** Knowledge Bases can answer questions over Redshift (and other structured sources) by generating SQL.
+
+**Compliance and protection.**
+- **Encryption:** KMS customer-managed keys for Knowledge Bases, agents, customization jobs, and logs.
+- **Network:** VPC interface endpoints (PrivateLink) for `bedrock-runtime`, agents and Knowledge Bases; customization jobs can run in your VPC.
+- **Logging:** **model invocation logging** to CloudWatch Logs/S3 records prompts and responses — useful for audits, but it may contain PII, so restrict access, encrypt and set retention. CloudTrail records API calls (who invoked what).
+- **PII:** detect with **Comprehend** or **Macie** before ingestion; mask at runtime with **Guardrails** sensitive-information filters.
+- **Residency:** pick regions deliberately; understand where cross-region inference may process data.
+- **Access control at retrieval:** metadata filters based on the caller's identity, so that users only retrieve permitted documents.
+
+**Worked scenario.** "HR documents must be searchable by employees, but salary documents only by HR; PDFs include tables; auditors want prompt logs kept for 1 year; data must stay in eu-central-1." → Knowledge Base with advanced parsing; metadata `access_level` and a retrieval filter built from the user's group; KMS CMK; invocation logging to an encrypted S3 bucket with lifecycle and restricted access; no cross-region inference outside the EU; PrivateLink endpoints.
+<!-- deep:cert:end -->
 
 ### Self-check
 

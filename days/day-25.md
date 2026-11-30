@@ -33,6 +33,24 @@
 6. **Cost:** embedding cost one time + per update; per-query cost = retrieval + rerank + generation tokens. Cache frequent questions. Route simple questions to a smaller model.
 7. **Trade-offs:** managed (Knowledge Bases) vs custom; chunk size; reranker latency vs quality.
 
+<!-- deep:interview:start -->
+### Deep dive: AI system design — the questions behind every good answer
+
+When asked "Design document Q&A for 1M documents", interviewers listen for these decisions. Make each one explicitly.
+
+1. **Who can see what?** Document-level permissions from the source systems (SharePoint ACLs, Confluence spaces) stored with chunks and enforced **at retrieval** using the user's groups. Sync permission changes.
+2. **How fresh must answers be?** Hourly? Real time? Drives the ingestion design (event-driven CDC vs scheduled crawls) and cost.
+3. **What does "good" mean?** A golden set by department, retrieval and faithfulness targets, refusal behaviour, latency targets (TTFT < 1.5 s, full answer < 6 s).
+4. **Ingestion at scale.** Queue-based workers; layout-aware parsing; dedup (same document in two places); incremental re-embedding; dead-letter handling for bad files; cost estimate for the initial embedding (tokens × price).
+5. **Index design.** ~20M chunks; hybrid search; quantization or smaller dimensions to fit memory; sharding by tenant/department; reranker on the top 50.
+6. **Generation.** Model routing (small model for simple questions), citations required, grounding checks, streaming.
+7. **Operations.** Tracing per question (retrieval scores, chunks, model, tokens, cost); dashboards; feedback capture; alerts on eval drops, cost spikes, guardrail hits.
+8. **Cost.** Per-question cost = embedding of the query + search + rerank + generation tokens; plus fixed index cost. Show a number and the main levers (caching, routing, fewer chunks).
+9. **Failure modes.** Provider throttling (fallbacks, cross-region), index rebuilds (blue/green indexes), poisoned documents (sanitizing, provenance).
+
+**How to structure the 45 minutes.** 5 min requirements + numbers; 10 min high-level boxes (ingestion, index, query path, eval, ops); 20 min deep dives on permissions, retrieval quality and cost; 5 min trade-offs and what you would build first (a managed MVP with Knowledge Bases, then custom parts where needed).
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. How do you enforce document permissions at 1M-document scale?
@@ -43,6 +61,23 @@
 ---
 
 ## 2. Certification — AIP-C01 official practice exam 1
+
+<!-- deep:cert:start -->
+### Deep dive: what to do with your practice-exam result today
+
+**Read your score as a decision, not a feeling.**
+- **≥ 75%:** keep the date. Spend Days 26–29 on weak domains and timed practice.
+- **65–75%:** keep the date only if one or two domains explain most errors and you can fix them in 3 days. Otherwise move it 1–2 weeks.
+- **< 65%:** reschedule to mid-January (AWS allows rescheduling up to 24 hours before the exam). Continue the rest of the plan; return to AIP-C01 after the interview-prep peak.
+
+**Analyse errors by type (this matters more than the total).**
+- *Didn't know the feature* (e.g. return of control, application inference profiles) → add to the feature list and read the docs page.
+- *Knew it, misread the requirement* → practise the qualifier-first reading method (Day 22).
+- *Two services confused* → write a two-line comparison (Guardrails PII filter vs Comprehend PII detection; Knowledge Bases vs Kendra vs Q Business; Agents vs AgentCore vs Step Functions).
+- *Time pressure* → practise 20-question timed blocks at ~2.5 minutes per question.
+
+**Build your final revision sheet (one page per domain).** For each domain: the 10 features most likely to appear, each with "use when …". Re-read it on Days 28–29.
+<!-- deep:cert:end -->
 
 ### Steps
 

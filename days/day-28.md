@@ -50,6 +50,24 @@
 - Know your range before the call (market data for the role and city). Give a range; let them share their band first when you can.
 - Questions to ask: "What does success look like in the first 90 days?", "How do teams deploy today?", "What is the biggest platform problem right now?", "How does the team use AI in production?"
 
+<!-- deep:interview:start -->
+### Deep dive: behavioral answers that show seniority
+
+**What interviewers look for:** ownership, judgement under pressure, collaboration, learning from mistakes, and measurable impact. STAR is the container; the content must show these traits.
+
+**Make the Action part specific.** Weak: "We fixed the outage." Strong: "I declared the incident, rolled back the release within 8 minutes, then found that a config change disabled connection pooling. I added a config validation test to the pipeline and a canary step, which caught two similar changes later."
+
+**Numbers make stories credible.** Time to recover, % cost saved, deploy frequency before/after, number of teams helped, incidents reduced.
+
+**Prepare variants.** One story can answer several questions (a migration story covers "large project", "ambiguity", "influencing others"). Map your 6 stories to the common questions in a table.
+
+**Failure stories are a test of honesty.** Choose a real mistake with real impact, own your part without blaming others, and spend most of the time on what you changed afterwards.
+
+**"Tell me about yourself" structure (90 s):** present (role and strengths) → past (one big result) → recent (projects and certifications) → future (why this role). End with a sentence that connects to the company's needs.
+
+**The career-break answer** works best short and confident, followed by evidence: "I used the time deliberately — three deployed projects and two certifications — and I'm ready to bring that plus 5–6 years of platform experience to your team."
+<!-- deep:interview:end -->
+
 ---
 
 ## 2. Certification — AIP-C01 weak domains (light)

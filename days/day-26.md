@@ -34,6 +34,24 @@
 7. **Evals:** scripted conversations for each intent; tool-call accuracy; policy correctness; red-team tests.
 8. **Cost:** small model for routing and FAQs, larger model for complex cases; cap steps and tokens per conversation.
 
+<!-- deep:interview:start -->
+### Deep dive: designing an agent that is safe enough for customers
+
+A customer-support agent is a classic design question because it combines LLMs, tools, safety and business metrics.
+
+**Identity first.** The user's identity comes from the authenticated session and is passed **to the tools by your code**. The model never decides whose order to read. Tools take the user ID from the server context, not from model arguments.
+
+**Tool design.** Small, specific tools with strict schemas: `get_order(order_id)` (checks that the order belongs to the session user), `track_shipment(order_id)`, `create_return(order_id, reason)`, `issue_refund(order_id, amount)` with a policy check in code (amount limits, refund windows) and **human approval** above a threshold.
+
+**Conversation flow.** A router classifies intent: FAQs → RAG answer (cheap, fast); account actions → the agent with tools; complaints or high-risk topics → human handoff. The agent has a step limit and a token budget per conversation.
+
+**Safety layers.** Guardrails on input and output (prompt attacks, PII masking, denied topics like legal/medical advice), grounding checks on policy answers, refusal templates, rate limits per user, and a "talk to a human" option at any time.
+
+**Human handoff.** Triggered by the user, by low confidence, by repeated failures, by sensitive topics, or by risky actions. The human agent receives a summary, the conversation and the proposed action.
+
+**Measuring success.** Containment/resolution rate, CSAT, handoff rate, time to resolution, cost per conversation, guardrail intervention rate, and an **offline eval set** of scripted conversations per intent (tool-call accuracy, policy correctness). Launch to 5% of traffic, compare with human-only support, then expand.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. How does the agent know which customer it is talking to? Why must this not come from the model?
@@ -44,6 +62,23 @@
 ---
 
 ## 2. Certification — AIP-C01 weak domains
+
+<!-- deep:cert:start -->
+### Deep dive: last-mile study for the weakest domains
+
+**A 2-hour plan for today.**
+1. **30 min — reread** the deep dive for your weakest domain (Domain 1: Days 19–20; Domain 2: Day 21; Domain 3: Day 23; Domains 4–5: Day 24).
+2. **60 min — 25 questions** for that domain, untimed but with the full method: qualifier → constraints → predict → eliminate → choose. Read each scenario slowly; the exam punishes skimming.
+3. **30 min — write** the 10 features you got wrong as flash cards: front = scenario in one line, back = feature + why.
+
+**Common traps to rehearse.**
+- "Reduce latency" when the real cause is a long prompt → prompt caching / shorter context, not provisioned throughput.
+- "Least development effort for RAG" → Knowledge Bases `RetrieveAndGenerate`, not a custom pipeline.
+- "Run approval before an action" → user confirmation / return of control / Step Functions task token — pick by who must execute the action.
+- "Use the same safety rules for a non-Bedrock model" → ApplyGuardrail.
+- "Track cost per application" → application inference profiles + tags.
+- "Large offline workload" → batch inference.
+<!-- deep:cert:end -->
 
 ### Steps
 

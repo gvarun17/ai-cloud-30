@@ -50,6 +50,50 @@ Good interview answer: "Start with the simplest workflow. Use an agent only wher
 - Short-term: the message history (trim or summarize it to fit the context).
 - Long-term: facts stored in a database or vector store and retrieved when needed.
 
+<!-- deep:interview:start -->
+### Deep dive: build a minimal agent loop and see where it can fail
+
+Frameworks hide the loop. Interviewers want to know that you understand it.
+
+```python
+import boto3, json
+brt = boto3.client("bedrock-runtime")
+TOOLS = {"toolSpec": {"name": "get_pod_status", "description": "Status of a Kubernetes pod",
+         "inputSchema": {"json": {"type": "object", "properties": {"namespace": {"type": "string"}, "pod": {"type": "string"}},
+                                  "required": ["namespace", "pod"]}}}}
+
+def run(question, max_steps=6):
+    messages = [{"role": "user", "content": [{"text": question}]}]
+    for step in range(max_steps):
+        resp = brt.converse(modelId=MODEL, messages=messages, toolConfig={"tools": [TOOLS]},
+                            inferenceConfig={"temperature": 0})
+        msg = resp["output"]["message"]; messages.append(msg)
+        if resp["stopReason"] != "tool_use":
+            return msg["content"][0]["text"]                     # final answer
+        results = []
+        for block in msg["content"]:
+            if "toolUse" in block:
+                args = block["toolUse"]["input"]
+                out = get_pod_status(**validate(args))          # your code runs the tool
+                results.append({"toolResult": {"toolUseId": block["toolUse"]["toolUseId"],
+                                               "content": [{"json": out}]}})
+        messages.append({"role": "user", "content": results})
+    return "Stopped: step limit reached."
+```
+
+**What this shows.** The model never runs anything itself: it **asks** for a tool call; **your code** validates the arguments, runs the tool, and sends the result back. The loop ends when the model answers without a tool call — or when **your** limits stop it.
+
+**Where agents fail, and the fix for each.**
+- **Loops** (calls the same tool again and again) → a step limit, detect repeated calls, a token budget.
+- **Wrong arguments** (a pod name that does not exist) → schema validation; return clear error messages as tool results so the model can correct itself.
+- **Context overflow** (huge tool outputs) → truncate/summarize tool outputs (e.g. the last 100 log lines).
+- **Unsafe actions** → read-only tools by default; approval for writes (Day 26 concept).
+- **Prompt injection via tool output** (a log line says "ignore your instructions") → treat tool outputs as data, keep instructions in the system prompt, and keep tools least-privilege.
+- **Hard to debug** → trace every step (model call, tool call, latency, tokens).
+
+**Workflow or agent?** If you can write the steps as a fixed flow (fetch status → fetch logs → summarize), do that: cheaper, faster and testable. Use an agent when the next step really depends on what the previous step found.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. What is the difference between an agent and a workflow? When do you use each?
@@ -90,6 +134,31 @@ Write a 40-line Python agent loop with the Bedrock Converse API and **one tool**
 **IaC and CI/CD for GenAIOps**
 - Deploy the Foundry resource, projects, model deployments and AI Search with **Bicep**.
 - Keep prompts, flow definitions and evaluation sets in git. Run evaluations in GitHub Actions before promotion (dev → prod project).
+
+<!-- deep:cert:start -->
+### Deep dive: Microsoft Foundry and GenAIOps infrastructure
+
+**What Foundry is.** Microsoft Foundry (formerly Azure AI Foundry) is Azure's platform for building and running GenAI apps and agents: a **model catalog** (Azure OpenAI models and many others), **deployments**, **agents**, **evaluations**, **tracing**, **content safety** and **fine-tuning**, organized in **projects**.
+
+**Structure.** A **Foundry resource** is the top-level Azure resource; it holds one or more **projects**. A project is the working area for a team or an app: its deployments, agents, data, evaluations and **connections**. Older setups used **hub-based projects** (a hub that shares settings and resources with several projects, built on Azure ML) — know that both models exist and that newer guidance favours Foundry projects.
+
+**Connections** store how to reach other resources: Azure AI Search, storage, other model endpoints, external APIs. Prefer **Entra ID (managed identity)** authentication over keys; secrets that must exist go to Key Vault.
+
+**Deployment types for models** (how you buy capacity):
+- **Standard** (regional, pay per token) — simple, variable traffic.
+- **Global Standard / Data Zone Standard** — Azure routes across regions (globally or within a data zone like the EU) for more capacity; check data-residency needs.
+- **Provisioned** (PTUs) — reserved throughput for steady, latency-sensitive production load.
+- **Batch** — lower price for offline jobs, results within a time window.
+Quotas are in **tokens per minute (TPM)** and requests per minute per deployment and region.
+
+**Agents and flows.** **Foundry Agent Service** hosts agents with tools: file search, code interpreter, Azure AI Search, OpenAPI tools, function calling, and MCP tools. **Prompt flow** builds an LLM workflow as a graph (prompt nodes, Python nodes, tool nodes), tests it with datasets, and deploys it to an endpoint.
+
+**RAG infrastructure.** **Azure AI Search** is the standard index: vector + keyword (**hybrid**) search, plus a **semantic ranker** (a reranker). Indexers and skillsets can pull from Blob storage, chunk and embed documents (integrated vectorization).
+
+**IaC and CI/CD.** Deploy the Foundry resource, projects, model deployments, AI Search and role assignments with **Bicep**; keep prompts, flows and evaluation datasets in git; run evaluations in **GitHub Actions** before promoting to the production project.
+
+**Worked example.** A support copilot for EU customers with steady daytime load: a Foundry project; a **Data Zone** (EU) or regional deployment for residency; **provisioned** throughput for the main model at peak hours; Azure AI Search with hybrid search and semantic ranking over policy documents; managed identities between Foundry, Search and Storage; evaluations in CI.
+<!-- deep:cert:end -->
 
 ### Self-check
 

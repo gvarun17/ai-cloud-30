@@ -15,6 +15,25 @@
 
 ## 1. Interview prep — mock 3, resume and applications
 
+<!-- deep:interview:start -->
+### Deep dive: a resume that gets interviews in a month
+
+**What recruiters scan for in 30 seconds:** the title you are aiming for, the main tools, recent relevant work, numbers, and certifications. Make those easy to find.
+
+**Structure (2 pages max).**
+1. **Headline:** "Cloud / Platform Engineer — AWS, Kubernetes, Terraform — building production GenAI and MLOps systems."
+2. **Summary (3 lines):** years of experience, your strongest result (with a number), and what you build now.
+3. **Skills (grouped):** Cloud: AWS (ECS, EKS, Bedrock, …), Azure (ML, Foundry). IaC/CI: Terraform, Bicep, GitHub Actions. Containers: Docker, Kubernetes, Helm. AI: RAG, agents (LangGraph, MCP), evals, MLflow. Observability: Datadog, Grafana, OpenTelemetry. Languages: Python, Bash.
+4. **Projects (P1–P3):** one line on what it is + 2 bullets with results + repo/demo links.
+5. **Experience:** for Capital One and earlier roles, 4–6 bullets each in the form **"Did X using Y, which gave Z"** with real numbers (deploy time, cost saved, incidents reduced, scale handled).
+6. **Certifications:** AIF-C01 (Dec 2026), AI-300 (Dec 2026), AIP-C01 (expected).
+7. **Education.**
+
+**The career break.** No need to hide it: a one-line entry "2026 — Upskilling: GenAI and MLOps (3 deployed projects, 2 certifications)" turns a gap into evidence.
+
+**Applying efficiently.** Tailor the summary and the first 3 bullets to each role's top keywords (copy the exact tool names from the job post where they are true for you). Apply within 2–3 days of a post. For each application, send a short note to a recruiter or engineer: one sentence about the most relevant project, with the link. Track everything in a table and follow up after 5–7 days.
+<!-- deep:interview:end -->
+
 ### Mock 3 (45 minutes, AI focus)
 
 1. Agent vs workflow.
@@ -69,6 +88,28 @@
 - RAG with `Retrieve` (you build the prompt) or `RetrieveAndGenerate` (managed prompt and citations).
 - Conversation memory in DynamoDB; summarize long histories.
 - Tool use with the Converse API `toolConfig`; validate tool inputs in code.
+
+<!-- deep:cert:start -->
+### Deep dive: AIP-C01 Domain 2 — implementation and integration patterns
+
+Domain 2 asks you to assemble services into working applications. Learn the patterns and their limits.
+
+**Synchronous request/response.** API Gateway → Lambda → Bedrock. Watch the **API Gateway integration timeout** (29 seconds by default for REST APIs) and Lambda timeouts. For long generations, use **response streaming** (`ConverseStream` with Lambda response streaming, API Gateway WebSockets, or a container behind an ALB that streams).
+
+**Asynchronous and long-running.** Accept the request → put a job on **SQS** or emit an **EventBridge** event → a worker (Lambda/ECS) calls the model → store the result in DynamoDB/S3 → notify via WebSocket, SNS or polling. Use this when work takes minutes or must survive retries.
+
+**Orchestration.** **Step Functions** coordinates multi-step flows with retries, timeouts, parallel branches and **human approval** (`.waitForTaskToken`); it has optimized integrations to invoke Bedrock models directly. **Bedrock Flows** builds prompt workflows visually (prompts, Knowledge Bases, Lambda, conditions).
+
+**Agents.**
+- **Agents for Amazon Bedrock:** instructions, an FM, **action groups** (Lambda + OpenAPI/function schemas), Knowledge Bases, session state, memory, **user confirmation** before actions, **return of control** (your app executes the action), and **multi-agent collaboration** (a supervisor agent with collaborator agents).
+- **Bedrock AgentCore:** run agents built with any framework (LangGraph, Strands, CrewAI) — **Runtime** (serverless hosting with session isolation), **Gateway** (turns APIs/Lambdas into MCP-compatible tools), **Identity** (auth to tools), **Memory**, **Code Interpreter**, **Browser**, **Observability**.
+
+**RAG integration choices.** `RetrieveAndGenerate` (managed prompt + citations, least effort) vs `Retrieve` + your own prompt and model call (full control over prompt, reranking and formatting).
+
+**Enterprise assistants.** **Amazon Q Business** connects to company data sources with their permissions and answers employees' questions — least effort when the scenario is "internal assistant over SharePoint/Confluence with existing permissions".
+
+**Worked scenario.** "Users upload invoices; the system extracts fields, checks them against a purchase-order API, and needs a manager's approval above ₹5 lakh; processing can take several minutes." → S3 upload event → Step Functions: Textract/Bedrock extraction → Lambda calls the PO API → Choice state on the amount → `.waitForTaskToken` for manager approval → write the result; retries and a DLQ on failures.
+<!-- deep:cert:end -->
 
 ### Self-check
 

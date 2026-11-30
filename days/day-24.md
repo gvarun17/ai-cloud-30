@@ -40,6 +40,24 @@ Cover these points:
 - **Cost split:** Kubecost/OpenCost by namespace and label; showback or chargeback.
 - **Upgrades:** blue/green clusters or in-place with PDBs; an add-on version matrix.
 
+<!-- deep:interview:start -->
+### Deep dive: platform engineering — what "good" looks like
+
+Platform engineering = building an **internal product** (paved roads) that makes the right way the easy way for application teams. Interviewers test whether you think like a product owner for developers.
+
+**Golden paths.** A template (Backstage software template or a repo template) creates a new service with: a Dockerfile, a Helm chart or ECS task definition, Terraform for its database/queue, CI/CD workflows (tests, scans, signing, deploy), dashboards and alerts with SLOs, and ownership metadata. A developer goes from idea to a deployed "hello world" in under an hour.
+
+**Self-service with guardrails.** Teams create resources through the platform (Crossplane/ACK, Terraform modules, a portal) within policies (OPA/Kyverno, SCPs): approved regions, tags required, encryption on, no public buckets. Exceptions go through a reviewed process.
+
+**Multi-tenant clusters.** Namespace per team with ResourceQuotas, LimitRanges, default-deny NetworkPolicies, Pod Security "restricted", per-namespace RBAC and IAM via Pod Identity. Separate clusters (or accounts) for prod vs non-prod and for regulated workloads. Karpenter for nodes; cost split by namespace/labels.
+
+**Measuring the platform.** DORA metrics (deployment frequency, lead time for changes, change failure rate, time to restore), onboarding time, adoption of golden paths, developer satisfaction surveys, cost per service.
+
+**Upgrades without drama.** A version matrix for Kubernetes and add-ons; upgrade non-prod first; blue/green clusters for major changes or in-place with PDBs and surge settings; automated conformance tests after each upgrade.
+
+**Worked answer: "Design a CI/CD platform for 100 teams."** Reusable workflows versioned by the platform team; autoscaling self-hosted runners (Actions Runner Controller) isolated per team; shared caches; one registry with signing and scanning; GitOps (Argo CD ApplicationSets) for deploys; Argo Rollouts canaries with SLO-based analysis; OIDC everywhere; policy gates; DORA dashboards per team.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. Namespace per team vs cluster per team: how do you decide?
@@ -71,6 +89,33 @@ Cover these points:
   - `ModelNotReadyException` / timeouts: retry with backoff; check the model status.
   - Poor RAG answers: check ingestion sync status, chunking, retrieval results (call `Retrieve` alone), metadata filters.
 - **Testing practices:** golden datasets, regression evals in CI, A/B tests, canary releases of new prompts/models.
+
+<!-- deep:cert:start -->
+### Deep dive: AIP-C01 Domains 4 and 5 — optimize, test and troubleshoot
+
+**Optimization (Domain 4, 12%).** Think in three dimensions and their levers.
+- **Cost:** smallest model that passes evals; **prompt caching**; trim retrieved context (fewer, better chunks); cap output tokens; **batch inference** for offline; **intelligent prompt routing**; distillation; provisioned throughput only for steady high use; tag usage with **application inference profiles** for chargeback.
+- **Latency:** streaming; **latency-optimized inference** for supported models; smaller models; shorter prompts; cache answers; parallel tool calls; keep components in the same region.
+- **Throughput/reliability:** quotas (request increases), **cross-region inference**, retries with backoff + jitter, provisioned throughput, async queues to smooth peaks.
+- **Monitoring:** CloudWatch Bedrock metrics — `Invocations`, `InvocationLatency`, `InputTokenCount`, `OutputTokenCount`, `InvocationThrottles`, `InvocationClientErrors`/`ServerErrors`; dashboards and alarms; invocation logs for deep analysis.
+
+**Testing and validation (Domain 5, 11%).**
+- **Model evaluation jobs:** automatic (built-in tasks/metrics or your dataset), **human** (your team or AWS-managed), **LLM-as-a-judge** (correctness, completeness, faithfulness, harmfulness, etc.).
+- **RAG evaluation** for Knowledge Bases: retrieval-only (context relevance, coverage) and retrieve-and-generate (correctness, faithfulness, citation precision/coverage).
+- **Regression testing:** golden datasets in CI; canary releases of new prompts/models; A/B tests on real traffic.
+
+**Troubleshooting map.**
+| Symptom | Likely cause → fix |
+| --- | --- |
+| `AccessDeniedException` | Model access not enabled, IAM missing the model ARN, SCP deny, wrong region |
+| `ThrottlingException` | Quota reached → backoff, cross-region inference, quota increase, provisioned throughput |
+| `ValidationException` | Wrong body/parameters, input longer than the context window, unsupported feature for that model |
+| Agent does the wrong thing | Enable **trace** to see the orchestration steps; fix instructions or action-group schemas |
+| KB answers poorly | Check ingestion job status/errors, call `Retrieve` alone to inspect chunks, adjust chunking/metadata filters |
+| Guardrail blocks good answers | Review the guardrail trace/intervention reason; tune thresholds or topic definitions |
+
+**Worked scenario.** "After a model upgrade, users report worse answers and higher cost." → Run the evaluation set on old vs new model; compare token usage per request in CloudWatch/invocation logs; roll back via the inference profile/config flag; fix the prompt for the new model; release as a canary.
+<!-- deep:cert:end -->
 
 ### Self-check
 

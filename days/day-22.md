@@ -47,6 +47,26 @@
 - Estimates: about 40 writes/s on average, about 400 reads/s, plus peaks. 100M × 12 × 5 years × ~500 bytes ≈ 3 TB.
 - Key points to cover: ID generation (base62 of a counter vs a random ID + collision check vs pre-generated key ranges); storage (DynamoDB with `short_id` as the partition key); redirect path with cache (CloudFront / ElastiCache); 301 vs 302 (analytics); abuse protection; analytics through a stream (Kinesis/Firehose → S3).
 
+<!-- deep:interview:start -->
+### Deep dive: a full design answer, worked end to end — a URL shortener
+
+Use this as a model for the 7-step method. Say each step aloud.
+
+**1. Requirements.** Functional: create a short link for a long URL; redirect; optional custom alias and expiry; basic click counts. Non-functional: 100M new links/month, 10:1 reads to writes, redirect p99 < 50 ms, 99.99% availability for redirects, links never collide.
+
+**2. Estimates.** Writes: 100M / (30 × 10⁵ s) ≈ 40/s average (~100/s peak). Reads: ~400/s average (~1,000–4,000/s peak with viral links). Storage: 100M × 12 months × 5 years × ~500 B ≈ 3 TB. A 7-character base62 key gives 62⁷ ≈ 3.5 trillion keys — plenty.
+
+**3. API.** `POST /links {url, alias?, ttl?} → {code}`; `GET /{code} → 301/302 Location`; `GET /links/{code}/stats`.
+
+**4. Data model.** `links(code PK, long_url, owner, created_at, expires_at)`. Access is by key only → **DynamoDB** (single-digit ms, scales automatically) is a good fit; a SQL DB would also work at this size.
+
+**5. High-level design.** Clients → CloudFront → API Gateway/ALB → a stateless "links" service → DynamoDB. Redirect path: CloudFront can cache popular redirects for a short TTL; the service reads DynamoDB (with DAX or ElastiCache for hot keys). Clicks go to Kinesis/Firehose → S3 → Athena for stats (off the hot path).
+
+**6. Deep dive — key generation.** Options: (a) hash the URL (MD5 → base62, take 7 chars) — collisions must be checked and handled; same URL → same code (maybe fine); (b) a counter → base62 — unique, but needs a distributed counter and codes are guessable; (c) **random 7-char codes + conditional write** (`attribute_not_exists(code)`), retry on the rare collision — simple and safe. Pick (c) and explain why. Custom aliases use the same conditional write. 301 (cached by browsers, fewer hits, worse analytics) vs 302 (every click reaches you) — choose 302 if click stats matter.
+
+**7. Trade-offs and scale.** Hot links → CDN/cache; abuse → rate limits per user, URL safety checks (malware lists), CAPTCHA for anonymous creation; multi-region for the redirect path with DynamoDB global tables; expiry with DynamoDB TTL.
+<!-- deep:interview:end -->
+
 ### Questions to answer aloud
 
 1. How do you estimate RPS from daily active users?
@@ -57,6 +77,27 @@
 ---
 
 ## 2. Certification — AIP-C01 Domain 2 scenario practice
+
+<!-- deep:cert:start -->
+### Deep dive: how to read AIP-C01 scenario questions
+
+AIP-C01 questions are long (often 100–200 words) and several answers are technically possible. The skill is to find **the one requirement that decides**.
+
+**A method for each question.**
+1. **Read the final sentence first:** what is asked and the qualifier — "MOST operationally efficient", "LEAST latency", "MOST cost-effective", "with the LEAST development effort", "MOST secure".
+2. **Scan the scenario for hard constraints:** data residency, "must not leave the VPC", "must stream", "existing REST API", "human approval required", "near real time", "millions of documents nightly", "custom model".
+3. **Predict the answer** before reading the options (for example "this needs return of control" or "prompt caching").
+4. **Eliminate** options that break any hard constraint (a public endpoint when traffic must stay private; synchronous API Gateway for a 5-minute job).
+5. **Choose** between the remaining ones with the qualifier: managed and serverless for "least effort"; caching/smaller models/batch for "cost"; streaming/caching/closer region for "latency".
+
+**Distractor patterns to recognize.**
+- A custom build (SageMaker endpoint, self-hosted vector DB) when a managed feature already does it.
+- The right service with the wrong feature (Guardrails denied topics vs PII filters; Knowledge Bases `Retrieve` vs `RetrieveAndGenerate`).
+- Fixes for the wrong problem: provisioned throughput for a latency issue caused by a long prompt (prompt caching/shorter context is the fix).
+- Security answers that are too broad (`bedrock:*` on `*`) vs scoped to model ARNs.
+
+**Today's exercise.** For 30 Domain 2 questions, write: the qualifier word, the deciding constraint, and the feature that satisfies both. This list becomes your revision sheet for Days 26–29.
+<!-- deep:cert:end -->
 
 ### Steps
 
