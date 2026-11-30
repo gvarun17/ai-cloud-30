@@ -111,18 +111,6 @@ Cover: the single-region HA design; the DR choice (warm standby fits RPO 1 min /
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

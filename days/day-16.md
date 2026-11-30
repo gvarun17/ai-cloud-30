@@ -120,18 +120,6 @@ Install `langgraph`. Build a 2-node graph (`agent` → `tools` → `agent`) with
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

@@ -68,18 +68,6 @@ Pick 5 scenarios at random and answer each with the fixed method, recorded.
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

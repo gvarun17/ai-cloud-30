@@ -98,18 +98,6 @@
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

@@ -130,18 +130,6 @@ Plan is in [`projects/p2-sre-copilot`](../projects/p2-sre-copilot). Use the repo
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

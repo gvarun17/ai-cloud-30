@@ -59,18 +59,6 @@ Ask a friend, use a mock-interview platform, or record yourself with a timer.
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

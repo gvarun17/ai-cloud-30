@@ -124,18 +124,6 @@ Code goes in [`projects/p3-azure-mlops`](../projects/p3-azure-mlops) (copy it to
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts

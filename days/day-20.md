@@ -95,18 +95,6 @@ Most interviews include "Tell me about a project you built." Today you prepare a
 
 ---
 
-
----
-
-
----
-
-
----
-
-
----
-
 <!-- extras:start -->
 
 ## 4. System design and architecture — 2 concepts
