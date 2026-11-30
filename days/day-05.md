@@ -210,7 +210,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 - Without readiness probes, a new pod gets traffic before it is ready → errors during every deploy.
 
 **On AWS / Azure**
-- Kubernetes Services on EKS/AKS; ECS Service Connect; AWS Cloud Map; App Mesh/Istio; Azure Container Apps built-in discovery.
+- Kubernetes Services on EKS/AKS; ECS Service Connect; AWS Cloud Map; Istio; Azure Container Apps built-in discovery.
 
 **Trade-offs and common mistakes**
 - DNS caching in clients (Java once cached DNS forever by default) can send traffic to dead IPs. Use the Service VIP, short TTLs, or client libraries that refresh.
