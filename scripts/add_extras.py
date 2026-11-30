@@ -87,7 +87,7 @@ def insert_deep(s, day, kind, section_prefix, before):
     if key not in DEEP:
         return s
     block = f"{st}\n{DEEP[key]}\n{en}\n\n"
-    m = re.search(rf"^## {re.escape(section_prefix)}.*$", s, flags=re.M)
+    m = re.search(rf"^## \d\. {re.escape(section_prefix)}.*$", s, flags=re.M)
     if not m:
         return s
     nxt = re.search(r"^(## |---$)", s[m.end():], flags=re.M)
@@ -120,8 +120,8 @@ def main():
         # add tasks right after the "## Tasks" heading block's first blank line
         s = re.sub(r"(## Tasks\n\n)", r"\1" + TSTART + "\n" + "\n".join(tasks_md(day)) + "\n" + TEND + "\n",
                    s, count=1)
-        s = insert_deep(s, day, "interview", "1. Interview prep", ["Questions to answer aloud", "Mock", "Practice", "Steps", "A 3-minute", "Questions"])
-        s = insert_deep(s, day, "cert", "2. Certification", ["Self-check", "Steps", "Last-day", "Exam-day", "Review", "Map"])
+        s = insert_deep(s, day, "interview", "Interview prep", ["Questions to answer aloud", "Mock", "Practice", "Steps", "A 3-minute", "Questions"])
+        s = insert_deep(s, day, "cert", "Certification", ["Self-check", "Steps", "Last-day", "Exam-day", "Review", "Map"])
         f.write_text(s)
         print("updated", f.name)
 
