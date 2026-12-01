@@ -1,6 +1,5 @@
-"""Daily system design concepts and DSA practice, by day number.
-
-Used by scripts/add_extras.py to write sections 4 and 5 into each day guide.
+"""Short metadata for the system design concepts and DSA days, used by scripts/build_viz.py.
+The full lessons live in notes/system-design-architecture/ and notes/DSA/.
 Each concept: (name, what it is, when to use / trade-off, one line to say in an interview).
 Each DSA day: (pattern title, key ideas, [(problem, difficulty, LeetCode number or None)]).
 """
@@ -8,7 +7,8 @@ Each DSA day: (pattern title, key ideas, [(problem, difficulty, LeetCode number 
 LC = "https://leetcode.com/problems/"
 
 # Interactive pages. Change REPO after a rename, then run:
-#   python3 scripts/build_viz.py && python3 scripts/add_extras.py && python3 scripts/update_issues.py --repo <owner/repo>
+#   python3 scripts/build_viz.py && python3 scripts/update_issues.py --repo <owner/repo>
+# (then search-and-replace the old repo name in notes/ — the links there are plain text)
 REPO = "gvarun17/aws-aif-study"
 PAGES_BASE = f"https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/viz/"
 MIRROR_BASE = f"https://raw.githack.com/{REPO}/main/viz/"

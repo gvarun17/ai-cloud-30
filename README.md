@@ -23,23 +23,38 @@ Start: **Mon 30 Nov 2026**. End: **Tue 29 Dec 2026**.
 
 | Project | What it shows | Live by |
 | --- | --- | --- |
-| [P1 — Production RAG platform on AWS](projects/p1-rag-platform-aws) | Terraform, ECS Fargate, Bedrock, pgvector, evals in CI, guardrails | Day 14 |
-| [P3 — MLOps pipeline on Azure ML](projects/p3-azure-mlops) | Bicep, Azure ML, MLflow, managed endpoints, blue/green, drift monitoring | Day 18 |
-| [P2 — SRE Copilot on EKS](projects/p2-sre-copilot) | LangGraph agent, MCP tools, Kubernetes + CloudWatch, evals, tracing | Day 24 |
+| [P1 — Production RAG platform on AWS](notes/Projects/P1-rag-platform-aws) | Terraform, ECS Fargate, Bedrock, pgvector, evals in CI, guardrails | Day 14 |
+| [P3 — MLOps pipeline on Azure ML](notes/Projects/P3-azure-mlops) | Bicep, Azure ML, MLflow, managed endpoints, blue/green, drift monitoring | Day 18 |
+| [P2 — SRE Copilot on EKS](notes/Projects/P2-sre-copilot) | LangGraph agent, MCP tools, Kubernetes + CloudWatch, evals, tracing | Day 24 |
+
+## Repository layout
+
+```
+notes/
+  daily-plan/                   day-01.md … day-30.md — time blocks, links to the day's topics, task checklist
+  Interview-prep/               day-01.md … day-30.md
+  Certifications/
+    AIF-C01/                    day-01.md … day-11.md  (+ README with exam facts)
+    AI-300/                     day-12.md … day-18.md
+    AIP-C01/                    day-19.md … day-30.md
+  system-design-architecture/   day-01.md … day-30.md — 2 concepts a day
+  DSA/                          day-01.md … day-30.md
+  Projects/
+    P1-rag-platform-aws/        README, infra/ code, labs/day-XX.md
+    P2-sre-copilot/             README, labs/
+    P3-azure-mlops/             README, labs/
+    portfolio/labs/             days 25–30 (READMEs, profile, resume)
+  weak-answers.md
+viz/                            interactive 3D pages (system design + DSA)
+scripts/                        issue creation/update, 3D page generator
+```
 
 ## How to use this repo
 
-1. Open the day file in [`days/`](days). Each file has:
-   - **Interview prep:** the topic, what to know, and questions to answer aloud.
-   - **Certification:** the exam domain, a detailed explanation, and self-check questions.
-   - **Project:** the build task for the day.
-   - **Lab:** step-by-step hands-on work.
-   - **System design and architecture:** 2 concepts a day, each with the trade-off and a line to say in an interview.
-   - **DSA:** the pattern of the day, key ideas, and 2–3 practice problems (LeetCode links).
-   - **Tasks:** a checklist. The same checklist is in the GitHub issue for that day.
-2. Work through the time blocks for the day.
-3. Tick the tasks in the issue. Close the issue when the day is done.
-4. Write each question that you could not answer in [`weak-answers.md`](weak-answers.md). Review it on every practice-exam day and in Week 4.
+1. Open today's file in [`notes/daily-plan/`](notes/daily-plan). It lists the time blocks and links to each topic file for the day.
+2. Study each topic file. Every folder has a README index, and every file links to the previous/next day.
+3. Tick the tasks in the day's GitHub issue (the same checklist as the daily-plan file). Close the issue when the day is done.
+4. Write each question that you could not answer in [`notes/weak-answers.md`](notes/weak-answers.md).
 
 ## Daily time blocks (normal day)
 
@@ -66,36 +81,36 @@ Practice-exam days, the day before an exam, exam days and Sundays use different 
 
 | Day | Date | Interview prep | Certification | Project |
 | --- | --- | --- | --- | --- |
-| [01](days/day-01.md) | Mon 30 Nov | IAM and VPC | Book exams; AI and ML basics | P1: budget alarm, state, VPC |
-| [02](days/day-02.md) | Tue 1 Dec | Compute, storage, databases | AIF-C01 D1: ML lifecycle and metrics | P1: ECR, RDS + pgvector |
-| [03](days/day-03.md) | Wed 2 Dec | Networking and Linux | AIF-C01 D2: GenAI basics | P1: FastAPI + Dockerfile |
-| [04](days/day-04.md) | Thu 3 Dec | Terraform and Docker | AIF-C01 D3: foundation model apps | P1: ECS Fargate + ALB |
-| [05](days/day-05.md) | Fri 4 Dec | Kubernetes | AIF-C01 D3: model choice, Bedrock vs SageMaker | P1: CI/CD with OIDC |
-| [06](days/day-06.md) | Sat 5 Dec | CI/CD and security | AIF-C01 D4–D5: responsible AI, governance | P1: CloudWatch |
-| [07](days/day-07.md) | Sun 6 Dec | Observability, FinOps, mock 1 | AIF-C01 practice set 1 | P1: README v0 |
-| [08](days/day-08.md) | Mon 7 Dec | How LLMs work | AIF-C01 practice exam 2 | P1: Bedrock + cost logging |
-| [09](days/day-09.md) | Tue 8 Dec | Prompting and structured output | AIF-C01 practice exam 3 | P1: ingestion job |
-| [10](days/day-10.md) | Wed 9 Dec | Embeddings and vector DBs | AIF-C01 final review | P1: /ask RAG endpoint |
-| [11](days/day-11.md) | Thu 10 Dec | RAG pipeline | **AIF-C01 exam** | P1: hybrid search + rerank |
-| [12](days/day-12.md) | Fri 11 Dec | Advanced RAG | AI-300: Azure + MLOps infra | P1: evals in CI |
-| [13](days/day-13.md) | Sat 12 Dec | AWS AI services | AI-300: infra + ML lifecycle | P1: guardrails |
-| [14](days/day-14.md) | Sun 13 Dec | Review + mock 2 | AI-300: endpoints, monitoring; practice 1 | P1: demo + post |
-| [15](days/day-15.md) | Mon 14 Dec | Agent basics | AI-300: GenAIOps infra | P3: Bicep + OIDC |
-| [16](days/day-16.md) | Tue 15 Dec | LangGraph, MCP, multi-agent | AI-300: GenAI QA + optimization; practice 2 | P3: training pipeline |
-| [17](days/day-17.md) | Wed 16 Dec | Evaluation | AI-300: practice 3 + final review | P3: endpoint + drift |
-| [18](days/day-18.md) | Thu 17 Dec | Safety and guardrails | **AI-300 exam** | P3: README + demo |
-| [19](days/day-19.md) | Fri 18 Dec | LLMOps and serving | AIP-C01 D1: FM integration | P2: design + skeleton |
-| [20](days/day-20.md) | Sat 19 Dec | Deploy end to end | AIP-C01 D1: data management | P2: tools |
-| [21](days/day-21.md) | Sun 20 Dec | Review, mock 3, apply | AIP-C01 D2: implementation | P2: MCP server |
-| [22](days/day-22.md) | Mon 21 Dec | System design fundamentals | AIP-C01 D2: scenarios | P2: EKS + Helm |
-| [23](days/day-23.md) | Tue 22 Dec | Cloud system design | AIP-C01 D3: safety and security | P2: evals + traces |
-| [24](days/day-24.md) | Wed 23 Dec | Platform system design | AIP-C01 D4–D5: efficiency, testing | P2: README + demo |
-| [25](days/day-25.md) | Thu 24 Dec | AI system design 1 | AIP-C01 practice exam 1 | Polish READMEs |
-| [26](days/day-26.md) | Fri 25 Dec | AI system design 2 | AIP-C01 weak domains | GitHub profile |
-| [27](days/day-27.md) | Sat 26 Dec | Troubleshooting scenarios | AIP-C01 practice exam 2 | Resume bullets |
-| [28](days/day-28.md) | Sun 27 Dec | Behavioral round | AIP-C01 weak domains | Tear down unused AWS |
-| [29](days/day-29.md) | Mon 28 Dec | Full mock interviews | AIP-C01 final review | LinkedIn certs |
-| [30](days/day-30.md) | Tue 29 Dec | Final polish, apply | **AIP-C01 exam** | Summary post |
+| [01](notes/daily-plan/day-01.md) | Mon 30 Nov | IAM and VPC | Book exams; AI and ML basics | P1: budget alarm, state, VPC |
+| [02](notes/daily-plan/day-02.md) | Tue 1 Dec | Compute, storage, databases | AIF-C01 D1: ML lifecycle and metrics | P1: ECR, RDS + pgvector |
+| [03](notes/daily-plan/day-03.md) | Wed 2 Dec | Networking and Linux | AIF-C01 D2: GenAI basics | P1: FastAPI + Dockerfile |
+| [04](notes/daily-plan/day-04.md) | Thu 3 Dec | Terraform and Docker | AIF-C01 D3: foundation model apps | P1: ECS Fargate + ALB |
+| [05](notes/daily-plan/day-05.md) | Fri 4 Dec | Kubernetes | AIF-C01 D3: model choice, Bedrock vs SageMaker | P1: CI/CD with OIDC |
+| [06](notes/daily-plan/day-06.md) | Sat 5 Dec | CI/CD and security | AIF-C01 D4–D5: responsible AI, governance | P1: CloudWatch |
+| [07](notes/daily-plan/day-07.md) | Sun 6 Dec | Observability, FinOps, mock 1 | AIF-C01 practice set 1 | P1: README v0 |
+| [08](notes/daily-plan/day-08.md) | Mon 7 Dec | How LLMs work | AIF-C01 practice exam 2 | P1: Bedrock + cost logging |
+| [09](notes/daily-plan/day-09.md) | Tue 8 Dec | Prompting and structured output | AIF-C01 practice exam 3 | P1: ingestion job |
+| [10](notes/daily-plan/day-10.md) | Wed 9 Dec | Embeddings and vector DBs | AIF-C01 final review | P1: /ask RAG endpoint |
+| [11](notes/daily-plan/day-11.md) | Thu 10 Dec | RAG pipeline | **AIF-C01 exam** | P1: hybrid search + rerank |
+| [12](notes/daily-plan/day-12.md) | Fri 11 Dec | Advanced RAG | AI-300: Azure + MLOps infra | P1: evals in CI |
+| [13](notes/daily-plan/day-13.md) | Sat 12 Dec | AWS AI services | AI-300: infra + ML lifecycle | P1: guardrails |
+| [14](notes/daily-plan/day-14.md) | Sun 13 Dec | Review + mock 2 | AI-300: endpoints, monitoring; practice 1 | P1: demo + post |
+| [15](notes/daily-plan/day-15.md) | Mon 14 Dec | Agent basics | AI-300: GenAIOps infra | P3: Bicep + OIDC |
+| [16](notes/daily-plan/day-16.md) | Tue 15 Dec | LangGraph, MCP, multi-agent | AI-300: GenAI QA + optimization; practice 2 | P3: training pipeline |
+| [17](notes/daily-plan/day-17.md) | Wed 16 Dec | Evaluation | AI-300: practice 3 + final review | P3: endpoint + drift |
+| [18](notes/daily-plan/day-18.md) | Thu 17 Dec | Safety and guardrails | **AI-300 exam** | P3: README + demo |
+| [19](notes/daily-plan/day-19.md) | Fri 18 Dec | LLMOps and serving | AIP-C01 D1: FM integration | P2: design + skeleton |
+| [20](notes/daily-plan/day-20.md) | Sat 19 Dec | Deploy end to end | AIP-C01 D1: data management | P2: tools |
+| [21](notes/daily-plan/day-21.md) | Sun 20 Dec | Review, mock 3, apply | AIP-C01 D2: implementation | P2: MCP server |
+| [22](notes/daily-plan/day-22.md) | Mon 21 Dec | System design fundamentals | AIP-C01 D2: scenarios | P2: EKS + Helm |
+| [23](notes/daily-plan/day-23.md) | Tue 22 Dec | Cloud system design | AIP-C01 D3: safety and security | P2: evals + traces |
+| [24](notes/daily-plan/day-24.md) | Wed 23 Dec | Platform system design | AIP-C01 D4–D5: efficiency, testing | P2: README + demo |
+| [25](notes/daily-plan/day-25.md) | Thu 24 Dec | AI system design 1 | AIP-C01 practice exam 1 | Polish READMEs |
+| [26](notes/daily-plan/day-26.md) | Fri 25 Dec | AI system design 2 | AIP-C01 weak domains | GitHub profile |
+| [27](notes/daily-plan/day-27.md) | Sat 26 Dec | Troubleshooting scenarios | AIP-C01 practice exam 2 | Resume bullets |
+| [28](notes/daily-plan/day-28.md) | Sun 27 Dec | Behavioral round | AIP-C01 weak domains | Tear down unused AWS |
+| [29](notes/daily-plan/day-29.md) | Mon 28 Dec | Full mock interviews | AIP-C01 final review | LinkedIn certs |
+| [30](notes/daily-plan/day-30.md) | Tue 29 Dec | Final polish, apply | **AIP-C01 exam** | Summary post |
 
 ## Cost rules
 

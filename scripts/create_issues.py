@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create one GitHub issue per day from days/day-XX.md (REST API only).
+"""Create one GitHub issue per day from notes/daily-plan/day-XX.md (REST API only).
 
 Each issue gets:
   - title: the H1 line of the day file
@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DAYS = ROOT / "days"
+DAYS = ROOT / "notes" / "daily-plan"
 
 WEEKS = {
     1: ("Week 1: Cloud core + platform", "2026-12-06", range(1, 8)),
@@ -106,7 +106,7 @@ def main():
         if title in existing_titles:
             print(f"skip (exists): {title}")
             continue
-        url = f"https://github.com/{a.repo}/blob/{a.branch}/days/{f.name}"
+        url = f"https://github.com/{a.repo}/blob/{a.branch}/notes/daily-plan/{f.name}"
         body = (
             f"📘 **Day guide:** [{f.name}]({url})\n\n"
             f"### Time blocks\n\n{section(text, 'Time blocks')}\n\n"

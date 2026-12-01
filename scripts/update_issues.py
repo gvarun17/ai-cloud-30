@@ -37,7 +37,7 @@ def main():
         tasks = "\n".join(
             l.replace("- [ ] ", "- [x] ", 1) if l.startswith("- [ ] ") and l[6:] in checked else l
             for l in tasks.splitlines() if not l.startswith("<!--"))
-        url = f"https://github.com/{a.repo}/blob/{a.branch}/days/{f.name}"
+        url = f"https://github.com/{a.repo}/blob/{a.branch}/notes/daily-plan/{f.name}"
         day = int(f.stem.split("-")[1]); dl, xl = links_for(day)
         viz = "\n".join([f"- [{CONCEPTS[day][k][0]}]({dl[k]})" for k in (0, 1)] + ([f"- [DSA: {DSA[day][0]}]({xl})"] if xl else []))
         body = (f"📘 **Day guide:** [{f.name}]({url})\n\n"

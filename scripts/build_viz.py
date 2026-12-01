@@ -13,7 +13,7 @@ from viz_design import SCENES  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIZ = ROOT / "viz"
-NOTES = f"https://github.com/{REPO}/blob/main/days/"
+NOTES = f"https://github.com/{REPO}/blob/main/notes/"
 
 
 def slug(s):
@@ -43,7 +43,7 @@ def design_page(day, i, sc):
     name, what, trade, line = CONCEPTS[day][i - 1]
     data = dict(nodes=sc["nodes"], links=sc.get("links", []), zones=sc.get("zones", []), steps=sc["steps"],
                 concept=dict(what=what, trade=trade, line=line))
-    return (HEAD.format(title=html.escape(name), kicker=f"Day {day:02d} · System design concept {i}", notes=f"{NOTES}day-{day:02d}.md#4-system-design-and-architecture--2-concepts")
+    return (HEAD.format(title=html.escape(name), kicker=f"Day {day:02d} · System design concept {i}", notes=f"{NOTES}system-design-architecture/day-{day:02d}.md#{i}-{slug(name)}")
             + """<div class="grid2"><div><div class="stage"><div class="views"><button class="btn on" data-view="3d">3D</button>
 <button class="btn" data-view="seq">Sequence</button></div><canvas id="cv"></canvas><div id="seq" class="seq"></div>
 <div class="hint">drag · pinch · double-tap</div></div>
@@ -56,7 +56,7 @@ def dsa_page(day):
     title, ideas, probs = DSA[day]
     key = f"d{day:02d}"
     lis = "".join(f"<li>{html.escape(x)}</li>" for x in ideas)
-    return (HEAD.format(title=html.escape(title), kicker=f"Day {day:02d} · DSA", notes=f"{NOTES}day-{day:02d}.md")
+    return (HEAD.format(title=html.escape(title), kicker=f"Day {day:02d} · DSA", notes=f"{NOTES}DSA/day-{day:02d}.md")
             + f"""<div class="grid2"><div><div class="stage"><canvas id="cv"></canvas>
 <div class="hint">drag · pinch · double-tap</div></div>
 <div class="panel"><div class="ph"><h2>Step details</h2></div><div class="pb" id="pb"></div></div></div>
@@ -106,7 +106,7 @@ def main():
 
 
 def links_for(day):
-    """Used by add_extras.py: (design links [2], dsa link or None)."""
+    """Used by update_issues.py: (design links [2], dsa link or None)."""
     js = (VIZ / "assets" / "dsa-tracers.js").read_text()
     d = [PAGES_BASE + design_path(day, i) for i in (1, 2)]
     return d, (PAGES_BASE + dsa_path(day) if f"T.d{day:02d} = " in js else None)
