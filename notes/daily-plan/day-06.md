@@ -23,7 +23,7 @@
 | DSA | Stacks | [open](../DSA/day-06.md) |
 | Project | P1 CloudWatch dashboard and alarms | [open](../Projects/P1-rag-platform-aws/labs/day-06.md) |
 
-**Interactive 3D views:** [Zero-trust networking](https://gvarun17.github.io/aws-aif-study/viz/design/d06-1-zero-trust-networking.html) · [Defense in depth](https://gvarun17.github.io/aws-aif-study/viz/design/d06-2-defense-in-depth.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d06-stacks.html)
+**Interactive 3D views:** [Zero-trust networking](https://gvarun17.github.io/ai-cloud-30/viz/design/d06-1-zero-trust-networking.html) · [Defense in depth](https://gvarun17.github.io/ai-cloud-30/viz/design/d06-2-defense-in-depth.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d06-stacks.html)
 
 ## Tasks
 - [ ] Design concepts: Zero-trust networking; Defense in depth (explain each aloud in 1 minute)

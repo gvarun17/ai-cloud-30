@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Vector search at scale
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d25-1-vector-search-at-scale.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d25-1-vector-search-at-scale.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d25-1-vector-search-at-scale.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d25-1-vector-search-at-scale.html)
 
 **The problem.** A RAG system holds 20 million chunk embeddings of 1,024 dimensions. Exact search compares the query with every vector (20M × 1,024 multiplications per query) — too slow. Memory is also huge. How do you search vectors at scale?
 
@@ -40,7 +40,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. LLM gateway
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d25-2-llm-gateway.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d25-2-llm-gateway.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d25-2-llm-gateway.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d25-2-llm-gateway.html)
 
 **The problem.** 30 teams call LLM providers directly with their own API keys. Nobody knows total spend, PII may leak into prompts, a provider outage breaks many apps, and every team re-builds retries, logging and fallbacks.
 

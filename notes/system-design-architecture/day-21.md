@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Multi-tenancy models
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d21-1-multi-tenancy-models.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d21-1-multi-tenancy-models.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d21-1-multi-tenancy-models.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d21-1-multi-tenancy-models.html)
 
 **The problem.** A SaaS product serves many customers (tenants). Should they share infrastructure (cheap, efficient) or each get their own (isolated, more expensive)? The answer affects cost, security, noisy neighbours and operations.
 
@@ -36,7 +36,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Cell-based architecture
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d21-2-cell-based-architecture.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d21-2-cell-based-architecture.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d21-2-cell-based-architecture.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d21-2-cell-based-architecture.html)
 
 **The problem.** Even with multi-AZ, a bad deploy, a poison request or a software bug can take down the **whole** service, because all customers share one big deployment. You want failures to affect only a small slice of customers.
 

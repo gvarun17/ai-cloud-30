@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Strangler fig migration
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d20-1-strangler-fig-migration.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d20-1-strangler-fig-migration.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d20-1-strangler-fig-migration.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d20-1-strangler-fig-migration.html)
 
 **The problem.** You must replace a 10-year-old monolith. A "big bang" rewrite takes 2 years, the old system keeps changing, and the cut-over day is extremely risky. You need to migrate step by step while users keep working.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Sidecar and service mesh
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d20-2-sidecar-and-service-mesh.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d20-2-sidecar-and-service-mesh.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d20-2-sidecar-and-service-mesh.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d20-2-sidecar-and-service-mesh.html)
 
 **The problem.** 50 services in 4 languages all need mTLS, retries, timeouts, metrics, tracing and traffic splitting. Implementing these in every codebase is slow and inconsistent.
 

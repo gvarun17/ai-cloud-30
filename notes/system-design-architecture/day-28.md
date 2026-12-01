@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. AWS Well-Architected Framework
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d28-1-aws-well-architected-framework.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d28-1-aws-well-architected-framework.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d28-1-aws-well-architected-framework.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d28-1-aws-well-architected-framework.html)
 
 **The problem.** In a design review or interview, it is easy to focus on features and forget security, cost or operations. The AWS Well-Architected Framework is a checklist of six areas (pillars) that a good design must cover.
 
@@ -40,7 +40,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Architecture Decision Records (ADRs)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d28-2-architecture-decision-records-adrs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d28-2-architecture-decision-records-adrs.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d28-2-architecture-decision-records-adrs.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d28-2-architecture-decision-records-adrs.html)
 
 **The problem.** A year later, nobody remembers **why** the team chose pgvector over OpenSearch, or why the service is synchronous. New engineers repeat old debates or undo good decisions. Architecture Decision Records (ADRs) keep the reasons.
 

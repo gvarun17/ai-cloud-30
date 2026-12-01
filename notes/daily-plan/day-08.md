@@ -23,7 +23,7 @@
 | DSA | Binary search | [open](../DSA/day-08.md) |
 | Project | P1 Bedrock call with token and cost logging | [open](../Projects/P1-rag-platform-aws/labs/day-08.md) |
 
-**Interactive 3D views:** [Latency numbers to know](https://gvarun17.github.io/aws-aif-study/viz/design/d08-1-latency-numbers-to-know.html) · [Throughput, latency and Little's law](https://gvarun17.github.io/aws-aif-study/viz/design/d08-2-throughput-latency-and-little-s-law.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d08-binary-search.html)
+**Interactive 3D views:** [Latency numbers to know](https://gvarun17.github.io/ai-cloud-30/viz/design/d08-1-latency-numbers-to-know.html) · [Throughput, latency and Little's law](https://gvarun17.github.io/ai-cloud-30/viz/design/d08-2-throughput-latency-and-little-s-law.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d08-binary-search.html)
 
 ## Tasks
 - [ ] Design concepts: Latency numbers to know; Throughput, latency and Little's law (explain each aloud in 1 minute)

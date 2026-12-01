@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Event-driven architecture
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d14-1-event-driven-architecture.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d14-1-event-driven-architecture.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d14-1-event-driven-architecture.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d14-1-event-driven-architecture.html)
 
 **The problem.** In a request/response design, the checkout calls payments, then inventory, then email, then loyalty — synchronously. The chain is slow, a failure anywhere fails the checkout, and every new feature edits the checkout code.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Delivery semantics
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d14-2-delivery-semantics.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d14-2-delivery-semantics.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d14-2-delivery-semantics.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d14-2-delivery-semantics.html)
 
 **The problem.** A message broker and a consumer can fail at any moment. You must know what guarantee you get: can a message be lost? Can it arrive twice?
 

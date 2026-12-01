@@ -23,7 +23,7 @@
 | DSA | Heaps (priority queues) | [open](../DSA/day-15.md) |
 | Project | P3 Bicep infrastructure + GitHub Actions OIDC | [open](../Projects/P3-azure-mlops/labs/day-15.md) |
 
-**Interactive 3D views:** [Microservices vs modular monolith](https://gvarun17.github.io/aws-aif-study/viz/design/d15-1-microservices-vs-modular-monolith.html) · [API gateway and backend-for-frontend (BFF)](https://gvarun17.github.io/aws-aif-study/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d15-heaps-priority-queues.html)
+**Interactive 3D views:** [Microservices vs modular monolith](https://gvarun17.github.io/ai-cloud-30/viz/design/d15-1-microservices-vs-modular-monolith.html) · [API gateway and backend-for-frontend (BFF)](https://gvarun17.github.io/ai-cloud-30/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d15-heaps-priority-queues.html)
 
 ## Tasks
 - [ ] Design concepts: Microservices vs modular monolith; API gateway and backend-for-frontend (BFF) (explain each aloud in 1 minute)

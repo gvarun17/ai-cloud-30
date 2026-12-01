@@ -22,7 +22,7 @@
 | DSA | Review (light day) | [open](../DSA/day-28.md) |
 | Project | tear down unused AWS resources | [open](../Projects/portfolio/labs/day-28.md) |
 
-**Interactive 3D views:** [AWS Well-Architected Framework](https://gvarun17.github.io/aws-aif-study/viz/design/d28-1-aws-well-architected-framework.html) · [Architecture Decision Records (ADRs)](https://gvarun17.github.io/aws-aif-study/viz/design/d28-2-architecture-decision-records-adrs.html)
+**Interactive 3D views:** [AWS Well-Architected Framework](https://gvarun17.github.io/ai-cloud-30/viz/design/d28-1-aws-well-architected-framework.html) · [Architecture Decision Records (ADRs)](https://gvarun17.github.io/ai-cloud-30/viz/design/d28-2-architecture-decision-records-adrs.html)
 
 ## Tasks
 - [ ] Design concepts: AWS Well-Architected Framework; Architecture Decision Records (ADRs) (explain each aloud in 1 minute)

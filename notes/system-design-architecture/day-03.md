@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. CDN and edge caching
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d03-1-cdn-and-edge-caching.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d03-1-cdn-and-edge-caching.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d03-1-cdn-and-edge-caching.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d03-1-cdn-and-edge-caching.html)
 
 **The problem.** Your servers are in us-east-1. A user in Pune downloads a 2 MB JavaScript file. Each round trip is about 250 ms, and the download needs many round trips, so the page is slow. Every user also hits your origin for the same file.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. DNS-based global routing
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d03-2-dns-based-global-routing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d03-2-dns-based-global-routing.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d03-2-dns-based-global-routing.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d03-2-dns-based-global-routing.html)
 
 **The problem.** You run in two regions. You want users to reach the closest healthy region, and to move them automatically when a region fails.
 

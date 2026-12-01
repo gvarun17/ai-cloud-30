@@ -23,7 +23,7 @@
 | DSA | Strings and sets | [open](../DSA/day-03.md) |
 | Project | P1: FastAPI app and multi-stage Dockerfile | [open](../Projects/P1-rag-platform-aws/labs/day-03.md) |
 
-**Interactive 3D views:** [CDN and edge caching](https://gvarun17.github.io/aws-aif-study/viz/design/d03-1-cdn-and-edge-caching.html) · [DNS-based global routing](https://gvarun17.github.io/aws-aif-study/viz/design/d03-2-dns-based-global-routing.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d03-strings-and-sets.html)
+**Interactive 3D views:** [CDN and edge caching](https://gvarun17.github.io/ai-cloud-30/viz/design/d03-1-cdn-and-edge-caching.html) · [DNS-based global routing](https://gvarun17.github.io/ai-cloud-30/viz/design/d03-2-dns-based-global-routing.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d03-strings-and-sets.html)
 
 ## Tasks
 - [ ] Design concepts: CDN and edge caching; DNS-based global routing (explain each aloud in 1 minute)

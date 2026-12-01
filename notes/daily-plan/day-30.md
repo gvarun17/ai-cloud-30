@@ -22,7 +22,7 @@
 | DSA | Exam day — no DSA today | [open](../DSA/day-30.md) |
 | Project | summary post | [open](../Projects/portfolio/labs/day-30.md) |
 
-**Interactive 3D views:** [Bloom filter](https://gvarun17.github.io/aws-aif-study/viz/design/d30-1-bloom-filter.html) · [Write-ahead log (WAL)](https://gvarun17.github.io/aws-aif-study/viz/design/d30-2-write-ahead-log-wal.html)
+**Interactive 3D views:** [Bloom filter](https://gvarun17.github.io/ai-cloud-30/viz/design/d30-1-bloom-filter.html) · [Write-ahead log (WAL)](https://gvarun17.github.io/ai-cloud-30/viz/design/d30-2-write-ahead-log-wal.html)
 
 ## Tasks
 - [ ] Design concepts: Bloom filter; Write-ahead log (WAL) (explain each aloud in 1 minute)

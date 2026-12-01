@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Saga pattern
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d16-1-saga-pattern.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d16-1-saga-pattern.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d16-1-saga-pattern.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d16-1-saga-pattern.html)
 
 **The problem.** Placing an order touches three services, each with its own database: orders, payments, inventory. You cannot use one database transaction across them, and two-phase commit (2PC) is slow, blocks on failures and is often unsupported. How do you keep the business process consistent?
 
@@ -38,7 +38,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Transactional outbox
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d16-2-transactional-outbox.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d16-2-transactional-outbox.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d16-2-transactional-outbox.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d16-2-transactional-outbox.html)
 
 **The problem.** The orders service saves an order in its DB and then publishes `OrderPlaced` to Kafka. If the process crashes between the two, the order exists but no event is sent (downstream never ships it). If you publish first and the DB write fails, you announce an order that does not exist. This is the **dual-write problem**.
 

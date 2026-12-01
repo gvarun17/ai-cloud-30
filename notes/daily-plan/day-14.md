@@ -22,7 +22,7 @@
 | DSA | Binary search trees | [open](../DSA/day-14.md) |
 | Project | P1 demo video and LinkedIn post | [open](../Projects/P1-rag-platform-aws/labs/day-14.md) |
 
-**Interactive 3D views:** [Event-driven architecture](https://gvarun17.github.io/aws-aif-study/viz/design/d14-1-event-driven-architecture.html) · [Delivery semantics](https://gvarun17.github.io/aws-aif-study/viz/design/d14-2-delivery-semantics.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d14-binary-search-trees.html)
+**Interactive 3D views:** [Event-driven architecture](https://gvarun17.github.io/ai-cloud-30/viz/design/d14-1-event-driven-architecture.html) · [Delivery semantics](https://gvarun17.github.io/ai-cloud-30/viz/design/d14-2-delivery-semantics.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d14-binary-search-trees.html)
 
 ## Tasks
 - [ ] Design concepts: Event-driven architecture; Delivery semantics (explain each aloud in 1 minute)

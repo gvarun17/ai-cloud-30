@@ -23,7 +23,7 @@
 | DSA | Trees: breadth-first search | [open](../DSA/day-13.md) |
 | Project | P1 Bedrock Guardrails and prompt-injection tests | [open](../Projects/P1-rag-platform-aws/labs/day-13.md) |
 
-**Interactive 3D views:** [Queues vs streams](https://gvarun17.github.io/aws-aif-study/viz/design/d13-1-queues-vs-streams.html) · [Pub/sub and fan-out](https://gvarun17.github.io/aws-aif-study/viz/design/d13-2-pub-sub-and-fan-out.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d13-trees-breadth-first-search.html)
+**Interactive 3D views:** [Queues vs streams](https://gvarun17.github.io/ai-cloud-30/viz/design/d13-1-queues-vs-streams.html) · [Pub/sub and fan-out](https://gvarun17.github.io/ai-cloud-30/viz/design/d13-2-pub-sub-and-fan-out.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d13-trees-breadth-first-search.html)
 
 ## Tasks
 - [ ] Design concepts: Queues vs streams; Pub/sub and fan-out (explain each aloud in 1 minute)

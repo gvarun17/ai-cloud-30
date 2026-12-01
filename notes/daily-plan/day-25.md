@@ -23,7 +23,7 @@
 | DSA | Dynamic programming (more patterns) | [open](../DSA/day-25.md) |
 | Project | polish all READMEs and pin the repos | [open](../Projects/portfolio/labs/day-25.md) |
 
-**Interactive 3D views:** [Vector search at scale](https://gvarun17.github.io/aws-aif-study/viz/design/d25-1-vector-search-at-scale.html) · [LLM gateway](https://gvarun17.github.io/aws-aif-study/viz/design/d25-2-llm-gateway.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d25-dynamic-programming-more-patterns.html)
+**Interactive 3D views:** [Vector search at scale](https://gvarun17.github.io/ai-cloud-30/viz/design/d25-1-vector-search-at-scale.html) · [LLM gateway](https://gvarun17.github.io/ai-cloud-30/viz/design/d25-2-llm-gateway.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d25-dynamic-programming-more-patterns.html)
 
 ## Tasks
 - [ ] Design concepts: Vector search at scale; LLM gateway (explain each aloud in 1 minute)

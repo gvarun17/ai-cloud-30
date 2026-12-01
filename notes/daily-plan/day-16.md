@@ -23,7 +23,7 @@
 | DSA | Heaps for scheduling and streams | [open](../DSA/day-16.md) |
 | Project | P3 training pipeline with MLflow | [open](../Projects/P3-azure-mlops/labs/day-16.md) |
 
-**Interactive 3D views:** [Saga pattern](https://gvarun17.github.io/aws-aif-study/viz/design/d16-1-saga-pattern.html) · [Transactional outbox](https://gvarun17.github.io/aws-aif-study/viz/design/d16-2-transactional-outbox.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d16-heaps-for-scheduling-and-streams.html)
+**Interactive 3D views:** [Saga pattern](https://gvarun17.github.io/ai-cloud-30/viz/design/d16-1-saga-pattern.html) · [Transactional outbox](https://gvarun17.github.io/ai-cloud-30/viz/design/d16-2-transactional-outbox.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d16-heaps-for-scheduling-and-streams.html)
 
 ## Tasks
 - [ ] Design concepts: Saga pattern; Transactional outbox (explain each aloud in 1 minute)

@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Bloom filter
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d30-1-bloom-filter.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d30-1-bloom-filter.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d30-1-bloom-filter.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d30-1-bloom-filter.html)
 
 **The problem.** A service checks "does this key exist?" millions of times a second (for example a username, a malicious URL, or whether an SSTable has a key). Most answers are "no", but each check costs a DB or disk read. A Bloom filter answers most "no" cases from a small amount of memory.
 
@@ -40,7 +40,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Write-ahead log (WAL)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d30-2-write-ahead-log-wal.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d30-2-write-ahead-log-wal.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d30-2-write-ahead-log-wal.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d30-2-write-ahead-log-wal.html)
 
 **The problem.** A database changes data pages in memory and writes them to disk later. If the server crashes in between, committed changes would be lost or pages would be half-written. Durability needs a cheaper, safer way to record changes first.
 

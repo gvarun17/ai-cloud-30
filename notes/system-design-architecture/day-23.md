@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Multi-region active-active
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d23-1-multi-region-active-active.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d23-1-multi-region-active-active.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d23-1-multi-region-active-active.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d23-1-multi-region-active-active.html)
 
 **The problem.** One region can fail (rarely, but it happens), and users far from your region have high latency. Active-active runs the full system in two or more regions, all serving traffic at once.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Leader election and consensus
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d23-2-leader-election-and-consensus.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d23-2-leader-election-and-consensus.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d23-2-leader-election-and-consensus.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d23-2-leader-election-and-consensus.html)
 
 **The problem.** Several nodes must agree on one value (who is the leader, what the next log entry is) even when some nodes fail or messages are delayed. If two nodes both believe they are the leader (**split brain**), data is corrupted.
 

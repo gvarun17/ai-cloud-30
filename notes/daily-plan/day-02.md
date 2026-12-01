@@ -23,7 +23,7 @@
 | DSA | Hashing patterns | [open](../DSA/day-02.md) |
 | Project | P1: ECR and RDS Postgres with pgvector | [open](../Projects/P1-rag-platform-aws/labs/day-02.md) |
 
-**Interactive 3D views:** [Load balancing algorithms](https://gvarun17.github.io/aws-aif-study/viz/design/d02-1-load-balancing-algorithms.html) · [Caching strategies](https://gvarun17.github.io/aws-aif-study/viz/design/d02-2-caching-strategies.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d02-hashing-patterns.html)
+**Interactive 3D views:** [Load balancing algorithms](https://gvarun17.github.io/ai-cloud-30/viz/design/d02-1-load-balancing-algorithms.html) · [Caching strategies](https://gvarun17.github.io/ai-cloud-30/viz/design/d02-2-caching-strategies.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d02-hashing-patterns.html)
 
 ## Tasks
 - [ ] Design concepts: Load balancing algorithms; Caching strategies (explain each aloud in 1 minute)

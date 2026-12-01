@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Idempotency
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d09-1-idempotency.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d09-1-idempotency.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d09-1-idempotency.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d09-1-idempotency.html)
 
 **The problem.** Networks fail. A client sends "charge ₹500", the server charges the card, but the response is lost. The client cannot tell whether it worked. If it retries, the customer may pay twice. If it does not, the order may be lost.
 
@@ -37,7 +37,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Retries with exponential backoff and jitter
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html)
 
 **The problem.** Many failures are short: a timeout, a throttle, a pod restart. Retrying helps. But bad retries make outages worse: if 10,000 clients all retry at once, the struggling service gets a spike just as it tries to recover.
 

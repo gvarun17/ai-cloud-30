@@ -23,7 +23,7 @@
 | DSA | Design-style coding: tries and caches | [open](../DSA/day-26.md) |
 | Project | GitHub profile README | [open](../Projects/portfolio/labs/day-26.md) |
 
-**Interactive 3D views:** [Semantic cache and prompt cache](https://gvarun17.github.io/aws-aif-study/viz/design/d26-1-semantic-cache-and-prompt-cache.html) · [Human-in-the-loop agents](https://gvarun17.github.io/aws-aif-study/viz/design/d26-2-human-in-the-loop-agents.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d26-design-style-coding-tries-and-caches.html)
+**Interactive 3D views:** [Semantic cache and prompt cache](https://gvarun17.github.io/ai-cloud-30/viz/design/d26-1-semantic-cache-and-prompt-cache.html) · [Human-in-the-loop agents](https://gvarun17.github.io/ai-cloud-30/viz/design/d26-2-human-in-the-loop-agents.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d26-design-style-coding-tries-and-caches.html)
 
 ## Tasks
 - [ ] Design concepts: Semantic cache and prompt cache; Human-in-the-loop agents (explain each aloud in 1 minute)

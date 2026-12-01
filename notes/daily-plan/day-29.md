@@ -23,7 +23,7 @@
 | DSA | Mock coding round | [open](../DSA/day-29.md) |
 | Project | add certifications to LinkedIn | [open](../Projects/portfolio/labs/day-29.md) |
 
-**Interactive 3D views:** [Cost-aware architecture (unit economics)](https://gvarun17.github.io/aws-aif-study/viz/design/d29-1-cost-aware-architecture-unit-economics.html) · [Data lifecycle and tiering](https://gvarun17.github.io/aws-aif-study/viz/design/d29-2-data-lifecycle-and-tiering.html)
+**Interactive 3D views:** [Cost-aware architecture (unit economics)](https://gvarun17.github.io/ai-cloud-30/viz/design/d29-1-cost-aware-architecture-unit-economics.html) · [Data lifecycle and tiering](https://gvarun17.github.io/ai-cloud-30/viz/design/d29-2-data-lifecycle-and-tiering.html)
 
 ## Tasks
 - [ ] Design concepts: Cost-aware architecture (unit economics); Data lifecycle and tiering (explain each aloud in 1 minute)

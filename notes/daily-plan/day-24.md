@@ -23,7 +23,7 @@
 | DSA | Dynamic programming (1-D) | [open](../DSA/day-24.md) |
 | Project | P2 README, demo video and LinkedIn post | [open](../Projects/P2-sre-copilot/labs/day-24.md) |
 
-**Interactive 3D views:** [Object storage and presigned URLs](https://gvarun17.github.io/aws-aif-study/viz/design/d24-1-object-storage-and-presigned-urls.html) · [Inverted index and search](https://gvarun17.github.io/aws-aif-study/viz/design/d24-2-inverted-index-and-search.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d24-dynamic-programming-1-d.html)
+**Interactive 3D views:** [Object storage and presigned URLs](https://gvarun17.github.io/ai-cloud-30/viz/design/d24-1-object-storage-and-presigned-urls.html) · [Inverted index and search](https://gvarun17.github.io/ai-cloud-30/viz/design/d24-2-inverted-index-and-search.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d24-dynamic-programming-1-d.html)
 
 ## Tasks
 - [ ] Design concepts: Object storage and presigned URLs; Inverted index and search (explain each aloud in 1 minute)

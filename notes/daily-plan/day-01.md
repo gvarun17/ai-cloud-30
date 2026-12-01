@@ -23,7 +23,7 @@
 | DSA | Big-O and arrays + hash maps | [open](../DSA/day-01.md) |
 | Project | P1 setup | [open](../Projects/P1-rag-platform-aws/labs/day-01.md) |
 
-**Interactive 3D views:** [Vertical vs horizontal scaling](https://gvarun17.github.io/aws-aif-study/viz/design/d01-1-vertical-vs-horizontal-scaling.html) · [Stateless services](https://gvarun17.github.io/aws-aif-study/viz/design/d01-2-stateless-services.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d01-big-o-and-arrays-hash-maps.html)
+**Interactive 3D views:** [Vertical vs horizontal scaling](https://gvarun17.github.io/ai-cloud-30/viz/design/d01-1-vertical-vs-horizontal-scaling.html) · [Stateless services](https://gvarun17.github.io/ai-cloud-30/viz/design/d01-2-stateless-services.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d01-big-o-and-arrays-hash-maps.html)
 
 ## Tasks
 - [ ] Design concepts: Vertical vs horizontal scaling; Stateless services (explain each aloud in 1 minute)

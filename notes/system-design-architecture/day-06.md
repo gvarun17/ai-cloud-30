@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Zero-trust networking
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d06-1-zero-trust-networking.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d06-1-zero-trust-networking.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d06-1-zero-trust-networking.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d06-1-zero-trust-networking.html)
 
 **The problem.** The old model trusts anything inside the network ("castle and moat"). One compromised laptop or pod can then reach every database. Zero trust says: the network location gives no trust; every request must prove who it is and be allowed.
 
@@ -37,7 +37,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Defense in depth
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d06-2-defense-in-depth.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d06-2-defense-in-depth.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d06-2-defense-in-depth.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d06-2-defense-in-depth.html)
 
 **The problem.** Every security control fails sometimes: a WAF rule is missed, a security group is too open, a key leaks. If one control is all that protects your data, one mistake becomes a breach.
 

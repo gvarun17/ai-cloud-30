@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Distributed tracing and correlation IDs
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d27-1-distributed-tracing-and-correlation-ids.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d27-1-distributed-tracing-and-correlation-ids.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d27-1-distributed-tracing-and-correlation-ids.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d27-1-distributed-tracing-and-correlation-ids.html)
 
 **The problem.** A checkout request passes through a gateway, 6 services, a queue and 2 databases. It takes 3 s. Each service's logs look normal. Which hop is slow? Without a way to follow one request across services, debugging is guesswork.
 
@@ -38,7 +38,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Chaos engineering
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d27-2-chaos-engineering.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d27-2-chaos-engineering.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d27-2-chaos-engineering.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d27-2-chaos-engineering.html)
 
 **The problem.** Your design says "survives an AZ failure", but nobody has tested it. Real outages reveal hidden dependencies (a single NAT gateway, a hard-coded endpoint, retries that are too aggressive). Chaos engineering finds these weaknesses on purpose, at a time you choose.
 

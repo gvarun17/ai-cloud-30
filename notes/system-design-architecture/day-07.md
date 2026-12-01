@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Telemetry pipeline
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d07-1-telemetry-pipeline.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d07-1-telemetry-pipeline.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d07-1-telemetry-pipeline.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d07-1-telemetry-pipeline.html)
 
 **The problem.** Every service sends metrics, logs and traces straight to a vendor with its own agent. Changing vendors means changing every service, costs grow without control, and debug logs flood the bill.
 
@@ -36,7 +36,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Backpressure
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d07-2-backpressure.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d07-2-backpressure.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d07-2-backpressure.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d07-2-backpressure.html)
 
 **The problem.** A producer sends 1,000 messages/s, and the consumer can handle only 600/s because a dependency is slow. Without control, the queue or memory grows until something crashes, latency climbs for everyone, and recovery takes hours.
 

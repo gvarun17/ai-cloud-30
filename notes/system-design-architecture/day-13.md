@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Queues vs streams
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d13-1-queues-vs-streams.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d13-1-queues-vs-streams.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d13-1-queues-vs-streams.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d13-1-queues-vs-streams.html)
 
 **The problem.** Services need to pass work or events to each other without calling directly. Two main tools exist, and they behave differently: **queues** and **streams**.
 
@@ -42,7 +42,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Pub/sub and fan-out
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d13-2-pub-sub-and-fan-out.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d13-2-pub-sub-and-fan-out.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d13-2-pub-sub-and-fan-out.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d13-2-pub-sub-and-fan-out.html)
 
 **The problem.** The orders service must tell email, inventory and analytics that an order was placed. If it calls all three directly, it slows down, it fails when any of them is down, and it must change each time a new consumer is added.
 

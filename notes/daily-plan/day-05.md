@@ -23,7 +23,7 @@
 | DSA | Sliding window | [open](../DSA/day-05.md) |
 | Project | P1 GitHub Actions pipeline with OIDC | [open](../Projects/P1-rag-platform-aws/labs/day-05.md) |
 
-**Interactive 3D views:** [Service discovery](https://gvarun17.github.io/aws-aif-study/viz/design/d05-1-service-discovery.html) · [Reconciliation loops (self-healing)](https://gvarun17.github.io/aws-aif-study/viz/design/d05-2-reconciliation-loops-self-healing.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d05-sliding-window.html)
+**Interactive 3D views:** [Service discovery](https://gvarun17.github.io/ai-cloud-30/viz/design/d05-1-service-discovery.html) · [Reconciliation loops (self-healing)](https://gvarun17.github.io/ai-cloud-30/viz/design/d05-2-reconciliation-loops-self-healing.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d05-sliding-window.html)
 
 ## Tasks
 - [ ] Design concepts: Service discovery; Reconciliation loops (self-healing) (explain each aloud in 1 minute)

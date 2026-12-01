@@ -9,7 +9,7 @@ LC = "https://leetcode.com/problems/"
 # Interactive pages. Change REPO after a rename, then run:
 #   python3 scripts/build_viz.py && python3 scripts/update_issues.py --repo <owner/repo>
 # (then search-and-replace the old repo name in notes/ — the links there are plain text)
-REPO = "gvarun17/aws-aif-study"
+REPO = "gvarun17/ai-cloud-30"
 PAGES_BASE = f"https://{REPO.split('/')[0]}.github.io/{REPO.split('/')[1]}/viz/"
 MIRROR_BASE = f"https://raw.githack.com/{REPO}/main/viz/"
 

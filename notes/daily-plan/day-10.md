@@ -23,7 +23,7 @@
 | DSA | Linked lists (light day before the exam) | [open](../DSA/day-10.md) |
 | Project | P1 /ask endpoint with RAG and citations | [open](../Projects/P1-rag-platform-aws/labs/day-10.md) |
 
-**Interactive 3D views:** [Database indexes: B-tree vs LSM-tree](https://gvarun17.github.io/aws-aif-study/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html) · [Read replicas and replication lag](https://gvarun17.github.io/aws-aif-study/viz/design/d10-2-read-replicas-and-replication-lag.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d10-linked-lists-light-day-before-the-exam.html)
+**Interactive 3D views:** [Database indexes: B-tree vs LSM-tree](https://gvarun17.github.io/ai-cloud-30/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html) · [Read replicas and replication lag](https://gvarun17.github.io/ai-cloud-30/viz/design/d10-2-read-replicas-and-replication-lag.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d10-linked-lists-light-day-before-the-exam.html)
 
 ## Tasks
 - [ ] Design concepts: Database indexes: B-tree vs LSM-tree; Read replicas and replication lag (explain each aloud in 1 minute)

@@ -23,7 +23,7 @@
 | DSA | Intervals | [open](../DSA/day-23.md) |
 | Project | P2 evals, traces and test scenarios | [open](../Projects/P2-sre-copilot/labs/day-23.md) |
 
-**Interactive 3D views:** [Multi-region active-active](https://gvarun17.github.io/aws-aif-study/viz/design/d23-1-multi-region-active-active.html) · [Leader election and consensus](https://gvarun17.github.io/aws-aif-study/viz/design/d23-2-leader-election-and-consensus.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d23-intervals.html)
+**Interactive 3D views:** [Multi-region active-active](https://gvarun17.github.io/ai-cloud-30/viz/design/d23-1-multi-region-active-active.html) · [Leader election and consensus](https://gvarun17.github.io/ai-cloud-30/viz/design/d23-2-leader-election-and-consensus.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d23-intervals.html)
 
 ## Tasks
 - [ ] Design concepts: Multi-region active-active; Leader election and consensus (explain each aloud in 1 minute)

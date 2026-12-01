@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Semantic cache and prompt cache
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d26-1-semantic-cache-and-prompt-cache.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d26-1-semantic-cache-and-prompt-cache.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d26-1-semantic-cache-and-prompt-cache.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d26-1-semantic-cache-and-prompt-cache.html)
 
 **The problem.** Many users ask the same or very similar questions ("how do I reset my password?"). Each LLM call costs money and takes 1–3 s. Long system prompts are resent on every call. Caching can cut cost and latency a lot — if it is safe.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Human-in-the-loop agents
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d26-2-human-in-the-loop-agents.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d26-2-human-in-the-loop-agents.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d26-2-human-in-the-loop-agents.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d26-2-human-in-the-loop-agents.html)
 
 **The problem.** An agent that can only read is safe but limited. An agent that can also act (delete instances, refund money, send emails) can cause real damage if it misunderstands, hallucinates, or is manipulated by prompt injection. You need human control at the right points without making the agent useless.
 

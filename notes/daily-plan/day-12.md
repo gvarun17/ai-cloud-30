@@ -23,7 +23,7 @@
 | DSA | Trees: depth-first search | [open](../DSA/day-12.md) |
 | Project | P1 golden set and evals in CI | [open](../Projects/P1-rag-platform-aws/labs/day-12.md) |
 
-**Interactive 3D views:** [CAP and PACELC](https://gvarun17.github.io/aws-aif-study/viz/design/d12-1-cap-and-pacelc.html) · [Consistency models](https://gvarun17.github.io/aws-aif-study/viz/design/d12-2-consistency-models.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d12-trees-depth-first-search.html)
+**Interactive 3D views:** [CAP and PACELC](https://gvarun17.github.io/ai-cloud-30/viz/design/d12-1-cap-and-pacelc.html) · [Consistency models](https://gvarun17.github.io/ai-cloud-30/viz/design/d12-2-consistency-models.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d12-trees-depth-first-search.html)
 
 ## Tasks
 - [ ] Design concepts: CAP and PACELC; Consistency models (explain each aloud in 1 minute)

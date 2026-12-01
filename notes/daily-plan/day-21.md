@@ -22,7 +22,7 @@
 | DSA | Union-Find (disjoint set) | [open](../DSA/day-21.md) |
 | Project | P2 MCP server + agent loop limits | [open](../Projects/P2-sre-copilot/labs/day-21.md) |
 
-**Interactive 3D views:** [Multi-tenancy models](https://gvarun17.github.io/aws-aif-study/viz/design/d21-1-multi-tenancy-models.html) · [Cell-based architecture](https://gvarun17.github.io/aws-aif-study/viz/design/d21-2-cell-based-architecture.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d21-union-find-disjoint-set.html)
+**Interactive 3D views:** [Multi-tenancy models](https://gvarun17.github.io/ai-cloud-30/viz/design/d21-1-multi-tenancy-models.html) · [Cell-based architecture](https://gvarun17.github.io/ai-cloud-30/viz/design/d21-2-cell-based-architecture.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d21-union-find-disjoint-set.html)
 
 ## Tasks
 - [ ] Design concepts: Multi-tenancy models; Cell-based architecture (explain each aloud in 1 minute)

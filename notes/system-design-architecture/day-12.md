@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. CAP and PACELC
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d12-1-cap-and-pacelc.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d12-1-cap-and-pacelc.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d12-1-cap-and-pacelc.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d12-1-cap-and-pacelc.html)
 
 **The problem.** Data is copied across nodes or regions. The network between them can fail (a **partition**). During that time, a node cannot know the latest value from the other side. It must choose: refuse the request (stay consistent) or answer with possibly old data (stay available).
 
@@ -36,7 +36,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Consistency models
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d12-2-consistency-models.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d12-2-consistency-models.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d12-2-consistency-models.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d12-2-consistency-models.html)
 
 **The problem.** "Consistent" means different things. Choosing the right model gives correct behavior where it matters and speed elsewhere. Interviewers want to see that you can name the model a feature needs.
 

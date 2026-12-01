@@ -23,7 +23,7 @@
 | DSA | Backtracking | [open](../DSA/day-22.md) |
 | Project | P2 on EKS with Helm and CI/CD | [open](../Projects/P2-sre-copilot/labs/day-22.md) |
 
-**Interactive 3D views:** [Back-of-envelope estimation](https://gvarun17.github.io/aws-aif-study/viz/design/d22-1-back-of-envelope-estimation.html) · [Data modeling from access patterns](https://gvarun17.github.io/aws-aif-study/viz/design/d22-2-data-modeling-from-access-patterns.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d22-backtracking.html)
+**Interactive 3D views:** [Back-of-envelope estimation](https://gvarun17.github.io/ai-cloud-30/viz/design/d22-1-back-of-envelope-estimation.html) · [Data modeling from access patterns](https://gvarun17.github.io/ai-cloud-30/viz/design/d22-2-data-modeling-from-access-patterns.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d22-backtracking.html)
 
 ## Tasks
 - [ ] Design concepts: Back-of-envelope estimation; Data modeling from access patterns (explain each aloud in 1 minute)

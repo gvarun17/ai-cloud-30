@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Rate limiting algorithms
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d19-1-rate-limiting-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d19-1-rate-limiting-algorithms.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d19-1-rate-limiting-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d19-1-rate-limiting-algorithms.html)
 
 **The problem.** One client sends 5,000 requests a second (a bug, a scraper, or an attack) and uses all your capacity. You need a per-client limit that allows normal bursts but blocks abuse.
 
@@ -40,7 +40,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Load shedding and graceful degradation
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d19-2-load-shedding-and-graceful-degradation.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d19-2-load-shedding-and-graceful-degradation.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d19-2-load-shedding-and-graceful-degradation.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d19-2-load-shedding-and-graceful-degradation.html)
 
 **The problem.** A sale starts and traffic is 3× normal. If you try to serve everything, every request slows down, timeouts spread, and you serve nothing well. It is better to serve the most important requests fully and turn off the rest.
 

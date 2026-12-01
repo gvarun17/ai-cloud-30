@@ -23,7 +23,7 @@
 | DSA | Graphs: topological sort and multi-source BFS | [open](../DSA/day-20.md) |
 | Project | P2 real tools for Kubernetes and CloudWatch | [open](../Projects/P2-sre-copilot/labs/day-20.md) |
 
-**Interactive 3D views:** [Strangler fig migration](https://gvarun17.github.io/aws-aif-study/viz/design/d20-1-strangler-fig-migration.html) · [Sidecar and service mesh](https://gvarun17.github.io/aws-aif-study/viz/design/d20-2-sidecar-and-service-mesh.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html)
+**Interactive 3D views:** [Strangler fig migration](https://gvarun17.github.io/ai-cloud-30/viz/design/d20-1-strangler-fig-migration.html) · [Sidecar and service mesh](https://gvarun17.github.io/ai-cloud-30/viz/design/d20-2-sidecar-and-service-mesh.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d20-graphs-topological-sort-and-multi-source-bfs.html)
 
 ## Tasks
 - [ ] Design concepts: Strangler fig migration; Sidecar and service mesh (explain each aloud in 1 minute)

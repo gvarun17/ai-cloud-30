@@ -23,7 +23,7 @@
 | DSA | Exam day — one warm-up only (optional) | [open](../DSA/day-18.md) |
 | Project | P3 README and demo (light) | [open](../Projects/P3-azure-mlops/labs/day-18.md) |
 
-**Interactive 3D views:** [Circuit breaker](https://gvarun17.github.io/aws-aif-study/viz/design/d18-1-circuit-breaker.html) · [Bulkhead](https://gvarun17.github.io/aws-aif-study/viz/design/d18-2-bulkhead.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d18-exam-day-one-warm-up-only-optional.html)
+**Interactive 3D views:** [Circuit breaker](https://gvarun17.github.io/ai-cloud-30/viz/design/d18-1-circuit-breaker.html) · [Bulkhead](https://gvarun17.github.io/ai-cloud-30/viz/design/d18-2-bulkhead.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d18-exam-day-one-warm-up-only-optional.html)
 
 ## Tasks
 - [ ] Design concepts: Circuit breaker; Bulkhead (explain each aloud in 1 minute)

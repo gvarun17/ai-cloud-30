@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Database indexes: B-tree vs LSM-tree
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d10-1-database-indexes-b-tree-vs-lsm-tree.html)
 
 **The problem.** A table has 50 million rows. `SELECT * FROM users WHERE email = ?` reads every row (a full scan) and takes seconds. Indexes let the database find rows without scanning everything.
 
@@ -44,7 +44,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Read replicas and replication lag
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d10-2-read-replicas-and-replication-lag.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d10-2-read-replicas-and-replication-lag.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d10-2-read-replicas-and-replication-lag.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d10-2-read-replicas-and-replication-lag.html)
 
 **The problem.** One database server handles all reads and writes. Reads are 90% of the load and the CPU is full. You can add **read replicas**: copies that serve reads.
 

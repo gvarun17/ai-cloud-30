@@ -23,7 +23,7 @@
 | DSA | Graphs: BFS and DFS on grids | [open](../DSA/day-19.md) |
 | Project | P2 SRE Copilot: design + LangGraph skeleton | [open](../Projects/P2-sre-copilot/labs/day-19.md) |
 
-**Interactive 3D views:** [Rate limiting algorithms](https://gvarun17.github.io/aws-aif-study/viz/design/d19-1-rate-limiting-algorithms.html) · [Load shedding and graceful degradation](https://gvarun17.github.io/aws-aif-study/viz/design/d19-2-load-shedding-and-graceful-degradation.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html)
+**Interactive 3D views:** [Rate limiting algorithms](https://gvarun17.github.io/ai-cloud-30/viz/design/d19-1-rate-limiting-algorithms.html) · [Load shedding and graceful degradation](https://gvarun17.github.io/ai-cloud-30/viz/design/d19-2-load-shedding-and-graceful-degradation.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d19-graphs-bfs-and-dfs-on-grids.html)
 
 ## Tasks
 - [ ] Design concepts: Rate limiting algorithms; Load shedding and graceful degradation (explain each aloud in 1 minute)

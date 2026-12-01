@@ -23,7 +23,7 @@
 | DSA | Exam day — one warm-up only (optional) | [open](../DSA/day-11.md) |
 | Project | P1 hybrid search and a reranker (light) | [open](../Projects/P1-rag-platform-aws/labs/day-11.md) |
 
-**Interactive 3D views:** [Sharding (partitioning)](https://gvarun17.github.io/aws-aif-study/viz/design/d11-1-sharding-partitioning.html) · [Consistent hashing](https://gvarun17.github.io/aws-aif-study/viz/design/d11-2-consistent-hashing.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d11-exam-day-one-warm-up-only-optional.html)
+**Interactive 3D views:** [Sharding (partitioning)](https://gvarun17.github.io/ai-cloud-30/viz/design/d11-1-sharding-partitioning.html) · [Consistent hashing](https://gvarun17.github.io/ai-cloud-30/viz/design/d11-2-consistent-hashing.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d11-exam-day-one-warm-up-only-optional.html)
 
 ## Tasks
 - [ ] Design concepts: Sharding (partitioning); Consistent hashing (explain each aloud in 1 minute)

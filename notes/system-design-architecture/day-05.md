@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Service discovery
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d05-1-service-discovery.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d05-1-service-discovery.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d05-1-service-discovery.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d05-1-service-discovery.html)
 
 **The problem.** Service A must call service B. B runs as many instances whose IP addresses change on every deploy, scale event or failure. A cannot hard-code IPs.
 
@@ -37,7 +37,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Reconciliation loops (self-healing)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d05-2-reconciliation-loops-self-healing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d05-2-reconciliation-loops-self-healing.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d05-2-reconciliation-loops-self-healing.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d05-2-reconciliation-loops-self-healing.html)
 
 **The problem.** Scripts that "create 3 servers" run once. When a server dies at 3 a.m., nothing brings it back. You want systems that repair themselves.
 

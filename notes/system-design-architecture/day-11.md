@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Sharding (partitioning)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d11-1-sharding-partitioning.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d11-1-sharding-partitioning.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d11-1-sharding-partitioning.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d11-1-sharding-partitioning.html)
 
 **The problem.** One database cannot hold the data or take the write rate (for example 2 TB and 50,000 writes/s). Replicas do not help with writes. You split the data across many databases: **sharding** (horizontal partitioning).
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Consistent hashing
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d11-2-consistent-hashing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d11-2-consistent-hashing.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d11-2-consistent-hashing.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d11-2-consistent-hashing.html)
 
 **The problem.** You have 4 cache servers and use `server = hash(key) % 4`. You add a 5th server, and now `hash(key) % 5` sends almost **every** key to a different server. The cache hit rate drops to ~0% and the database is overloaded.
 

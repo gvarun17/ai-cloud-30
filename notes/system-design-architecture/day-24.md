@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Object storage and presigned URLs
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d24-1-object-storage-and-presigned-urls.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d24-1-object-storage-and-presigned-urls.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d24-1-object-storage-and-presigned-urls.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d24-1-object-storage-and-presigned-urls.html)
 
 **The problem.** Users upload large files (videos, PDFs). If the files go through your API servers, the servers spend CPU, memory and bandwidth just moving bytes; request timeouts and API Gateway's 10 MB payload limit get in the way.
 
@@ -35,7 +35,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Inverted index and search
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d24-2-inverted-index-and-search.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d24-2-inverted-index-and-search.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d24-2-inverted-index-and-search.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d24-2-inverted-index-and-search.html)
 
 **The problem.** "Find all tickets that mention 'timeout error'." A SQL `LIKE '%timeout%'` scans every row and cannot rank results by relevance. Search engines use an **inverted index**.
 

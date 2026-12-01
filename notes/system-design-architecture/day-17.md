@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. CQRS
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d17-1-cqrs.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d17-1-cqrs.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d17-1-cqrs.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d17-1-cqrs.html)
 
 **The problem.** One data model must serve two very different jobs: writes that enforce business rules (normalized, transactional) and reads that need fast, flexible queries (search, filters, dashboards, denormalized views). One model does both badly.
 
@@ -37,7 +37,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Event sourcing
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d17-2-event-sourcing.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d17-2-event-sourcing.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d17-2-event-sourcing.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d17-2-event-sourcing.html)
 
 **The problem.** A normal table stores only the current state: balance = 120. You cannot tell how it got there, audit every change, or answer "what was the balance on 3 March?" without separate audit tables that may drift.
 

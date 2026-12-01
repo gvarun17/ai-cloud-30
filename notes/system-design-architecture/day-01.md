@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Vertical vs horizontal scaling
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d01-1-vertical-vs-horizontal-scaling.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d01-1-vertical-vs-horizontal-scaling.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d01-1-vertical-vs-horizontal-scaling.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d01-1-vertical-vs-horizontal-scaling.html)
 
 **The problem.** Your app runs on one server. Traffic grows, CPU reaches 90%, and response times go up. You must add capacity. There are only two ways: make the machine bigger, or add more machines.
 
@@ -36,7 +36,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Stateless services
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d01-2-stateless-services.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d01-2-stateless-services.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d01-2-stateless-services.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d01-2-stateless-services.html)
 
 **The problem.** A user logs in and the server keeps their session in memory. The next request goes to another server, which knows nothing about the session, so the user is logged out. When a server dies, all of its sessions are lost. You cannot scale out or replace servers freely.
 

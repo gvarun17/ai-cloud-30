@@ -23,7 +23,7 @@
 | DSA | Heaps (light day before the exam) | [open](../DSA/day-17.md) |
 | Project | P3 managed online endpoint, blue/green, drift monitoring | [open](../Projects/P3-azure-mlops/labs/day-17.md) |
 
-**Interactive 3D views:** [CQRS](https://gvarun17.github.io/aws-aif-study/viz/design/d17-1-cqrs.html) · [Event sourcing](https://gvarun17.github.io/aws-aif-study/viz/design/d17-2-event-sourcing.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d17-heaps-light-day-before-the-exam.html)
+**Interactive 3D views:** [CQRS](https://gvarun17.github.io/ai-cloud-30/viz/design/d17-1-cqrs.html) · [Event sourcing](https://gvarun17.github.io/ai-cloud-30/viz/design/d17-2-event-sourcing.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d17-heaps-light-day-before-the-exam.html)
 
 ## Tasks
 - [ ] Design concepts: CQRS; Event sourcing (explain each aloud in 1 minute)

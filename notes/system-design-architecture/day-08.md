@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Latency numbers to know
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d08-1-latency-numbers-to-know.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d08-1-latency-numbers-to-know.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d08-1-latency-numbers-to-know.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d08-1-latency-numbers-to-know.html)
 
 **The problem.** In a design interview you must judge quickly whether a design can meet a latency target. You need rough numbers for how long things take.
 
@@ -49,7 +49,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Throughput, latency and Little's law
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d08-2-throughput-latency-and-little-s-law.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d08-2-throughput-latency-and-little-s-law.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d08-2-throughput-latency-and-little-s-law.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d08-2-throughput-latency-and-little-s-law.html)
 
 **The problem.** How many servers, threads or DB connections do you need? Throughput (requests per second) and latency (time per request) are linked, and Little's law gives the link.
 

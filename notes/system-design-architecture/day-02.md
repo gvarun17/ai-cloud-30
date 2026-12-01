@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Load balancing algorithms
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d02-1-load-balancing-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d02-1-load-balancing-algorithms.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d02-1-load-balancing-algorithms.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d02-1-load-balancing-algorithms.html)
 
 **The problem.** You have several servers behind a load balancer. How does the load balancer choose a server for each request? A bad choice overloads one server while others sit idle.
 
@@ -38,7 +38,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Caching strategies
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d02-2-caching-strategies.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d02-2-caching-strategies.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d02-2-caching-strategies.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d02-2-caching-strategies.html)
 
 **The problem.** The database answers a product lookup in 20 ms and can take 3,000 reads a second. Traffic is 30,000 reads a second, and 80% of reads hit the same 1,000 products. You want most reads served from memory.
 

@@ -23,7 +23,7 @@
 | DSA | Practical coding for DevOps/platform rounds | [open](../DSA/day-27.md) |
 | Project | resume bullets with real numbers | [open](../Projects/portfolio/labs/day-27.md) |
 
-**Interactive 3D views:** [Distributed tracing and correlation IDs](https://gvarun17.github.io/aws-aif-study/viz/design/d27-1-distributed-tracing-and-correlation-ids.html) · [Chaos engineering](https://gvarun17.github.io/aws-aif-study/viz/design/d27-2-chaos-engineering.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html)
+**Interactive 3D views:** [Distributed tracing and correlation IDs](https://gvarun17.github.io/ai-cloud-30/viz/design/d27-1-distributed-tracing-and-correlation-ids.html) · [Chaos engineering](https://gvarun17.github.io/ai-cloud-30/viz/design/d27-2-chaos-engineering.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d27-practical-coding-for-devops-platform-rounds.html)
 
 ## Tasks
 - [ ] Design concepts: Distributed tracing and correlation IDs; Chaos engineering (explain each aloud in 1 minute)

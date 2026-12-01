@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Immutable infrastructure
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d04-1-immutable-infrastructure.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d04-1-immutable-infrastructure.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d04-1-immutable-infrastructure.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d04-1-immutable-infrastructure.html)
 
 **The problem.** Over months, engineers SSH into servers to patch packages and edit config. Now no two servers are the same. A bug appears on only one server, nobody knows why, and nobody can rebuild it.
 
@@ -38,7 +38,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Infrastructure as Code and GitOps
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d04-2-infrastructure-as-code-and-gitops.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d04-2-infrastructure-as-code-and-gitops.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d04-2-infrastructure-as-code-and-gitops.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d04-2-infrastructure-as-code-and-gitops.html)
 
 **The problem.** Infrastructure was built by clicking in the console. Nobody knows exactly what exists, a second environment cannot be made the same, and a bad change cannot be reviewed or reverted.
 

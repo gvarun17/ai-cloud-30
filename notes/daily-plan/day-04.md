@@ -23,7 +23,7 @@
 | DSA | Two pointers | [open](../DSA/day-04.md) |
 | Project | P1 on ECS Fargate behind an ALB | [open](../Projects/P1-rag-platform-aws/labs/day-04.md) |
 
-**Interactive 3D views:** [Immutable infrastructure](https://gvarun17.github.io/aws-aif-study/viz/design/d04-1-immutable-infrastructure.html) · [Infrastructure as Code and GitOps](https://gvarun17.github.io/aws-aif-study/viz/design/d04-2-infrastructure-as-code-and-gitops.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d04-two-pointers.html)
+**Interactive 3D views:** [Immutable infrastructure](https://gvarun17.github.io/ai-cloud-30/viz/design/d04-1-immutable-infrastructure.html) · [Infrastructure as Code and GitOps](https://gvarun17.github.io/ai-cloud-30/viz/design/d04-2-infrastructure-as-code-and-gitops.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d04-two-pointers.html)
 
 ## Tasks
 - [ ] Design concepts: Immutable infrastructure; Infrastructure as Code and GitOps (explain each aloud in 1 minute)

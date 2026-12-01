@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Back-of-envelope estimation
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d22-1-back-of-envelope-estimation.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d22-1-back-of-envelope-estimation.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d22-1-back-of-envelope-estimation.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d22-1-back-of-envelope-estimation.html)
 
 **The problem.** In a design interview you must size the system before you choose parts: how many servers, how much storage, can one database handle it? Interviewers expect quick, rounded estimates, not exact math.
 
@@ -42,7 +42,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Data modeling from access patterns
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d22-2-data-modeling-from-access-patterns.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d22-2-data-modeling-from-access-patterns.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d22-2-data-modeling-from-access-patterns.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d22-2-data-modeling-from-access-patterns.html)
 
 **The problem.** Teams pick a database first ("we use Postgres" or "we use DynamoDB") and fit the data later. The right model comes from **how the data is read and written**.
 

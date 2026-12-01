@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Cost-aware architecture (unit economics)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d29-1-cost-aware-architecture-unit-economics.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d29-1-cost-aware-architecture-unit-economics.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d29-1-cost-aware-architecture-unit-economics.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d29-1-cost-aware-architecture-unit-economics.html)
 
 **The problem.** "The AWS bill is ₹12 lakh a month" tells you nothing about whether the system is efficient. If traffic doubled and cost rose only 20%, that is good. Unit economics measures **cost per unit of business value** and makes cost a design input.
 
@@ -39,7 +39,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. Data lifecycle and tiering
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d29-2-data-lifecycle-and-tiering.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d29-2-data-lifecycle-and-tiering.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d29-2-data-lifecycle-and-tiering.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d29-2-data-lifecycle-and-tiering.html)
 
 **The problem.** Logs, backups, documents and data lakes grow forever. Storing everything on the fastest tier is expensive, and keeping data longer than needed is also a compliance risk. Data lifecycle management puts each piece of data on the right tier for the right time, and deletes it on schedule.
 

@@ -22,7 +22,7 @@
 | DSA | Monotonic stack + weekly review | [open](../DSA/day-07.md) |
 | Project | P1 README v0 | [open](../Projects/P1-rag-platform-aws/labs/day-07.md) |
 
-**Interactive 3D views:** [Telemetry pipeline](https://gvarun17.github.io/aws-aif-study/viz/design/d07-1-telemetry-pipeline.html) · [Backpressure](https://gvarun17.github.io/aws-aif-study/viz/design/d07-2-backpressure.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d07-monotonic-stack-weekly-review.html)
+**Interactive 3D views:** [Telemetry pipeline](https://gvarun17.github.io/ai-cloud-30/viz/design/d07-1-telemetry-pipeline.html) · [Backpressure](https://gvarun17.github.io/ai-cloud-30/viz/design/d07-2-backpressure.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d07-monotonic-stack-weekly-review.html)
 
 ## Tasks
 - [ ] Design concepts: Telemetry pipeline; Backpressure (explain each aloud in 1 minute)

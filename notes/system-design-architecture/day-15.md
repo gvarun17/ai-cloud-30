@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Microservices vs modular monolith
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d15-1-microservices-vs-modular-monolith.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d15-1-microservices-vs-modular-monolith.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d15-1-microservices-vs-modular-monolith.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d15-1-microservices-vs-modular-monolith.html)
 
 **The problem.** Teams argue "monolith or microservices?" as if one were always right. The real question: how do you keep code modular, and when is it worth paying the cost of a network boundary?
 
@@ -40,7 +40,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 2. API gateway and backend-for-frontend (BFF)
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d15-2-api-gateway-and-backend-for-frontend-bff.html)
 
 **The problem.** Web and mobile clients call 15 microservices. Each service re-implements auth, rate limits and logging, clients make many round trips, and you cannot change internal services without breaking clients.
 

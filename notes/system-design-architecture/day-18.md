@@ -6,7 +6,7 @@ Study these in the 20:00 block (about 20 minutes). Explain each one aloud in 1 m
 
 ## 1. Circuit breaker
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d18-1-circuit-breaker.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d18-1-circuit-breaker.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d18-1-circuit-breaker.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d18-1-circuit-breaker.html)
 
 **The problem.** The recommendations service is slow (5 s timeouts). The shop page keeps calling it, every page waits 5 s, threads pile up, and the whole site goes down because of a non-critical feature. Retrying makes it worse.
 
@@ -35,7 +35,7 @@ A **circuit breaker** wraps calls to a dependency and has three states:
 
 ## 2. Bulkhead
 
-**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/aws-aif-study/viz/design/d18-2-bulkhead.html) · [mirror](https://raw.githack.com/gvarun17/aws-aif-study/main/viz/design/d18-2-bulkhead.html)
+**Interactive:** [open the interactive 3D view](https://gvarun17.github.io/ai-cloud-30/viz/design/d18-2-bulkhead.html) · [mirror](https://raw.githack.com/gvarun17/ai-cloud-30/main/viz/design/d18-2-bulkhead.html)
 
 **The problem.** One API calls payments and search using a single shared pool of 100 threads. The payment provider hangs; within seconds all 100 threads are waiting on payments, and search requests — which are healthy — cannot get a thread. One slow dependency takes down everything.
 

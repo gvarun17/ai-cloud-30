@@ -23,7 +23,7 @@
 | DSA | Linked lists | [open](../DSA/day-09.md) |
 | Project | P1 ingestion job: S3 → chunk → embed → pgvector | [open](../Projects/P1-rag-platform-aws/labs/day-09.md) |
 
-**Interactive 3D views:** [Idempotency](https://gvarun17.github.io/aws-aif-study/viz/design/d09-1-idempotency.html) · [Retries with exponential backoff and jitter](https://gvarun17.github.io/aws-aif-study/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html) · [DSA](https://gvarun17.github.io/aws-aif-study/viz/dsa/d09-linked-lists.html)
+**Interactive 3D views:** [Idempotency](https://gvarun17.github.io/ai-cloud-30/viz/design/d09-1-idempotency.html) · [Retries with exponential backoff and jitter](https://gvarun17.github.io/ai-cloud-30/viz/design/d09-2-retries-with-exponential-backoff-and-jitter.html) · [DSA](https://gvarun17.github.io/ai-cloud-30/viz/dsa/d09-linked-lists.html)
 
 ## Tasks
 - [ ] Design concepts: Idempotency; Retries with exponential backoff and jitter (explain each aloud in 1 minute)
