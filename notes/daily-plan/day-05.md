@@ -1,15 +1,15 @@
-# Day 05 — Fri 4 Dec — Kubernetes · AIF-C01 Domain 3 (part 2) · P1 CI/CD with OIDC
+# Day 05 — Fri 4 Dec — Kubernetes · AIF-C01 sprint Day 4 (Exam B) · P1 CI/CD with OIDC
 
 > Week 1: Cloud core + platform · AIF-C01 exam in 6 days
 
 ## Time blocks
 | Time | Block |
 | --- | --- |
-| 07:00–09:00 | Certification: AIF-C01 Domain 3 (part 2) |
+| 06:30–09:00 | Certification: redo Exam A misses + Practice Exam B (90 min) |
 | 09:30–12:30 | Interview prep: Kubernetes |
 | 13:30–16:00 | Project: P1 GitHub Actions pipeline |
 | 16:30–17:30 | DSA practice + questions aloud |
-| 20:00–20:30 | Review wrong answers |
+| 19:30–22:00 | Certification: Exam B review, rapid-fire drill, final cheat sheet |
 
 ---
 
@@ -18,7 +18,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | Kubernetes | [open](../Interview-prep/day-05.md) |
-| Certification (AIF-C01) | AIF-C01 Domain 3 (part 2): model choice, Bedrock vs SageMaker, cost | [open](../Certifications/AIF-C01/day-05.md) |
+| Certification (AIF-C01) | Sprint Day 4: Practice Exam B + final drills | [open](../Certifications/AIF-C01/day-4.md) |
 | System design and architecture | Service discovery · Reconciliation loops (self-healing) | [open](../system-design-architecture/day-05.md) |
 | DSA | Sliding window | [open](../DSA/day-05.md) |
 | Project | P1 GitHub Actions pipeline with OIDC | [open](../Projects/P1-rag-platform-aws/labs/day-05.md) |
@@ -32,8 +32,10 @@
 - [ ] Learn the troubleshooting playbook table
 - [ ] Answer the 6 interview questions aloud
 - [ ] Mini-lab: break and fix a Deployment on kind; cause an OOMKilled
-- [ ] AIF-C01: Bedrock vs SageMaker table; Bedrock pricing options; model choice rules
-- [ ] Answer the 5 self-check questions
+- [ ] AIF-C01: redo the Exam A misses without notes
+- [ ] AIF-C01 Practice Exam B (65 questions, 90 minutes), score ≥ 80%
+- [ ] AIF-C01: rapid-fire look-alike drill (30 in under 4 minutes) + lowest-domain drill set
+- [ ] AIF-C01: read the final cheat sheet and the exam-day plan
 - [ ] P1: GitHub OIDC provider and deploy role in Terraform
 - [ ] P1: CI workflow (tests, build, Trivy scan, push, deploy)
 - [ ] P1: a push to main deploys a new image to ECS

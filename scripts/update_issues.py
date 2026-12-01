@@ -29,7 +29,8 @@ def main():
     for f in sorted(DAYS.glob("day-*.md")):
         text = f.read_text()
         title = text.splitlines()[0].lstrip("# ").strip()
-        issue = by_title.get(title)
+        issue = by_title.get(title) or next(
+            (i for t2, i in by_title.items() if t2.startswith(title.split(" — ")[0] + " — ")), None)
         if not issue:
             print("no issue for", title); continue
         checked = set(re.findall(r"^- \[x\] (.+)$", issue.get("body") or "", flags=re.M | re.I))
@@ -47,7 +48,7 @@ def main():
                 "---\nTick the tasks as you go. Close this issue when the day is done. "
                 "Add weak answers to `weak-answers.md`.")
         gh_json("-X", "PATCH", f"repos/{a.repo}/issues/{issue['number']}", "--input", "-",
-                payload=json.dumps({"body": body}))
+                payload=json.dumps({"title": title, "body": body}))
         print(f"updated #{issue['number']} ({len(checked)} ticks kept)")
 
 

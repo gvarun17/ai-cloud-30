@@ -1,11 +1,11 @@
-# Day 08 — Mon 7 Dec — How LLMs work · AIF-C01 practice exam 2 · P1 Bedrock + cost logging
+# Day 08 — Mon 7 Dec — How LLMs work · AIF-C01 review: official practice exam · P1 Bedrock + cost logging
 
 > Week 2: LLMs + RAG · AIF-C01 exam in 3 days
 
 ## Time blocks
 | Time | Block |
 | --- | --- |
-| 07:00–09:30 | Certification: AIF-C01 practice exam 2 + review |
+| 07:00–09:30 | Certification: AIF-C01 official practice exam (or Exam B retake) + review |
 | 10:00–12:30 | Interview prep: how LLMs work |
 | 13:30–16:00 | Project: P1 Bedrock call with token and cost logging |
 | 16:30–17:30 | DSA practice + questions aloud |
@@ -18,7 +18,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | how LLMs work | [open](../Interview-prep/day-08.md) |
-| Certification (AIF-C01) | AIF-C01 practice exam 2 | [open](../Certifications/AIF-C01/day-08.md) |
+| Certification (AIF-C01) | Review: official practice exam (or Exam B retake) | [open](../Certifications/AIF-C01/README.md#after-the-sprint-plan-days-610) |
 | System design and architecture | Latency numbers to know · Throughput, latency and Little's law | [open](../system-design-architecture/day-08.md) |
 | DSA | Binary search | [open](../DSA/day-08.md) |
 | Project | P1 Bedrock call with token and cost logging | [open](../Projects/P1-rag-platform-aws/labs/day-08.md) |
@@ -31,9 +31,8 @@
 - [ ] Study tokenization, self-attention, decoding, training stages, KV cache
 - [ ] Answer the 6 interview questions aloud (do the cost estimate on paper)
 - [ ] Mini-lab: count tokens for text, code and JSON
-- [ ] AIF-C01 practice exam 2 (65 questions, 90 minutes), score ≥ 75%
-- [ ] Review every question and update `weak-answers.md`
-- [ ] Learn the Domain 3 scenario-pattern table
+- [ ] AIF-C01: official Skill Builder practice exam, or retake Exam B; score ≥ 90%
+- [ ] AIF-C01: read the AWS docs for your weakest domain
 - [ ] P1: enable model access in Bedrock
 - [ ] P1: `llm.py` with the Converse API, token usage and cost logging
 - [ ] P1: least-privilege Bedrock permission on the task role

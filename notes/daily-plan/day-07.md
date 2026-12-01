@@ -1,11 +1,11 @@
-# Day 07 — Sun 6 Dec — Observability, FinOps, mock 1 · AIF-C01 practice set · P1 README v0
+# Day 07 — Sun 6 Dec — Observability, FinOps, mock 1 · AIF-C01 review: Exam A retake · P1 README v0
 
 > Week 1: Cloud core + platform · AIF-C01 exam in 4 days · Sunday: evening off
 
 ## Time blocks
 | Time | Block |
 | --- | --- |
-| 08:00–10:30 | Certification: AIF-C01 official practice question set + review |
+| 08:00–10:30 | Certification: AIF-C01 Exam A retake + review |
 | 11:00–13:00 | Interview prep: observability, FinOps, mock 1 |
 | 14:00–16:00 | Project: P1 README v0 |
 | Evening | Off (rest) |
@@ -17,7 +17,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | observability, FinOps and mock 1 | [open](../Interview-prep/day-07.md) |
-| Certification (AIF-C01) | AIF-C01 official practice question set | [open](../Certifications/AIF-C01/day-07.md) |
+| Certification (AIF-C01) | Review: retake Exam A | [open](../Certifications/AIF-C01/day-3.md#practice-exam-a--65-questions-90-minutes) |
 | System design and architecture | Telemetry pipeline · Backpressure | [open](../system-design-architecture/day-07.md) |
 | DSA | Monotonic stack + weekly review | [open](../DSA/day-07.md) |
 | Project | P1 README v0 | [open](../Projects/P1-rag-platform-aws/labs/day-07.md) |
@@ -31,9 +31,8 @@
 - [ ] Study the FinOps levers table
 - [ ] Mock 1: 20 questions in 60 minutes, recorded
 - [ ] Add mock 1 weak answers to `weak-answers.md`
-- [ ] AIF-C01: official practice question set in exam mode
-- [ ] Log every wrong answer by domain
-- [ ] Review the table of easy-to-confuse services
+- [ ] AIF-C01: retake Exam A cold, score ≥ 90%
+- [ ] AIF-C01: explain every answer aloud, not only the letter
 - [ ] P1: README v0 with architecture, deploy, CI/CD, observability, cost, roadmap
 - [ ] Rest in the evening
 

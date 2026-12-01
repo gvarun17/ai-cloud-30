@@ -1,15 +1,15 @@
-# Day 03 — Wed 2 Dec — Networking and Linux · AIF-C01 Domain 2 · P1 FastAPI + Docker
+# Day 03 — Wed 2 Dec — Networking and Linux · AIF-C01 sprint Day 2 · P1 FastAPI + Docker
 
 > Week 1: Cloud core + platform · AIF-C01 exam in 8 days
 
 ## Time blocks
 | Time | Block |
 | --- | --- |
-| 07:00–09:00 | Certification: AIF-C01 Domain 2 |
+| 06:30–09:00 | Certification: sprint Day 2, session 3 (Domain 3) |
 | 09:30–12:30 | Interview prep: networking and Linux |
 | 13:30–16:00 | Project: P1 FastAPI app + Dockerfile |
 | 16:30–17:30 | DSA practice + questions aloud |
-| 20:00–20:30 | Review wrong answers |
+| 19:30–22:00 | Certification: sprint Day 2, session 4 (Domains 4–5) + log misses |
 
 ---
 
@@ -18,7 +18,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | networking fundamentals and Linux | [open](../Interview-prep/day-03.md) |
-| Certification (AIF-C01) | AIF-C01 Domain 2: Fundamentals of GenAI (24%) | [open](../Certifications/AIF-C01/day-03.md) |
+| Certification (AIF-C01) | Sprint Day 2: Domain 3, Domains 4–5 | [open](../Certifications/AIF-C01/day-2.md) |
 | System design and architecture | CDN and edge caching · DNS-based global routing | [open](../system-design-architecture/day-03.md) |
 | DSA | Strings and sets | [open](../DSA/day-03.md) |
 | Project | P1: FastAPI app and multi-stage Dockerfile | [open](../Projects/P1-rag-platform-aws/labs/day-03.md) |
@@ -33,9 +33,9 @@
 - [ ] Learn the Linux troubleshooting command table
 - [ ] Answer the 6 interview questions aloud
 - [ ] Mini-lab: dig, curl -v, openssl s_client, ss
-- [ ] AIF-C01 Domain 2: tokens, embeddings, transformers, inference parameters
-- [ ] AIF-C01 Domain 2: limits and risks of GenAI, AWS GenAI services
-- [ ] Answer the 5 self-check questions
+- [ ] AIF-C01 sprint Day 2, session 3: Domain 3 lesson + 5-question check
+- [ ] AIF-C01 sprint Day 2, session 4: Domains 4 and 5 lesson + 5-question check
+- [ ] AIF-C01: read all 4 cheat sheets aloud; log misses in `weak-answers.md`
 - [ ] P1: FastAPI app with /healthz and a test
 - [ ] P1: multi-stage Dockerfile, non-root user, image runs locally
 

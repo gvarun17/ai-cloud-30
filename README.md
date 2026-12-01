@@ -34,7 +34,7 @@ notes/
   daily-plan/                   day-01.md … day-30.md — time blocks, links to the day's topics, task checklist
   Interview-prep/               day-01.md … day-30.md
   Certifications/
-    AIF-C01/                    day-01.md … day-11.md  (+ README with exam facts)
+    AIF-C01/                    day-1.md … day-4.md  (4-day sprint + README with exam facts)
     AI-300/                     day-12.md … day-18.md
     AIP-C01/                    day-19.md … day-30.md
   system-design-architecture/   day-01.md … day-30.md — 2 concepts a day
@@ -82,14 +82,14 @@ Practice-exam days, the day before an exam, exam days and Sundays use different 
 | Day | Date | Interview prep | Certification | Project |
 | --- | --- | --- | --- | --- |
 | [01](notes/daily-plan/day-01.md) | Mon 30 Nov | IAM and VPC | Book exams; AI and ML basics | P1: budget alarm, state, VPC |
-| [02](notes/daily-plan/day-02.md) | Tue 1 Dec | Compute, storage, databases | AIF-C01 D1: ML lifecycle and metrics | P1: ECR, RDS + pgvector |
-| [03](notes/daily-plan/day-03.md) | Wed 2 Dec | Networking and Linux | AIF-C01 D2: GenAI basics | P1: FastAPI + Dockerfile |
-| [04](notes/daily-plan/day-04.md) | Thu 3 Dec | Terraform and Docker | AIF-C01 D3: foundation model apps | P1: ECS Fargate + ALB |
-| [05](notes/daily-plan/day-05.md) | Fri 4 Dec | Kubernetes | AIF-C01 D3: model choice, Bedrock vs SageMaker | P1: CI/CD with OIDC |
-| [06](notes/daily-plan/day-06.md) | Sat 5 Dec | CI/CD and security | AIF-C01 D4–D5: responsible AI, governance | P1: CloudWatch |
-| [07](notes/daily-plan/day-07.md) | Sun 6 Dec | Observability, FinOps, mock 1 | AIF-C01 practice set 1 | P1: README v0 |
-| [08](notes/daily-plan/day-08.md) | Mon 7 Dec | How LLMs work | AIF-C01 practice exam 2 | P1: Bedrock + cost logging |
-| [09](notes/daily-plan/day-09.md) | Tue 8 Dec | Prompting and structured output | AIF-C01 practice exam 3 | P1: ingestion job |
+| [02](notes/daily-plan/day-02.md) | Tue 1 Dec | Compute, storage, databases | AIF-C01 sprint Day 1: Domains 1–2 | P1: ECR, RDS + pgvector |
+| [03](notes/daily-plan/day-03.md) | Wed 2 Dec | Networking and Linux | AIF-C01 sprint Day 2: Domains 3–5 | P1: FastAPI + Dockerfile |
+| [04](notes/daily-plan/day-04.md) | Thu 3 Dec | Terraform and Docker | AIF-C01 sprint Day 3: Practice Exam A | P1: ECS Fargate + ALB |
+| [05](notes/daily-plan/day-05.md) | Fri 4 Dec | Kubernetes | AIF-C01 sprint Day 4: Practice Exam B | P1: CI/CD with OIDC |
+| [06](notes/daily-plan/day-06.md) | Sat 5 Dec | CI/CD and security | AIF-C01 review: official practice set | P1: CloudWatch |
+| [07](notes/daily-plan/day-07.md) | Sun 6 Dec | Observability, FinOps, mock 1 | AIF-C01 review: Exam A retake | P1: README v0 |
+| [08](notes/daily-plan/day-08.md) | Mon 7 Dec | How LLMs work | AIF-C01 review: official practice exam | P1: Bedrock + cost logging |
+| [09](notes/daily-plan/day-09.md) | Tue 8 Dec | Prompting and structured output | AIF-C01 review: drills | P1: ingestion job |
 | [10](notes/daily-plan/day-10.md) | Wed 9 Dec | Embeddings and vector DBs | AIF-C01 final review | P1: /ask RAG endpoint |
 | [11](notes/daily-plan/day-11.md) | Thu 10 Dec | RAG pipeline | **AIF-C01 exam** | P1: hybrid search + rerank |
 | [12](notes/daily-plan/day-12.md) | Fri 11 Dec | Advanced RAG | AI-300: Azure + MLOps infra | P1: evals in CI |

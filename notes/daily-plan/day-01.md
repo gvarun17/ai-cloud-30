@@ -9,7 +9,7 @@
 | 12:00–13:00 | Read the AIF-C01 exam guide |
 | 14:00–16:30 | Project: P1 setup |
 | 16:30–18:00 | Interview prep: IAM and VPC |
-| 20:00–21:00 | Certification: AI and ML basics |
+| 20:00–21:00 | Certification: read the AIF-C01 sprint plan |
 
 ---
 
@@ -18,7 +18,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | IAM and VPC | [open](../Interview-prep/day-01.md) |
-| Certification (AIF-C01) | book exams + AI and ML basics | [open](../Certifications/AIF-C01/day-01.md) |
+| Certification (AIF-C01) | read the 4-day sprint plan | [open](../Certifications/AIF-C01/README.md) |
 | System design and architecture | Vertical vs horizontal scaling · Stateless services | [open](../system-design-architecture/day-01.md) |
 | DSA | Big-O and arrays + hash maps | [open](../DSA/day-01.md) |
 | Project | P1 setup | [open](../Projects/P1-rag-platform-aws/labs/day-01.md) |
@@ -29,8 +29,7 @@
 - [ ] Design concepts: Vertical vs horizontal scaling; Stateless services (explain each aloud in 1 minute)
 - [ ] DSA (Big-O and arrays + hash maps): Two Sum, Contains Duplicate, Valid Anagram
 - [ ] Book AIF-C01 (Thu 10 Dec), AI-300 (Thu 17 Dec), AIP-C01 (Tue 29 Dec)
-- [ ] Read the AIF-C01 exam guide and note the 5 domain weights
-- [ ] Study AI and ML basics and answer the 5 self-check questions
+- [ ] Read the AIF-C01 exam guide and the 4-day sprint plan (notes/Certifications/AIF-C01/README.md)
 - [ ] Study IAM policy evaluation and VPC components
 - [ ] Answer the 6 interview questions aloud
 - [ ] Mini-lab: IAM policy simulator with an explicit deny

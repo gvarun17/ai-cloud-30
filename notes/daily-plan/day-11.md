@@ -18,7 +18,7 @@
 | Track | Topic | Notes |
 | --- | --- | --- |
 | Interview prep | the RAG pipeline from start to end (read lightly today) | [open](../Interview-prep/day-11.md) |
-| Certification (AIF-C01) | take the AIF-C01 exam | [open](../Certifications/AIF-C01/day-11.md) |
+| Certification (AIF-C01) | take the AIF-C01 exam (exam-day plan) | [open](../Certifications/AIF-C01/day-4.md#exam-day-plan) |
 | System design and architecture | Sharding (partitioning) · Consistent hashing | [open](../system-design-architecture/day-11.md) |
 | DSA | Exam day — one warm-up only (optional) | [open](../DSA/day-11.md) |
 | Project | P1 hybrid search and a reranker (light) | [open](../Projects/P1-rag-platform-aws/labs/day-11.md) |
