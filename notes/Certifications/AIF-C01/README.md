@@ -22,12 +22,14 @@
 
 ## The sprint
 
-| Sprint day | Date (plan day) | Mode | Content | Ends with |
-| --- | --- | --- | --- | --- |
-| [Day 1](day-1.md) | Tue 1 Dec (2) | Teach | Domain 1 + Domain 2 | 2 × 5-question checks + 2 cheat sheets |
-| [Day 2](day-2.md) | Wed 2 Dec (3) | Teach | Domain 3 + Domains 4–5 | 2 × 5-question checks + 2 cheat sheets |
-| [Day 3](day-3.md) | Thu 3 Dec (4) | Test | Practice Exam A (65 questions) + drill sets for every domain | Domain score table, drills on the 2 lowest domains |
-| [Day 4](day-4.md) | Fri 4 Dec (5) | Test | Practice Exam B (65 questions, harder) + rapid-fire look-alike drill | Final one-page cheat sheet + exam-day plan |
+| Compact | Plain English | Date (plan day) | Mode | Content | Ends with |
+| --- | --- | --- | --- | --- | --- |
+| [Day 1](day-1.md) | [Day 1](day-1-plain.md) | Tue 1 Dec (2) | Teach | Domain 1 + Domain 2 | 2 × 5-question checks + 2 cheat sheets |
+| [Day 2](day-2.md) | [Day 2](day-2-plain.md) | Wed 2 Dec (3) | Teach | Domain 3 + Domains 4–5 | 2 × 5-question checks + 2 cheat sheets |
+| [Day 3](day-3.md) | [Day 3](day-3-plain.md) | Thu 3 Dec (4) | Test | Practice Exam A (65 questions) + drill sets for every domain | Domain score table, drills on the 2 lowest domains |
+| [Day 4](day-4.md) | [Day 4](day-4-plain.md) | Fri 4 Dec (5) | Test | Practice Exam B (65 questions, harder) + rapid-fire look-alike drill | Final one-page cheat sheet + exam-day plan |
+
+**Two versions of each day.** `day-N.md` is the compact version. `day-N-plain.md` has the same lessons in natural English with fuller explanations. Both have the same exam questions with the same numbers and answer letters, so either file works with the score tables.
 
 **Daily time:** about 5–6 hours of AIF-C01 work on each sprint day (a morning block and an evening block in the [daily plan](../../daily-plan/day-02.md)).
 
